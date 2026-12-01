@@ -1,0 +1,21 @@
+id: day04-reference-marker
+info:
+  name: Day04 reference fixture marker
+  author: local-lab
+  severity: info
+  description: Verifies the static marker on the isolated reference fixture; not a vulnerability check.
+  tags: lab,reference
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    redirects: false
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "DAY04-REFERENCE-OK"

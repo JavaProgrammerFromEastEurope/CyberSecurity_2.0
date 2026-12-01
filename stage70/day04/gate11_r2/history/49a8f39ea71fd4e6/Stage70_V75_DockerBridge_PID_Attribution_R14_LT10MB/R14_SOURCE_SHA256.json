@@ -1,0 +1,20 @@
+{
+  "day04": "NOT_RUN",
+  "files": {
+    "README_RU.md": "e21c4ca39b3f71713bfcb462867b27dab18352a76e417e3dc54d3a057c7df22f",
+    "Run_Stage70_V75_DockerBridge_PID_R14.command": "0bbda60173dc5fadb3e5a4cb3ff7ea4bdff0f3b34139489fdbfd1abe191a6e73",
+    "r13_exact.part00": "a665a3d8e32dda847e841366af3c476ffdba7c0b0edd784e239a439b1e5900f7",
+    "r14_driver.py": "71de44cfe776bfb86ed49c407586efaeeaa4f2f9eee74df18a51971c3d4cc4bb",
+    "r14_forensics.py": "532f621a58939debb66d726561d6d675f6ee275bab2422c47577664494d46818",
+    "r14_inject.py": "635e938e8d75f77224090955de2798af2781094cb8e27be894f2962c5d7da5cb",
+    "r14_vm_observer.py": "d859501f842b1f0cc853add721906fa711603c48ee24e969dcad32db53197fa7",
+    "r14_vm_patch.py": "760aa4f521bd5e570eff30d8bcfb1c2da02740e88c75de9c7ae102a5a48da193"
+  },
+  "latest_evidence_sha256": "b8decf807ed5fa956f2e9bd0a79328e84d1d897771309d88de8222a0b591236c",
+  "production": "BLOCKED/NO-GO",
+  "r13_exact_sha256": "3529435a3caf2f4d2d604842ace29733f36787745ad3fc9e1871b409b0b1b1d7",
+  "r13_exact_size": 9512831,
+  "r13_qa_sha256": "fb2613ed9028c11c3b291aa9119b7028837c65e5309d9b94bb7cf9a506f6de27",
+  "schema": "stage70-r14-sources-v1",
+  "stage71": "NOT_OPENED"
+}
