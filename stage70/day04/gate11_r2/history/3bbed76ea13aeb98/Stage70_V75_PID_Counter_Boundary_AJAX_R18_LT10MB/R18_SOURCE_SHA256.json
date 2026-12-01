@@ -1,0 +1,26 @@
+{
+  "active_scan": false,
+  "budgets": [
+    256,
+    384
+  ],
+  "causality": "NOT_PROVEN",
+  "day04": "NOT_RUN",
+  "evidence_sha256": "95e3853684b912a416c6f74c69d4233c3d2a3c922e56db271a10a70afb67187d",
+  "exact_r17_qa_sha256": "e512ce9f9dd6fe72cc417d18514747962f1b1ee40a11a561b527f9adb5dddfca",
+  "exact_r17_sha256": "b2b61d9e64ca6487bf8a9a8c9e93d2a8fd9c470d2849de94af587a74bd83523f",
+  "files": {
+    "README_RU.md": "8cf765f2510bfc94f312f1a715b368d2daad5b46b8e736487c2048b85f53a6a6",
+    "Run_Stage70_V75_AJAX_R18.command": "3253e79211454fd0e02aa47ff49d3fb1ae91af82cceb400b8a3a1047d9192c15",
+    "r16_phase_final.py": "f0bcb19876224fc21ba022be1a84902faf350acf577cbed2070b4ba93b878399",
+    "r18_driver.py": "6a60c553d240cdcee44e50b77ba50a9b3630e843a8aeb97c663a9d5fdf5d0773",
+    "r18_evidence.py": "d7fac8ea4ac59456f1fc9149645f4cee9fb631fe99810f3ac6896adb052fe9a1",
+    "r18_phase.py": "28c8489cc93093cf50a06d399fc3e401e36f0a483d5b0288385e9fe4ff93eae6",
+    "tests/test_r18.py": "65cd3cb8284338d740a9dfb0798da40c2cf7091bf0de1834b552b266bdb3bf80"
+  },
+  "production": "BLOCKED/NO-GO",
+  "r16_classifier": "ORIGINAL_UNVERIFIED_RETAINED",
+  "schema": "stage70-r18-immutable-source-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED"
+}

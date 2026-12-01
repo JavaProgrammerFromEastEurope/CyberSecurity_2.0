@@ -1,0 +1,49 @@
+{
+  "active_scan": false,
+  "budgets": [
+    256,
+    384
+  ],
+  "day04": "NOT_RUN",
+  "files": {
+    "README_R31_RU.md": "aafeee16dbfffcb82c5cf6bc4fbdbbc2646a0799ef6f24ebfdc5b3b4be63a751",
+    "Run_Stage70_V75_AJAX_R31.command": "2b31c79dd4b1102321c0d7f6523a5fa9b4539fd8f52e37e7d3e25d16cc4a7fbd",
+    "r22_exact.zip": "77fd5053747b8a9e083359178f62f5d820ad04f6239927df44aaa105f1796951",
+    "r31_driver.py": "e7dcfd540cc5ad6c6bc5a57d2d949976507f47d229ed1ad50198abe890b6b54f",
+    "tests/test_r31.py": "822b89bea1644d880f660590a70b8b5e9f773761baf45da731e1721ed1453c75"
+  },
+  "manual": [
+    "READONLY",
+    "APPLY",
+    "256",
+    "384",
+    "LAB",
+    "SNAPSHOT",
+    "YES"
+  ],
+  "phases": [
+    "R8 evidence",
+    "original R8 auditor",
+    "human READONLY",
+    "remote quiescence",
+    "human APPLY 256 384 LAB SNAPSHOT YES",
+    "ZAP API readiness 180 seconds",
+    "Spider and first Passive",
+    "WebDriver Firefox Headless",
+    "AJAX Spider",
+    "message ID to scoped URL",
+    "second Passive",
+    "cleanup and quiescence",
+    "24-cell matrix"
+  ],
+  "qa_files": {
+    "EVIDENCE_20261128_151827_IMMUTABLE.zip": "5f803887a846a0c49bf0942e937d7748d675ac7e90a376641c248d2177759c1f",
+    "R22_QA_EXACT.zip": "895b8305b268f9bf3daf98012524c885cd8ecd5eea32d847258b0deb23292719",
+    "TERMINAL_20261128_151755_IMMUTABLE.md": "9b7ec6ded8cd51013441b626190cd2763616ea01ace833b81d8b518dd09dde65"
+  },
+  "r22_exact_sha256": "77fd5053747b8a9e083359178f62f5d820ad04f6239927df44aaa105f1796951",
+  "r22_qa_sha256": "895b8305b268f9bf3daf98012524c885cd8ecd5eea32d847258b0deb23292719",
+  "schema": "stage70-r31-exact-r22-ajax-verified-provenance-v1",
+  "source_policy": "R22_ONLY_EXCLUDES_R23_TO_R28_RUNTIME_PATCHES",
+  "stage70": "BLOCKED/NO-GO"
+}
