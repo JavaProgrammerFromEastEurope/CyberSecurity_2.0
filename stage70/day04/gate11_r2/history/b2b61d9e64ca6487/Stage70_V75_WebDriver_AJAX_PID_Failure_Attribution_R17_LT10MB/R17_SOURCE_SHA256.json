@@ -1,0 +1,26 @@
+{
+  "active_scan": false,
+  "budgets": [
+    256,
+    384
+  ],
+  "causality": "NOT_PROVEN",
+  "day04": "NOT_RUN",
+  "evidence_sha256": "6cfd0503b78352f283263beb8a0578132875ce24dbe1d028f2bb531e540e0d7f",
+  "exact_r16_qa_sha256": "46cf881eb276d8bf8ea256b4478520fa32aa95cc34eef0224baef9f547f4d23f",
+  "exact_r16_sha256": "e9720525419f23a19907df061b84b35dac55dcebb10d62eaa7bca510a2c496a3",
+  "files": {
+    "README_RU.md": "fdd49e8dde3046133db83b6f888690632dd05d384df7dada769bceb25fa64626",
+    "Run_Stage70_V75_AJAX_R17.command": "2eac160b0e80cc65484ab6eaabc5ba9bbe89a8eadf50c052dfdda68eafcb57e7",
+    "r16_evidence.py": "f5cd3dc0dc37b1307831136b00b67434d5358a4e5f7192442f303b51e8e5142b",
+    "r16_phase_final.py": "f0bcb19876224fc21ba022be1a84902faf350acf577cbed2070b4ba93b878399",
+    "r17_driver.py": "8b9497bc3dee60f9336805bbeaa56d8b64c619da65b376b956c821a1afaaa73a",
+    "r17_evidence.py": "87b591da1df40a5d82705684d114180d333a157307fa5e437ac13fdc747fe66b",
+    "tests/test_r17.py": "ee4c31fb81ea6c5ab33d295edc9d1dac2a34bb35634aaf095a4a008e6249cfd4"
+  },
+  "production": "BLOCKED/NO-GO",
+  "schema": "stage70-r17-immutable-source-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED",
+  "ubuntu_r17_e2e": "NOT_RUN"
+}
