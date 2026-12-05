@@ -183,3 +183,10 @@ Current source manifest SHA-256 `2c68def9193df5bcafae5b832322e0407689f7f4e20446f
 - No new accepted cumulative PASS. Inherited 36,824 recovery + 28,472 historical + 5,501 imported Darwin = 70,797; 134 accepted historical regressions. Historical union coverage 61/61, physical availability 12/61 at previous registry audit, priority 7/7 and 163 historical manifest records. Exact remaining original bytes not retrieved.
 
 Production **BLOCKED/NO-GO**. KNOWN_LAB_GAP_FULL_ROLLBACK_NOT_PREVENTED. Three full Linux and three full Darwin cycles, live independent authority and remaining historical dependencies are not completed. No UTM or SIP changes. This publication is a sanitized public review; private runtime and raw evidence remain in the exact private archives, not committed to the public repository. Existing CI configuration is unchanged; a green public CI is not R7 production acceptance.
+
+
+### R7 Darwin SDK recovery checkpoint
+
+Exact PROFILE restored (SHA256 afe52304011d05778902b2918ea4173ec9ea204f5e8933bfef97be86eba6565a, 10007801 bytes, 11/11 internal manifest). Historical physical availability 13/61, union 61/61. Native launcher routing and SDK preflight candidate integrated; native compilation and execution pending. Two prior PHASE_TIMEOUT receipts retained; traced BOOT at 2.302286666 s of original 3 s budget, no phase receipt. No deadline increase. New source manifest dc07cffaf2a5190ef9cd9e954f4382fd8170cac986967a9e65a4a2cde47cc637, 375 entries verified by hydration. Linux partial matrix 187/187 raw PASS across 18 admitted suites; interrupted controller exit 4, zero complete cycles. Discovery rerun interrupted. No TPM device, false authority claim denied. Accepted historical totals unchanged 70797 PASS / 134 regressions. DAY08 6/26, G18 0/6, R2 hold active, production BLOCKED/NO-GO. No DAY08 or Stage71 opening. Private runtime remains in private archives.
+
+Candidate archive SHA256: SOURCE a8799abe7fd8052e2343b8d6151e1935a49d92034d6c1215a761e1451e9945a0; QA 04ce7c9ec40a492386dcc0a49f8e14ab34b395d216547267765e4dbf281b4122; CHECKSUM 42d5843264d8c42fcf69017dc72bdb3abf422c9e3b1f58d120a31a2c07c97a44.
