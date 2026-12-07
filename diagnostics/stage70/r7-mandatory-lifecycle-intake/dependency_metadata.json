@@ -1,0 +1,2251 @@
+{
+  "checkpoint": "ff8bf7e0bc19146f201928a4a23523b09419ba8e",
+  "discovery_index_git_blob": "29206398336abe86661239bc3da1b8e9fe181c70",
+  "scope": "catalog metadata only; not a cryptographic pin manifest",
+  "library_listing": {
+    "objects": 524,
+    "pages": 6,
+    "complete": true
+  },
+  "historical_count": 203,
+  "found_exact_names": 203,
+  "found_in_project_folder": 191,
+  "found_elsewhere": 12,
+  "verified_bytes": 0,
+  "admission": "BLOCKED/NO-GO",
+  "rows": [
+    {
+      "index": 1,
+      "name": "Stage70_R17_DAY07_R7_DAY08_MANDATORY_LIFECYCLE_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2677657,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 2,
+      "name": "Stage70_R17_DAY07_R7_DAY08_MANDATORY_LIFECYCLE_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6658076,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 3,
+      "name": "Stage70_R17_DAY07_R7_DAY08_MANDATORY_LIFECYCLE_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6024052,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 4,
+      "name": "R17_PROFILE_ISOLATION_hbLwfOLz.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 10007801,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 5,
+      "name": "R7_RECOVERY_MAC_COMPLETE_INPUTS.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 88026366,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 6,
+      "name": "Stage70_R17_DAY07_R7_ANCHOR_ATTESTATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 495,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 7,
+      "name": "Stage70_R17_DAY07_R7_ANCHOR_ATTESTATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8505370,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 8,
+      "name": "Stage70_R17_DAY07_R7_ANCHOR_ATTESTATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 44057,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 9,
+      "name": "Stage70_R17_DAY07_R7_ANCHOR_NATIVE_INTAKE_PART1.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5953797,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 10,
+      "name": "Stage70_R17_DAY07_R7_ANCHOR_NATIVE_INTAKE_PART2.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 4540161,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 11,
+      "name": "Stage70_R17_DAY07_R7_BOUNDED_CLEANUP_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 530,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 12,
+      "name": "Stage70_R17_DAY07_R7_BOUNDED_CLEANUP_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6499651,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 13,
+      "name": "Stage70_R17_DAY07_R7_BOUNDED_CLEANUP_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6416964,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 14,
+      "name": "Stage70_R17_DAY07_R7_BOUNDED_CLEANUP_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 30973,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 15,
+      "name": "Stage70_R17_DAY07_R7_CLOCK_DOMAIN_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 547,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 16,
+      "name": "Stage70_R17_DAY07_R7_CLOCK_DOMAIN_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6622218,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 17,
+      "name": "Stage70_R17_DAY07_R7_CLOCK_DOMAIN_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 32506,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 18,
+      "name": "Stage70_R17_DAY07_R7_CONTROLLER_DEATH_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2651,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 19,
+      "name": "Stage70_R17_DAY07_R7_CONTROLLER_DEATH_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5079367,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 20,
+      "name": "Stage70_R17_DAY07_R7_CONTROLLER_DEATH_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5481126,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 21,
+      "name": "Stage70_R17_DAY07_R7_CONTROLLER_DEATH_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 33538,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 22,
+      "name": "Stage70_R17_DAY07_R7_DARWIN_STARTUP_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 528,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 23,
+      "name": "Stage70_R17_DAY07_R7_DARWIN_STARTUP_RECOVERY_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7430340,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 24,
+      "name": "Stage70_R17_DAY07_R7_DARWIN_STARTUP_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 167171,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 25,
+      "name": "Stage70_R17_DAY07_R7_DARWIN_STARTUP_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 36680,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 26,
+      "name": "Stage70_R17_DAY07_R7_DAY08_AUTHENTICATED_STARTUP_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8958471,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 27,
+      "name": "Stage70_R17_DAY07_R7_DAY08_AUTHENTICATED_STARTUP_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9602667,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 28,
+      "name": "Stage70_R17_DAY07_R7_DAY08_AUTHENTICATED_STARTUP_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9264074,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 29,
+      "name": "Stage70_R17_DAY07_R7_DAY08_BOOTSTRAP_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 12692,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 30,
+      "name": "Stage70_R17_DAY07_R7_DAY08_BOOTSTRAP_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8887189,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 31,
+      "name": "Stage70_R17_DAY07_R7_DAY08_BOOTSTRAP_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7224169,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 32,
+      "name": "Stage70_R17_DAY07_R7_DAY08_CHILD_ATTESTATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5658897,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 33,
+      "name": "Stage70_R17_DAY07_R7_DAY08_CHILD_ATTESTATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9259097,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 34,
+      "name": "Stage70_R17_DAY07_R7_DAY08_CHILD_ATTESTATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7685729,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 35,
+      "name": "Stage70_R17_DAY07_R7_DAY08_COMPLETE_PROOF_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5225647,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 36,
+      "name": "Stage70_R17_DAY07_R7_DAY08_COMPLETE_PROOF_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8284459,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 37,
+      "name": "Stage70_R17_DAY07_R7_DAY08_COMPLETE_PROOF_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7990355,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 38,
+      "name": "Stage70_R17_DAY07_R7_DAY08_DIAGNOSTIC_CHILD_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6742498,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 39,
+      "name": "Stage70_R17_DAY07_R7_DAY08_DIAGNOSTIC_CHILD_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9392049,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 40,
+      "name": "Stage70_R17_DAY07_R7_DAY08_DIAGNOSTIC_CHILD_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7849625,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 41,
+      "name": "Stage70_R17_DAY07_R7_DAY08_EXTERNAL_CHURN_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1175380,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 42,
+      "name": "Stage70_R17_DAY07_R7_DAY08_EXTERNAL_CHURN_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7901936,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 43,
+      "name": "Stage70_R17_DAY07_R7_DAY08_EXTERNAL_CHURN_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1726773,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 44,
+      "name": "Stage70_R17_DAY07_R7_DAY08_HARDWARE_ROOT_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9555772,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 45,
+      "name": "Stage70_R17_DAY07_R7_DAY08_HARDWARE_ROOT_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9619849,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 46,
+      "name": "Stage70_R17_DAY07_R7_DAY08_HARDWARE_ROOT_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9865153,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 47,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LIFECYCLE_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 4575853,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 48,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LIFECYCLE_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9185873,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 49,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LIFECYCLE_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7549091,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 50,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LOAD_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2648863,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 51,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LOAD_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9055640,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 52,
+      "name": "Stage70_R17_DAY07_R7_DAY08_LOAD_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7423376,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 53,
+      "name": "Stage70_R17_DAY07_R7_DAY08_NATIVE_SNAPSHOT_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9559857,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 54,
+      "name": "Stage70_R17_DAY07_R7_DAY08_NATIVE_SNAPSHOT_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9715054,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 55,
+      "name": "Stage70_R17_DAY07_R7_DAY08_NATIVE_SNAPSHOT_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8985283,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 56,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PIN_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 3208,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 57,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PIN_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8201945,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 58,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PIN_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7136423,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 59,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROTECTED_AUTHORITY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8954742,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 60,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROTECTED_AUTHORITY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9447804,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 61,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROTECTED_AUTHORITY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8071276,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 62,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROVENANCE_BARRIER_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8019272,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 63,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROVENANCE_BARRIER_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8512115,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 64,
+      "name": "Stage70_R17_DAY07_R7_DAY08_PROVENANCE_BARRIER_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8138001,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 65,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REAP_SYNC_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6383939,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 66,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REAP_SYNC_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8382663,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 67,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REAP_SYNC_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8047287,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 68,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REQUIREMENTS_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1575667,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 69,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REQUIREMENTS_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9021864,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 70,
+      "name": "Stage70_R17_DAY07_R7_DAY08_REQUIREMENTS_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7335906,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 71,
+      "name": "Stage70_R17_DAY07_R7_DAY08_RUNTIME_HYDRATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 10881,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 72,
+      "name": "Stage70_R17_DAY07_R7_DAY08_RUNTIME_HYDRATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8334371,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 73,
+      "name": "Stage70_R17_DAY07_R7_DAY08_RUNTIME_HYDRATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7154227,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 74,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SCHEDULER_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 11442,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 75,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SCHEDULER_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8373328,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 76,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SCHEDULER_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7173820,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 77,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SPAWN_REAP_BARRIER_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9201190,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 78,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SPAWN_REAP_BARRIER_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8838754,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 79,
+      "name": "Stage70_R17_DAY07_R7_DAY08_SPAWN_REAP_BARRIER_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8206377,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 80,
+      "name": "Stage70_R17_DAY07_R7_DAY08_TRACED_PHASE_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9564450,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 81,
+      "name": "Stage70_R17_DAY07_R7_DAY08_TRACED_PHASE_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2491669,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 82,
+      "name": "Stage70_R17_DAY07_R7_DAY08_TRACED_PHASE_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9224760,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 83,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIFIED_CLOCK_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1390,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 84,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIFIED_CLOCK_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1487509,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 85,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIVERSAL_LIFECYCLE_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7846417,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 86,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIVERSAL_LIFECYCLE_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9435389,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 87,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIVERSAL_LIFECYCLE_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8038557,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 88,
+      "name": "Stage70_R17_DAY07_R7_DEADLINE_ATTESTATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 496,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 89,
+      "name": "Stage70_R17_DAY07_R7_DEADLINE_ATTESTATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2289324,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 90,
+      "name": "Stage70_R17_DAY07_R7_DEADLINE_ATTESTATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 47666,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 91,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_INSTRUMENTATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 548,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 92,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_INSTRUMENTATION_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7001100,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 93,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_INSTRUMENTATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6484348,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 94,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_INSTRUMENTATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 36641,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 95,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_ISOLATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 495,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 96,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_ISOLATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6384622,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 97,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_ISOLATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 30461,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 98,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_SUPERVISOR_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 508,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 99,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_SUPERVISOR_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6921778,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 100,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_SUPERVISOR_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7514826,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 101,
+      "name": "Stage70_R17_DAY07_R7_DIAGNOSTIC_SUPERVISOR_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 35781,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 102,
+      "name": "Stage70_R17_DAY07_R7_EPERM_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 496,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 103,
+      "name": "Stage70_R17_DAY07_R7_EPERM_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7431408,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 104,
+      "name": "Stage70_R17_DAY07_R7_EPERM_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 31336,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 105,
+      "name": "Stage70_R17_DAY07_R7_IMPORT_PHASE_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 507,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 106,
+      "name": "Stage70_R17_DAY07_R7_IMPORT_PHASE_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5315713,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 107,
+      "name": "Stage70_R17_DAY07_R7_IMPORT_PHASE_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8406180,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 108,
+      "name": "Stage70_R17_DAY07_R7_INDEPENDENT_IDENTITY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 869,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 109,
+      "name": "Stage70_R17_DAY07_R7_INDEPENDENT_IDENTITY_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6281542,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 110,
+      "name": "Stage70_R17_DAY07_R7_INDEPENDENT_IDENTITY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 25368,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 111,
+      "name": "Stage70_R17_DAY07_R7_INDEPENDENT_IDENTITY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 50574,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 112,
+      "name": "Stage70_R17_DAY07_R7_KERNEL_BOUNDARY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2452,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 113,
+      "name": "Stage70_R17_DAY07_R7_KERNEL_BOUNDARY_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 125271,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 114,
+      "name": "Stage70_R17_DAY07_R7_KERNEL_BOUNDARY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5386403,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 115,
+      "name": "Stage70_R17_DAY07_R7_KERNEL_BOUNDARY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 38665,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 116,
+      "name": "Stage70_R17_DAY07_R7_LIFECYCLE_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9960396,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 117,
+      "name": "Stage70_R17_DAY07_R7_LIFECYCLE_WINDOW_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2681,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 118,
+      "name": "Stage70_R17_DAY07_R7_LIFECYCLE_WINDOW_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5075468,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 119,
+      "name": "Stage70_R17_DAY07_R7_LIFECYCLE_WINDOW_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 34178,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 120,
+      "name": "Stage70_R17_DAY07_R7_MATRIX_INTEGRITY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 745,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 121,
+      "name": "Stage70_R17_DAY07_R7_MATRIX_INTEGRITY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7324364,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 122,
+      "name": "Stage70_R17_DAY07_R7_MATRIX_INTEGRITY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 42313,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 123,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_COMPLETION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 3121,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 124,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_COMPLETION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9427275,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 125,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_COMPLETION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 35832,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 126,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 4897106,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 127,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1713,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 128,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 54892,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 129,
+      "name": "Stage70_R17_DAY07_R7_OBSERVER_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 30068,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 130,
+      "name": "Stage70_R17_DAY07_R7_OWNER_CONTAINMENT_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 9609383,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 131,
+      "name": "Stage70_R17_DAY07_R7_PID_IDENTITY_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 495,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 132,
+      "name": "Stage70_R17_DAY07_R7_PID_IDENTITY_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5755202,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 133,
+      "name": "Stage70_R17_DAY07_R7_PID_IDENTITY_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6001754,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 134,
+      "name": "Stage70_R17_DAY07_R7_PREFLIGHT_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 527,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 135,
+      "name": "Stage70_R17_DAY07_R7_PREFLIGHT_RECOVERY_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7191855,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 136,
+      "name": "Stage70_R17_DAY07_R7_PREFLIGHT_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5578992,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 137,
+      "name": "Stage70_R17_DAY07_R7_PREFLIGHT_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 37904,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 138,
+      "name": "Stage70_R17_DAY07_R7_PRE_ENTRY_CAUSALITY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 504,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 139,
+      "name": "Stage70_R17_DAY07_R7_PRE_ENTRY_CAUSALITY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6544525,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 140,
+      "name": "Stage70_R17_DAY07_R7_PRE_ENTRY_CAUSALITY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7027560,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 141,
+      "name": "Stage70_R17_DAY07_R7_RECEIPT_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5132442,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 142,
+      "name": "Stage70_R17_DAY07_R7_RECEIPT_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2695,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 143,
+      "name": "Stage70_R17_DAY07_R7_RECEIPT_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 5215666,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 144,
+      "name": "Stage70_R17_DAY07_R7_RECEIPT_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 36143,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 145,
+      "name": "Stage70_R17_DAY07_R7_SCOPE_RECONCILIATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 483,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 146,
+      "name": "Stage70_R17_DAY07_R7_SCOPE_RECONCILIATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1126675,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 147,
+      "name": "Stage70_R17_DAY07_R7_SCOPE_RECONCILIATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 36803,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 148,
+      "name": "Stage70_R17_DAY07_R7_SDK_PHASE_ISOLATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 505,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 149,
+      "name": "Stage70_R17_DAY07_R7_SDK_PHASE_ISOLATION_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8368343,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 150,
+      "name": "Stage70_R17_DAY07_R7_SDK_PHASE_ISOLATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 4124823,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 151,
+      "name": "Stage70_R17_DAY07_R7_SDK_PHASE_ISOLATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 37461,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 152,
+      "name": "Stage70_R17_DAY07_R7_SDK_RECOVERY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 3757,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 153,
+      "name": "Stage70_R17_DAY07_R7_SDK_RECOVERY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 3613523,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 154,
+      "name": "Stage70_R17_DAY07_R7_SDK_RECOVERY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 37244,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 155,
+      "name": "Stage70_R17_DAY07_R7_SDK_STARTUP_AB_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 335257,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 156,
+      "name": "Stage70_R17_DAY07_R7_SHARED_CLOCK_ATTESTATION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 509,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 157,
+      "name": "Stage70_R17_DAY07_R7_SHARED_CLOCK_ATTESTATION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7732522,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 158,
+      "name": "Stage70_R17_DAY07_R7_SHARED_CLOCK_ATTESTATION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7070305,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 159,
+      "name": "Stage70_R17_DAY07_R7_TOPOLOGY_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2139,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 160,
+      "name": "Stage70_R17_DAY07_R7_TOPOLOGY_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 4941341,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 161,
+      "name": "Stage70_R17_DAY07_R7_TOPOLOGY_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 31201,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 162,
+      "name": "Stage70_R17_DAY07_R7_UNIQUE_ADMISSION_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 816,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 163,
+      "name": "Stage70_R17_DAY07_R7_UNIQUE_ADMISSION_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6569044,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 164,
+      "name": "Stage70_R17_DAY07_R7_UNIQUE_ADMISSION_QA.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7418101,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 165,
+      "name": "Stage70_R17_DAY07_R7_UNIQUE_ADMISSION_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 39063,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 166,
+      "name": "Stage70_R17_DAY07_R7_LAUNCHER_MANIFEST_REPAIR_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 12019,
+          "location": "LIBRARY_ROOT"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 167,
+      "name": "R7_OBSERVER_COMPLETION_uxm2lkdy.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 118560307,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 168,
+      "name": "CLOCK_DOMAIN_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 2101,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 169,
+      "name": "Stage70_R17_DAY07_R7_OWNER_CONTAINMENT_CHECKSUM.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 495,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 170,
+      "name": "Stage70_R17_DAY07_R7_OWNER_CONTAINMENT_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 41816,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 171,
+      "name": "Stage70_R17_DAY07_R7_IMPORT_PHASE_RECOVERY_NATIVE_INTAKE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6978588,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 172,
+      "name": "R7_DAY08_PROVENANCE_BARRIER_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 53396050,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 173,
+      "name": "R7_DAY08_COMPLETE_PROOF_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 43368845,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 174,
+      "name": "R7_DAY08_REAP_SYNC_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 91612025,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 175,
+      "name": "R7_DAY08_AUTHENTICATED_STARTUP_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6917872,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 176,
+      "name": "R7_DAY08_BOOTSTRAP_RECOVERY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 86021,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 177,
+      "name": "R7_DAY08_CHILD_ATTESTATION_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6822972,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 178,
+      "name": "R7_DAY08_RUNTIME_HYDRATION_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 43617152,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 179,
+      "name": "R7_DAY08_DIAGNOSTIC_CHILD_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7061148,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 180,
+      "name": "R7_DAY08_EXTERNAL_CHURN_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8776047,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 181,
+      "name": "R7_DAY08_HARDWARE_ROOT_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6785307,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 182,
+      "name": "R7_DAY08_LIFECYCLE_RECOVERY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6838394,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 183,
+      "name": "R7_DAY08_NATIVE_SNAPSHOT_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8342915,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 184,
+      "name": "R7_DAY08_PROTECTED_AUTHORITY_EVIDENCE(1).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 13715776,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 185,
+      "name": "R7_DAY08_PROTECTED_AUTHORITY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 107890,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 186,
+      "name": "R7_DAY08_LOAD_RECOVERY_EVIDENCE(1).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7348128,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 187,
+      "name": "R7_DAY08_REQUIREMENTS_RECOVERY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 47228067,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 188,
+      "name": "R7_DAY08_LOAD_RECOVERY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 46502714,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 189,
+      "name": "R7_DAY08_SCHEDULER_RECOVERY_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 476013,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 190,
+      "name": "R7_DAY08_SCHEDULER_RECOVERY_EVIDENCE(1).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 1962,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 191,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183355).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7457833,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 192,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183406).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6995366,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 193,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183323).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 980468,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 194,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183354).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8915850,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 195,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183349).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6921558,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 196,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183335).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 225396,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 197,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183357).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6931094,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 198,
+      "name": "R7_SHUTDOWN_FINAL(20261206-183352).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 7569976,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 199,
+      "name": "R7_DAY08_SPAWN_REAP_BARRIER_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 46727375,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 200,
+      "name": "R7_DAY08_TRACED_PHASE_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 156701,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 201,
+      "name": "R7_DAY08_UNIFIED_CLOCK_EVIDENCE(2).zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 8384814,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 202,
+      "name": "R7_DAY08_UNIVERSAL_LIFECYCLE_EVIDENCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 6660647,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    },
+    {
+      "index": 203,
+      "name": "Stage70_R17_DAY07_R7_DAY08_UNIFIED_CLOCK_SOURCE.zip",
+      "metadata_matches": [
+        {
+          "size_bytes": 134255,
+          "location": "PROJECT_FOLDER"
+        }
+      ],
+      "byte_status": "UNVERIFIED"
+    }
+  ]
+}
