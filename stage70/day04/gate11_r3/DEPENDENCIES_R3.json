@@ -1,0 +1,30 @@
+{
+  "baseline_git_head": "28ab4e72f0623794fbf7feb08ab440064790aab8",
+  "production": "BLOCKED/NO-GO",
+  "day05": "NOT_OPENED",
+  "r2": {
+    "SOURCE_LT10MB": {
+      "size": 9999904,
+      "sha256": "1819ccdeee8bd2f0d087cce5b4ec51d12c9d4ab553fabceee862359a4628b0f4"
+    },
+    "QA_AND_EVIDENCE": {
+      "size": 9992443,
+      "sha256": "927e2916c97bcbe96c6a68cebff4b986caacecca6c0ad4f976924ce50e8c9e58"
+    },
+    "SHA256_CHECKSUM": {
+      "size": 9948887,
+      "sha256": "26c4debbb807bb0e71d823b2b07dbead474da0a6ff005faaf2274352fe121563"
+    }
+  },
+  "raw_original": {
+    "name": "Archive(20261201-130107).zip",
+    "size": 49213285,
+    "sha256": "165f8040583d06dd0a6b7fa2ebc1128eafdfb9a0b4ddd1469448cb3e7a65a690",
+    "status": "NOT_MATERIALIZED"
+  },
+  "prior_qa_receipts": {
+    "name": "DAY04_GATE11_R2_LOCAL_QA_RECEIPTS.json",
+    "sha256": "6e1886892ff241f2919ad1d99783a38d095bef20158d14e52cf175cf0bf1afcb"
+  },
+  "external_history": "six unchanged R2 checksum pins in run_r3.py"
+}

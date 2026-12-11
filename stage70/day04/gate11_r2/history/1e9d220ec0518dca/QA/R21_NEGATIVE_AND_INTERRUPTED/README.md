@@ -1,0 +1,1 @@
+Early local development and expectation-count mismatches are retained as negative/diagnostic evidence. Do not treat any failed or interrupted run as a PASS. Final independent three-run regression reports are in R21_STRICT_REGRESSION.

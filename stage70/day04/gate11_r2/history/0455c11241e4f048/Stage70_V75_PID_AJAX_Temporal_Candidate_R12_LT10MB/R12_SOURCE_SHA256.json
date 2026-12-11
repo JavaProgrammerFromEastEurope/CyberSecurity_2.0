@@ -1,0 +1,15 @@
+{
+  "day04": "NOT_RUN",
+  "files": {
+    "README_RU.md": "1bb7586c44dffbbe70b9da967c5404dfd1e8cca409fb84e71559bb20675e95ee",
+    "Run_Stage70_V75_PID_AJAX_Causality_R12.command": "1a6ce870138b17d606ad15183c6274e9537bf233ebcb79c788f62001863c36bd",
+    "r11_original.zip.xz": "8f2ee27b9d3437345e254dcaaa06f5bc3e46e96737cfddf333deea6d8ec8df38",
+    "r12_driver.py": "287395f0b2af027ff31b0ca407270b513b54fc2aa95ebfaeb7a3382702295be4",
+    "r12_phase_candidate.py": "26010edb422b654a77d51aa0fdc147c94409efe84da34e89527fc226268f925e",
+    "r12_runtime_patch.py": "62e3d2ec1d2fa45affd9b58c61f5c5d1a7ed121272445e4fcbbbf16310ae19fd"
+  },
+  "original_r11_sha256": "1f51162be0d3c233652d2186417363baaf74a4e7ff9300ab91ba81bd276edb2d",
+  "production": "BLOCKED/NO-GO",
+  "schema": "stage70-r12-source-manifest-v1",
+  "stage71": "NOT_OPENED"
+}
