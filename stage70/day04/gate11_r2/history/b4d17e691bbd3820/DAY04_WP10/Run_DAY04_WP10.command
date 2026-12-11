@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+shasum -a 256 -c SHA256SUMS.txt
+exec python3 -B -W error::ResourceWarning -W error::DeprecationWarning audit.py "${1:-audit}"
