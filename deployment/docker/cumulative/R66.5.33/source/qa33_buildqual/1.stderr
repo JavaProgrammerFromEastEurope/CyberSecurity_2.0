@@ -1,0 +1,11 @@
+test_arch (test_buildqual33.Tests.test_arch) ... ok
+test_entry (test_buildqual33.Tests.test_entry) ... ok
+test_good (test_buildqual33.Tests.test_good) ... ok
+test_id (test_buildqual33.Tests.test_id) ... ok
+test_multiple (test_buildqual33.Tests.test_multiple) ... ok
+test_user (test_buildqual33.Tests.test_user) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

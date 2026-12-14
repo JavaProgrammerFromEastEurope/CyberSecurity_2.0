@@ -1,0 +1,11 @@
+test_arch (test_buildreceipt33.ReceiptTests.test_arch) ... ok
+test_bool (test_buildreceipt33.ReceiptTests.test_bool) ... ok
+test_exit (test_buildreceipt33.ReceiptTests.test_exit) ... ok
+test_id (test_buildreceipt33.ReceiptTests.test_id) ... ok
+test_snapshot (test_buildreceipt33.ReceiptTests.test_snapshot) ... ok
+test_valid (test_buildreceipt33.ReceiptTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
