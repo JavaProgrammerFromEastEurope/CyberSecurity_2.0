@@ -1,0 +1,8 @@
+test_failure (test_evidence_naming33.Tests.test_failure) ... ok
+test_legacy (test_evidence_naming33.Tests.test_legacy) ... ok
+test_no_overwrite (test_evidence_naming33.Tests.test_no_overwrite) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+OK

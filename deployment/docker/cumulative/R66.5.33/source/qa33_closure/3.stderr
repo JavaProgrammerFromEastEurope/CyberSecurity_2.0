@@ -1,0 +1,8 @@
+test_bad_snapshot (test_installclosure33.Tests.test_bad_snapshot) ... ok
+test_override (test_installclosure33.Tests.test_override) ... ok
+test_platform (test_installclosure33.Tests.test_platform) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
