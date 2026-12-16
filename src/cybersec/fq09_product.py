@@ -7,6 +7,7 @@ from .fq09.receipts import canonical, digest
 from .fq09.verifier import Context
 from .fq09_contract import validate, project
 from .fq09_paths import guard
+from .fq09_vfs import read_connection
 
 
 def _pairs(pairs):
@@ -38,21 +39,17 @@ def _bound(path, expected, verified, args):
     request=digest(b'FQ09-RECEIPT-REQUEST/1\0'+canonical(verified)+args['replay_key']+args['signature'])
     body=canonical({**verified,'schema':'FQ09-RECEIPT/1','request_sha256':request,'consumption':'LOCAL_SQLITE_COMMITTED','protected_storage':'NOT_ESTABLISHED','production':'BLOCKED/NO-GO'})
     pin=digest(b'FQ09-RECEIPT/1\0'+body)
-    with guard(path,sqlite=True) as (path,fd,check):
-        uri=path.as_uri()+'?mode=ro'
-        with closing(sqlite3.connect(uri,uri=True,timeout=5)) as c:
-            c.execute('PRAGMA query_only=ON')
-            c.execute('PRAGMA trusted_schema=OFF')
-            c.execute('BEGIN')
-            actual=chain.inspect(c)
-            if actual!=expected: raise ValueError('pinned head mismatch')
-            row=c.execute('SELECT request,body,digest FROM receipts WHERE identifier=?',(identifier,)).fetchone()
-            if row!=(request,body,pin): raise ValueError('request not bound to exact receipt')
-            link=c.execute('SELECT seq,previous,head FROM receipt_chain WHERE identifier=?',(identifier,)).fetchone()
-            if not link or link[2]!=chain.link(link[0],link[1],identifier,pin): raise ValueError('receipt not chained')
-            check()
-            return ({'schema':'FQ09-CHAIN/1','count':actual[0],'head':actual[1],'anchor':'NOT_ESTABLISHED','production':'BLOCKED/NO-GO'},
-                    {'identifier':identifier,'request_sha256':request,'receipt_sha256':pin,'sequence':link[0],'link_sha256':link[2]})
+    with read_connection(path) as (c,check):
+        c.execute('BEGIN')
+        actual=chain.inspect(c)
+        if actual!=expected: raise ValueError('pinned head mismatch')
+        row=c.execute('SELECT request,body,digest FROM receipts WHERE identifier=?',(identifier,)).fetchone()
+        if row!=(request,body,pin): raise ValueError('request not bound to exact receipt')
+        link=c.execute('SELECT seq,previous,head FROM receipt_chain WHERE identifier=?',(identifier,)).fetchone()
+        if not link or link[2]!=chain.link(link[0],link[1],identifier,pin): raise ValueError('receipt not chained')
+        check()
+        return ({'schema':'FQ09-CHAIN/1','count':actual[0],'head':actual[1],'anchor':'NOT_ESTABLISHED','production':'BLOCKED/NO-GO'},
+                {'identifier':identifier,'request_sha256':request,'receipt_sha256':pin,'sequence':link[0],'link_sha256':link[2]})
 
 
 def _review():
@@ -79,3 +76,16 @@ def _review():
 
 def review_configured(version='r2'):
     return project(_review(),version)
+
+
+def report_review():
+    """Never silently omit a requested strict qualification from a report.
+
+    Unconfigured diagnostic reports keep their historical output. An explicit
+    strict/invalid mode or any partial FQ09 configuration must show denial
+    instead of removing the qualification section. Wire schema stays R2.
+    """
+    keys=('CYBERSEC_FQ09_BUNDLE','CYBERSEC_FQ09_BUNDLE_SHA256','CYBERSEC_FQ09_LEDGER')
+    if not any(k in os.environ for k in keys) and os.environ.get('CYBERSEC_FQ09_VFS_MODE','diagnostic')=='diagnostic':
+        return None
+    return review_configured()

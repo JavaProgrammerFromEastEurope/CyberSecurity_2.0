@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "bundle_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "chain": {
+          "additionalProperties": false,
+          "properties": {
+            "anchor": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "count": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "head": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "production": {
+              "const": "BLOCKED/NO-GO"
+            },
+            "schema": {
+              "const": "FQ09-CHAIN/1"
+            }
+          },
+          "required": [
+            "schema",
+            "count",
+            "head",
+            "anchor",
+            "production"
+          ],
+          "type": "object"
+        },
+        "independent_trust": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "production": {
+          "const": "BLOCKED/NO-GO"
+        },
+        "receipt_binding": {
+          "additionalProperties": false,
+          "properties": {
+            "identifier": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "link_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "receipt_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "request_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "sequence": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "identifier",
+            "request_sha256",
+            "receipt_sha256",
+            "link_sha256",
+            "sequence"
+          ],
+          "type": "object"
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "schema": {
+          "const": "FQ09-PRODUCT/1"
+        },
+        "scope": {
+          "const": "LOCAL_SYNTHETIC"
+        },
+        "verification": {
+          "additionalProperties": false,
+          "properties": {
+            "anchor_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "checkpoint_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "consumption": {
+              "const": "NOT_PERFORMED"
+            },
+            "counter": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hardware_root": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "identifier": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "independent_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "monotonic_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "production": {
+              "const": "BLOCKED/NO-GO"
+            },
+            "protected_storage": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "registry_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "registry_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "replay_resistance": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "result": {
+              "const": "PASS"
+            },
+            "rollback_resistance": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "schema": {
+              "const": "FQ09-REPLAY/1"
+            },
+            "scope": {
+              "const": "LOCAL_SYNTHETIC"
+            },
+            "state_sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "time_trust": {
+              "const": "NOT_ESTABLISHED"
+            }
+          },
+          "required": [
+            "schema",
+            "result",
+            "scope",
+            "counter",
+            "state_sha256",
+            "checkpoint_sha256",
+            "identifier",
+            "registry_sha256",
+            "monotonic_trust",
+            "rollback_resistance",
+            "time_trust",
+            "hardware_root",
+            "protected_storage",
+            "independent_trust",
+            "anchor_trust",
+            "replay_resistance",
+            "registry_trust",
+            "production",
+            "consumption"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "result",
+        "scope",
+        "production",
+        "independent_trust",
+        "verification",
+        "chain",
+        "bundle_sha256",
+        "receipt_binding"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "independent_trust": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "production": {
+          "const": "BLOCKED/NO-GO"
+        },
+        "result": {
+          "const": "DENIED"
+        },
+        "schema": {
+          "const": "FQ09-PRODUCT/1"
+        },
+        "scope": {
+          "const": "LOCAL_SYNTHETIC"
+        }
+      },
+      "required": [
+        "schema",
+        "result",
+        "scope",
+        "production",
+        "independent_trust"
+      ],
+      "type": "object"
+    }
+  ]
+}

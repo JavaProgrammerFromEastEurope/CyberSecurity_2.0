@@ -146,9 +146,10 @@ def render_html_report(
     ) if profile == "technical" else ""
 
     fq09_section = ""
-    if __import__("os").environ.get("CYBERSEC_FQ09_BUNDLE"):
-        from cybersec.fq09_product import review_configured
-        fq09_section = "<section><h2>FQ09 offline qualification</h2><pre>" + _e(__import__("json").dumps(review_configured(), sort_keys=True)) + "</pre></section>"
+    from cybersec.fq09_product import report_review
+    qualification = report_review()
+    if qualification is not None:
+        fq09_section = "<section><h2>FQ09 offline qualification</h2><pre>" + _e(__import__("json").dumps(qualification, sort_keys=True)) + "</pre></section>"
     return f'''<!doctype html>
 <html lang="en">
 <head>

@@ -2,16 +2,42 @@
 from .fq08_historical import accounting_consumer, accounting_reporting, native_pdf
 from .fq09_paths import guard
 from contextlib import ExitStack
-import os, tempfile, stat
+import os, tempfile, stat, base64, json, subprocess, sys
+from .fq09_vfs import mode, snapshot
 from pathlib import Path
 
+def _strict(path,profile,operation,font=None):
+    with ExitStack() as stack:
+        _,image,check=stack.enter_context(snapshot(path))
+        font_data=None
+        if font is not None:
+            _,fd,_=stack.enter_context(guard(font))
+            with os.fdopen(os.dup(fd),'rb') as f:raw=f.read(16*1024*1024+1)
+            if not 1<=len(raw)<=16*1024*1024:raise ValueError('font limit')
+            font_data=base64.b64encode(raw).decode('ascii')
+        req={'image':base64.b64encode(image).decode('ascii'),'profile':profile,'operation':operation,'font':font_data}
+        p=subprocess.run([sys.executable,'-B','-m','cybersec.fq09_vfs_worker'],input=json.dumps(req).encode(),capture_output=True,timeout=60)
+        if p.returncode or len(p.stdout)>128*1024*1024:raise ValueError('strict historical worker denied')
+        result=json.loads(p.stdout)
+        if operation=='review' and profile=='persistent':
+            detail=result['accounting']['detail']
+            detail['approvals']={k:tuple(v) for k,v in detail['approvals'].items()}
+            detail['original_receipts']=[tuple(v) for v in detail['original_receipts']]
+        if operation=='render':result['pdf']=base64.b64decode(result['pdf'],validate=True)
+        elif operation=='native':result=(base64.b64decode(result[0],validate=True),result[1])
+        check()
+        return result
+
+
 def review(path, profile):
+    if mode() in ('required','kernel-required'):return _strict(path,profile,'review')
     with guard(path,sqlite=True) as (p,_,check):
         result=accounting_consumer.snapshot(p,profile=profile)
         check()
         return result
 
 def render(path,profile,*,font=None):
+    if mode() in ('required','kernel-required'):return _strict(path,profile,'native' if font is not None else 'render',font)
     with ExitStack() as stack:
         p,_,check=stack.enter_context(guard(path,sqlite=True))
         if font is not None:
