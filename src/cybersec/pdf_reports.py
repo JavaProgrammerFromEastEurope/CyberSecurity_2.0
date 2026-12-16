@@ -101,6 +101,15 @@ def write_pdf_report(data: dict[str, Any], output: str | Path, *, profile: str =
     heading('Appendix — evidence and limitations')
     paragraph('Evidence and URLs are reproduced as untrusted plain text. No active verification, network retrieval, or scanner execution occurred during report generation.')
     paragraph('This report may contain sensitive security information. Share only with authorized recipients. Missing reproduction steps are explicitly marked as not recorded.')
+    if os.environ.get('CYBERSEC_FQ09_BUNDLE'):
+        from cybersec.fq09_product import review_configured
+        heading('FQ09 offline qualification')
+        result = review_configured()
+        # Preserve every field in bounded, escaped individual lines, not one truncated JSON blob.
+        for key, value in sorted(result.items()):
+            if isinstance(value, dict):
+                for field, item in sorted(value.items()): paragraph(f'{key}.{field}: {item}')
+            else: paragraph(f'{key}: {value}')
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix='.cybersec-pdf-', suffix='.pdf', dir=output.parent)

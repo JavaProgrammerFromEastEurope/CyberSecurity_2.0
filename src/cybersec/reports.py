@@ -145,6 +145,10 @@ def render_html_report(
         '<th>Finished</th></tr></thead><tbody>' + job_rows + '</tbody></table></div></section>'
     ) if profile == "technical" else ""
 
+    fq09_section = ""
+    if __import__("os").environ.get("CYBERSEC_FQ09_BUNDLE"):
+        from cybersec.fq09_product import review_configured
+        fq09_section = "<section><h2>FQ09 offline qualification</h2><pre>" + _e(__import__("json").dumps(review_configured(), sort_keys=True)) + "</pre></section>"
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -162,6 +166,7 @@ section{{margin:28px 0}}h2{{font-size:23px;margin:0 0 14px}}h3{{font-size:19px;m
 </style></head>
 <body><header><h1>{_e(project_name)}</h1><p>{"Executive summary" if profile == "executive" else "Technical assessment report"} · Generated {_e(generated)}</p><p>{len(targets)} target(s) · {len(jobs)} job(s) · {len(findings)} unique finding(s)</p><p>Assessment window: {_e(assessment_start)} — {_e(assessment_end)}</p></header>
 <main>
+{fq09_section}
 <section><h2>Executive summary</h2><div class="metrics">{severity_cards}</div>
 <p>This report summarizes recorded scanner and manually entered findings. Severity reflects the source/analyst classification; confidence describes how strongly the result is supported.</p></section>
 <section><h2>Priority overview</h2><div class="metrics">{priority_cards}</div><p class="panel">P1–P4 and the 0–10 risk score are internal triage heuristics, not CVSS scores and not proof of exploitability. Validate findings manually before making remediation or disclosure decisions.</p></section>

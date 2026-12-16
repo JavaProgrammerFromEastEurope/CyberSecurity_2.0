@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "FQ09-PRODUCT/1"
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "scope": {
+          "const": "LOCAL_SYNTHETIC"
+        },
+        "production": {
+          "const": "BLOCKED/NO-GO"
+        },
+        "independent_trust": {
+          "const": "NOT_ESTABLISHED"
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "FQ09-REPLAY/1"
+            },
+            "result": {
+              "const": "PASS"
+            },
+            "scope": {
+              "const": "LOCAL_SYNTHETIC"
+            },
+            "counter": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "state_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "checkpoint_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "identifier": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "registry_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "monotonic_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "rollback_resistance": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "time_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "hardware_root": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "protected_storage": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "independent_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "anchor_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "replay_resistance": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "registry_trust": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "production": {
+              "const": "BLOCKED/NO-GO"
+            },
+            "consumption": {
+              "const": "NOT_PERFORMED"
+            }
+          },
+          "required": [
+            "schema",
+            "result",
+            "scope",
+            "counter",
+            "state_sha256",
+            "checkpoint_sha256",
+            "identifier",
+            "registry_sha256",
+            "monotonic_trust",
+            "rollback_resistance",
+            "time_trust",
+            "hardware_root",
+            "protected_storage",
+            "independent_trust",
+            "anchor_trust",
+            "replay_resistance",
+            "registry_trust",
+            "production",
+            "consumption"
+          ],
+          "additionalProperties": false
+        },
+        "chain": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "FQ09-CHAIN/1"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "anchor": {
+              "const": "NOT_ESTABLISHED"
+            },
+            "production": {
+              "const": "BLOCKED/NO-GO"
+            }
+          },
+          "required": [
+            "schema",
+            "count",
+            "head",
+            "anchor",
+            "production"
+          ],
+          "additionalProperties": false
+        },
+        "bundle_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "schema",
+        "result",
+        "scope",
+        "production",
+        "independent_trust",
+        "verification",
+        "chain",
+        "bundle_sha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "FQ09-PRODUCT/1"
+        },
+        "result": {
+          "const": "DENIED"
+        },
+        "scope": {
+          "const": "LOCAL_SYNTHETIC"
+        },
+        "production": {
+          "const": "BLOCKED/NO-GO"
+        },
+        "independent_trust": {
+          "const": "NOT_ESTABLISHED"
+        }
+      },
+      "required": [
+        "schema",
+        "result",
+        "scope",
+        "production",
+        "independent_trust"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
