@@ -33,6 +33,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    sub.add_parser("fq08-publication-review", help="Read-only historical publication inventory").add_argument("--root", required=True)
+    historical_report = sub.add_parser("fq08-report-review", help="Read-only historical report on stdout")
+    historical_report.add_argument("--ledger", required=True)
+    historical_report.add_argument("--profile", choices=("persistent", "canonical"), required=True)
+    historical_report.add_argument("--format", choices=("json", "html", "dashboard", "pdf", "native-pdf"), required=True)
+    historical_report.add_argument("--font")
+    historical = sub.add_parser("fq08-review", help="Read-only historical FQ08 accounting")
+    historical.add_argument("--ledger", required=True)
+    historical.add_argument("--profile", choices=("persistent", "canonical"), required=True)
+    sub.add_parser("fq09-review", help="Read-only offline FQ09 review").add_argument("--contract", choices=("legacy", "r2", "2"), default="r2")
     sub.add_parser("init", help="Initialize local database")
     sub.add_parser("host-preflight", help="Read-only Ubuntu Server 26.10 host compatibility and NO-GO admission audit")
     sub.add_parser("host65-preflight", help="Read-only Stage 65 cross-UID and independent cgroup admission NO-GO audit")
@@ -279,6 +289,35 @@ def main(argv: list[str] | None = None) -> int:
         from cybersec.logging_setup import configure_logging
         configure_logging()
     try:
+        if args.command in ("fq08-review", "fq08-publication-review"):
+            from cybersec.fq08_review import review, publication, publication_exit
+            import sqlite3, subprocess
+            try:
+                result = review(args.ledger, args.profile) if args.command == "fq08-review" else publication(args.root)
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, subprocess.TimeoutExpired):
+                print(json.dumps({"result":"DENIED","production":"BLOCKED/NO-GO"}))
+                return 1
+            print(json.dumps(result, sort_keys=True, ensure_ascii=True))
+            return publication_exit(result) if args.command == "fq08-publication-review" else 0
+        if args.command == "fq08-report-review":
+            from cybersec.fq08_review import render
+            import sqlite3, subprocess
+            try:
+                if (args.format == "native-pdf") != bool(args.font): raise ValueError("explicit font only for native-pdf")
+                result = render(args.ledger, args.profile, font=args.font)
+                if args.format == "native-pdf": sys.stdout.buffer.write(result[0])
+                elif args.format == "pdf": sys.stdout.buffer.write(result["pdf"])
+                elif args.format == "dashboard": print(json.dumps(result["dashboard"], sort_keys=True))
+                else: print(result[args.format])
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, subprocess.TimeoutExpired):
+                print(json.dumps({"result":"DENIED","production":"BLOCKED/NO-GO"}), file=sys.stderr)
+                return 1
+            return 0
+        if args.command == "fq09-review":
+            from cybersec.fq09_product import review_configured
+            result = review_configured(args.contract)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["result"] == "PASS" else 1
         if args.command == "evidence" and args.evidence_command == "verify-offline":
             from cybersec.evidence_offline import verify_file
             result = verify_file(args.input, args.public_key, args.custody_events)
