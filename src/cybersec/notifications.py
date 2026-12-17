@@ -179,7 +179,14 @@ def check_delivery_config() -> dict:
     allowed = [host.strip().lower() for host in os.environ.get("CYBERSEC_WEBHOOK_ALLOWED_HOSTS", "").split(",") if host.strip()]
     if not destination:
         return {"valid": False, "configured": False, "reason": "CYBERSEC_WEBHOOK_URL is not configured", "allowed_hosts_configured": bool(allowed)}
-    parsed = urlsplit(destination)
+    try:
+        parsed = urlsplit(destination)
+        port = parsed.port
+        if port is not None and not 1 <= port <= 65535:
+            raise ValueError("invalid port")
+    except ValueError:
+        return {"valid": False, "configured": True, "scheme": None, "hostname": None,
+                "allowed_hosts_configured": bool(allowed), "reason": "Malformed webhook URL or port"}
     valid = parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password and not parsed.fragment
     reason = None if valid else "URL must be HTTPS, include a hostname, contain no embedded credentials, and have no fragment"
     if valid and allowed and parsed.hostname.lower() not in allowed:

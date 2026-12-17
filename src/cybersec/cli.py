@@ -4,9 +4,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import stat
 from pathlib import Path
 
-from cybersec.config import database_path
+from cybersec.config import configured_data_dir, database_path
 from cybersec.artifacts import import_artifact_file, replay_artifact
 from cybersec.repository import Repository
 from cybersec.runner import JobRunner
@@ -24,6 +25,43 @@ from cybersec.observability import queue_metrics, queue_diagnostics
 
 def _repository() -> Repository:
     return Repository(database_path())
+
+
+def _report_export_paths(output_arg: str, manifest_arg: str | None) -> tuple[Path, Path]:
+    """Reject obvious destination collisions before any repository or file mutation.
+
+    This is a preflight for ordinary local operation, not a TOCTOU-safe MAC boundary.
+    Existing distinct regular output files remain overwrite-compatible.
+    """
+    output = Path(output_arg)
+    manifest = Path(manifest_arg) if manifest_arg else Path(str(output) + ".manifest.json")
+    def aliases(a: Path, b: Path) -> bool:
+        if a.resolve() == b.resolve():
+            return True
+        try:
+            return a.samefile(b)
+        except FileNotFoundError:
+            return False
+        except NotADirectoryError:
+            return False
+    def overlaps(a: Path, b: Path) -> bool:
+        x, y = a.resolve(), b.resolve()
+        return aliases(a, b) or x in y.parents or y in x.parents
+    if overlaps(output, manifest):
+        raise ValueError("Report output and manifest must be distinct, non-overlapping paths.")
+    db = configured_data_dir() / "cybersec.db"
+    protected = (db, *(Path(str(db) + ext) for ext in ("-wal", "-shm", "-journal")))
+    for path in (output, manifest):
+        if any(overlaps(path, item) for item in protected):
+            raise ValueError("Report destination overlaps database or journal paths.")
+        if path.is_symlink():
+            raise ValueError("Report destination must not be a symbolic link.")
+        if path.exists() and not stat.S_ISREG(path.stat().st_mode):
+            raise ValueError("Report destination must be a regular file.")
+        for parent in path.parents:
+            if parent.exists() and not parent.is_dir():
+                raise ValueError("Report destination parent must be a directory.")
+    return output, manifest
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -285,10 +323,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command == "alert" and getattr(args, "alert_command", None) == "worker":
-        from cybersec.logging_setup import configure_logging
-        configure_logging()
     try:
+        if args.command == "alert" and getattr(args, "alert_command", None) == "worker":
+            from cybersec.logging_setup import configure_logging
+            configure_logging()
         if args.command in ("fq08-review", "fq08-publication-review"):
             from cybersec.fq08_review import review, publication, publication_exit
             import sqlite3, subprocess
@@ -385,6 +423,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "remote":
             from cybersec.api_client_cli import run_remote_command
             return run_remote_command(args)
+        if args.command == "report" and args.report_command == "verify":
+            result = verify_export_manifest(args.input, args.manifest)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["valid"] else 1
+        export_paths = None
+        if args.command == "report" and args.report_command == "export":
+            export_paths = _report_export_paths(args.output, args.manifest_output)
         repo = _repository()
         if args.command == "init":
             print(f"Initialized database at: {repo.db_path}")
@@ -628,11 +673,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(json.dumps(list_deliveries(repo), indent=2, ensure_ascii=False))
         elif args.command == "report":
-            if args.report_command == "verify":
-                result = verify_export_manifest(args.input, args.manifest)
-                print(json.dumps(result, indent=2, ensure_ascii=False))
-                return 0 if result["valid"] else 1
-            elif args.report_command == "history-html":
+            if args.report_command == "history-html":
                 data = build_history_analytics(repo, target_id=args.target_id, limit=args.limit, since=args.since, until=args.until)
                 output = Path(args.output); output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(render_history_html(data), encoding="utf-8")
@@ -661,18 +702,20 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 print(f"Exported {args.profile} HTML assessment report to: {output}")
             else:
-                output = Path(args.output)
+                if export_paths is None:
+                    raise ValueError("Report export destinations were not validated.")
+                output, manifest_path = export_paths
                 output.parent.mkdir(parents=True, exist_ok=True)
                 data = repo.export_data()
                 output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-                manifest_path = Path(args.manifest_output) if args.manifest_output else Path(str(output) + ".manifest.json")
                 manifest_path.parent.mkdir(parents=True, exist_ok=True)
                 manifest = build_export_manifest(output, data)
                 manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 print(f"Exported JSON report to: {output}")
                 print(f"Wrote integrity manifest to: {manifest_path} (sha256={manifest['sha256']})")
         return 0
-    except (ValueError, PermissionError, ScopeError, LookupError, RuntimeError, TimeoutError) as exc:
+    except (ValueError, PermissionError, ScopeError, LookupError, RuntimeError, TimeoutError,
+            FileNotFoundError, FileExistsError, NotADirectoryError, IsADirectoryError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 

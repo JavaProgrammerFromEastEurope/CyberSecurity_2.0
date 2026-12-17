@@ -85,6 +85,10 @@ class CyberSecAPIClient:
         if not math.isfinite(retry_backoff) or retry_backoff < 0:
             raise ValueError("retry_backoff must be finite and not negative")
         parsed = urlsplit(base_url.rstrip("/"))
+        # Validate port at configuration admission, not on the first request.
+        port = parsed.port
+        if port is not None and not 1 <= port <= 65535:
+            raise ValueError("base_url port must be between 1 and 65535")
         if parsed.scheme != "http" or not parsed.hostname:
             raise ValueError("base_url must be an HTTP loopback origin")
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
