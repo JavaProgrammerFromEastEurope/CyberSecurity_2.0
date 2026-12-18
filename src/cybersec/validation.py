@@ -91,12 +91,14 @@ def verify_export_manifest(export_path: str | Path, manifest_path: str | Path) -
     try:
         manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
         raw = export_file.read_bytes()
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         return {"valid": False, "error": str(exc)}
+    if not isinstance(manifest, dict):
+        return {"valid": False, "error": "Manifest must be a JSON object."}
     digest = hashlib.sha256(raw).hexdigest()
     checks = {
         "sha256_matches": digest == manifest.get("sha256"),
-        "size_matches": len(raw) == manifest.get("size_bytes"),
+        "size_matches": type(manifest.get("size_bytes")) is int and len(raw) == manifest["size_bytes"],
         "filename_matches": export_file.name == manifest.get("file"),
     }
     return {"valid": all(checks.values()), "checks": checks, "actual_sha256": digest}

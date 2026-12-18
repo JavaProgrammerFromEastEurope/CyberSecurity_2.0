@@ -37,6 +37,7 @@ def _json_bytes(value: object) -> bytes:
 
 def _openapi_document() -> dict:
     """Small self-contained OpenAPI 3.1 description for supported routes."""
+    from cybersec.fq09_contract import http_schema, PASS, DENIED, VERSIONS
     protected = [{"BearerAuth": []}]
     page_params = [
         {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": MAX_LIMIT, "default": DEFAULT_LIMIT}},
@@ -55,6 +56,9 @@ def _openapi_document() -> dict:
             "/health": {"get": {"summary": "Public local health check", "responses": {"200": {"description": "Service health"}}}},
             "/openapi.json": {"get": {"summary": "OpenAPI description", "responses": {"200": {"description": "OpenAPI 3.1 document"}}}},
             "/dashboard": {"get": {"summary": "Serve local read-only dashboard UI", "responses": {"200": {"description": "Dashboard HTML"}}}},
+            "/api/v1/fq09/review": {"get": {"summary": "Read-only FQ09 receipt-bound offline qualification", "security": protected, "responses": {"200": {"description": "Offline PASS", "content": {"application/json": {"schema": http_schema(PASS)}}}, "409": {"description": "Denied", "content": {"application/json": {"schema": http_schema(DENIED)}}}, "401": {"description": "Unauthorized"}, "400": {"description": "Unexpected query"}}}},
+            "/api/v1/fq09/review-legacy": {"get": {"summary": "Read-only FQ09 receipt-bound offline qualification", "security": protected, "responses": {"200": {"description": "Offline PASS", "content": {"application/json": {"schema": http_schema(VERSIONS["legacy"][0])}}}, "409": {"description": "Denied", "content": {"application/json": {"schema": http_schema(VERSIONS["legacy"][1])}}}, "401": {"description": "Unauthorized"}, "400": {"description": "Unexpected query"}}}},
+            "/api/v2/fq09/review": {"get": {"summary": "Read-only FQ09 receipt-bound offline qualification", "security": protected, "responses": {"200": {"description": "Offline PASS", "content": {"application/json": {"schema": http_schema(VERSIONS["2"][0])}}}, "409": {"description": "Denied", "content": {"application/json": {"schema": http_schema(VERSIONS["2"][1])}}}, "401": {"description": "Unauthorized"}, "400": {"description": "Unexpected query"}}}},
             "/api/v1/targets": list_operation("List registered targets"),
             "/api/v1/jobs": list_operation("List queued and historical jobs", [{"name": "status", "in": "query", "schema": {"type": "string"}}, {"name": "tool", "in": "query", "schema": {"type": "string"}}]),
             "/api/v1/findings": list_operation("List normalized findings", [{"name": "severity", "in": "query", "schema": {"type": "string", "enum": ["Critical", "High", "Medium", "Low", "Info"]}}, {"name": "source_tool", "in": "query", "schema": {"type": "string"}}]),
@@ -281,6 +285,11 @@ def make_handler(repo: Repository, token: str):
                 self._error(401, "Bearer token required", "unauthorized")
                 return
             try:
+                if path in ("/fq09/review", "/fq09/review-legacy", "/api/v2/fq09/review"):
+                    from cybersec.fq09_product import review_configured
+                    if query: raise ValueError("No query parameters allowed")
+                    result = review_configured({"/fq09/review":"r2", "/fq09/review-legacy":"legacy", "/api/v2/fq09/review":"2"}[path])
+                    self._send(200 if result["result"] == "PASS" else 409, result); return
                 if path == "/risk/policy/evidence/custody/checkpoints":
                     raw_limit = self._single(query, "limit", "100")
                     self._send(200, repo.list_risk_policy_evidence_custody_checkpoints(limit=int(raw_limit))); return

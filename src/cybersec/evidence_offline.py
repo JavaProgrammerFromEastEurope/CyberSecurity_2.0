@@ -9,13 +9,98 @@ import base64
 import hashlib
 import hmac
 import json
+import errno
+import math
+import os
+import re
+import stat
 from pathlib import Path
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 
-def canonical(value: dict) -> bytes:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+MAX_EVIDENCE_BYTES = 16 * 1024 * 1024
+MAX_KEY_BYTES = 4096
+
+
+def read_regular(path: str | Path, limit: int = MAX_EVIDENCE_BYTES) -> bytes:
+    """Bounded single-FD read; reject special files and leaf symlinks.
+
+    Parent directory identity and concurrent in-place writes are not attested.
+    Linux/macOS no-follow and nonblocking open prevent FIFO hangs/leaf traversal.
+    """
+    if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_NONBLOCK"):
+        raise ValueError("Offline regular-file admission requires no-follow and nonblocking open")
+    initial = os.lstat(path)
+    if not stat.S_ISREG(initial.st_mode) or initial.st_size > limit:
+        raise ValueError("Offline input must be a regular file within the size limit")
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise ValueError("Offline input must not be a symbolic link") from exc
+        raise
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > limit or (initial.st_dev, initial.st_ino) != (info.st_dev, info.st_ino):
+            raise ValueError("Offline input must be a regular file within the size limit")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("Offline input exceeded the size limit")
+        return raw
+    finally:
+        os.close(fd)
+
+
+def strict_json(raw: bytes | str):
+    """Reject ambiguous JSON, nonfinite numbers (including exponent overflow)."""
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate JSON member")
+            result[key] = value
+        return result
+
+    def finite(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError("Nonfinite JSON number")
+        return value
+
+    def constant(_):
+        raise ValueError("Nonfinite JSON constant")
+
+    try:
+        text = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+        value = json.loads(text, object_pairs_hook=pairs, parse_float=finite, parse_constant=constant)
+        canonical(value)  # Check Unicode encodability and depth before dispatch.
+    except (UnicodeError, RecursionError) as exc:
+        raise ValueError("Invalid Unicode or excessive JSON depth") from exc
+    return value
+
+
+def canonical(value) -> bytes:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def _digest(value) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _schema(value, name):
+    return isinstance(value, dict) and value.get("format") == name and type(value.get("schema_version")) is int and value["schema_version"] == 1
+
+
+def _count_head(checkpoint):
+    count = checkpoint.get("event_count")
+    head = checkpoint.get("head_hash")
+    if type(count) is not int or count < 0:
+        raise ValueError("event_count must be a non-negative integer")
+    if (count == 0 and head is not None) or (count > 0 and not _digest(head)):
+        raise ValueError("Checkpoint head does not match the event count")
+    return count
 
 
 def _decode_key(value: str) -> bytes:
@@ -29,7 +114,7 @@ def _decode_key(value: str) -> bytes:
 
 
 def verify_bundle(bundle: dict, trusted_public_key_b64: str | None = None) -> dict:
-    if not isinstance(bundle, dict) or bundle.get("format") != "cybersec-policy-evidence-bundle" or bundle.get("schema_version") != 1:
+    if not _schema(bundle, "cybersec-policy-evidence-bundle"):
         raise ValueError("Unsupported evidence bundle format or schema version")
     manifest, evidence, signature = bundle.get("manifest"), bundle.get("evidence"), bundle.get("signature")
     if not isinstance(manifest, dict) or not isinstance(evidence, dict) or not isinstance(signature, dict):
@@ -38,13 +123,14 @@ def verify_bundle(bundle: dict, trusted_public_key_b64: str | None = None) -> di
     if not isinstance(snapshot, dict):
         raise ValueError("Bundle evidence snapshot must be an object")
     evidence_digest = hashlib.sha256(canonical(snapshot)).hexdigest()
-    evidence_ok = hmac.compare_digest(evidence_digest, str(manifest.get("evidence_sha256", "")))
+    expected_evidence = manifest.get("evidence_sha256")
+    evidence_ok = _digest(expected_evidence) and hmac.compare_digest(evidence_digest, expected_evidence)
     core = {k: v for k, v in bundle.items() if k != "signature"}
     core_manifest = dict(core.get("manifest", {}))
     expected_digest = core_manifest.pop("bundle_sha256", None)
     core["manifest"] = core_manifest
     actual_digest = hashlib.sha256(canonical(core)).hexdigest()
-    bundle_ok = isinstance(expected_digest, str) and hmac.compare_digest(actual_digest, expected_digest)
+    bundle_ok = _digest(expected_digest) and hmac.compare_digest(actual_digest, expected_digest)
     algorithm = signature.get("algorithm")
     signature_ok = None
     if algorithm == "Ed25519":
@@ -63,6 +149,9 @@ def verify_bundle(bundle: dict, trusted_public_key_b64: str | None = None) -> di
                 signature_reason = "invalid_signature_or_public_key"
     elif algorithm == "none" and signature.get("value") is None:
         signature_reason = "unsigned_integrity_only"
+        if trusted_public_key_b64 is not None:
+            signature_ok = False
+            signature_reason = "explicit_key_requires_signed_bundle"
     elif algorithm == "HMAC-SHA256":
         signature_ok = False
         signature_reason = "hmac_requires_shared_secret_not_supported_by_offline_public_key_verifier"
@@ -81,11 +170,14 @@ def verify_bundle(bundle: dict, trusted_public_key_b64: str | None = None) -> di
 def verify_checkpoint(checkpoint: dict, trusted_public_key_b64: str) -> dict:
     if not trusted_public_key_b64:
         raise ValueError("A trusted public key is required for checkpoint verification")
-    if not isinstance(checkpoint, dict) or checkpoint.get("format") != "cybersec-custody-checkpoint" or checkpoint.get("schema_version") != 1:
+    if not _schema(checkpoint, "cybersec-custody-checkpoint"):
         raise ValueError("Unsupported custody checkpoint format or schema version")
     fields = ("format", "schema_version", "checkpoint_id", "event_count", "head_hash", "key_id", "algorithm", "created_by", "created_at")
     if any(field not in checkpoint for field in fields) or checkpoint.get("algorithm") != "Ed25519":
         raise ValueError("Checkpoint is missing required fields or uses an unsupported algorithm")
+    count = _count_head(checkpoint)
+    if any(not isinstance(checkpoint[field], str) or not checkpoint[field].strip() for field in ("checkpoint_id", "key_id", "created_by", "created_at")):
+        raise ValueError("Checkpoint text fields must be nonempty strings")
     payload = {field: checkpoint[field] for field in fields}
     try:
         key = Ed25519PublicKey.from_public_bytes(_decode_key(trusted_public_key_b64))
@@ -93,12 +185,6 @@ def verify_checkpoint(checkpoint: dict, trusted_public_key_b64: str) -> dict:
         key.verify(signature, canonical(payload))
     except Exception:
         return {"valid": False, "signature_valid": False, "reason": "invalid_signature_or_public_key", "database_accessed": False}
-    try:
-        count = int(checkpoint["event_count"])
-    except (TypeError, ValueError) as exc:
-        raise ValueError("event_count must be an integer") from exc
-    if count < 0:
-        raise ValueError("event_count must be non-negative")
     return {"valid": True, "signature_valid": True, "chain_prefix_valid": None,
             "event_count": count, "head_hash": checkpoint["head_hash"], "key_id": checkpoint["key_id"],
             "note": "Signature verified offline. Chain-prefix verification requires the exported custody events.",
@@ -107,19 +193,36 @@ def verify_checkpoint(checkpoint: dict, trusted_public_key_b64: str) -> dict:
 
 def verify_custody_events(checkpoint: dict, events: list[dict]) -> dict:
     """Verify an exported ordered event list against a checkpoint's signed prefix."""
-    count = int(checkpoint.get("event_count", -1))
-    if count < 0 or len(events) < count:
+    count = _count_head(checkpoint)
+    if not isinstance(events, list) or len(events) < count:
         return {"valid": False, "chain_prefix_valid": False, "reason": "insufficient_events", "checked_events": 0}
     previous_hash = None
     for index, event in enumerate(events[:count]):
-        details = event.get("details")
-        if details is None and isinstance(event.get("details_json"), str):
-            details = json.loads(event["details_json"])
-        payload = {"event_type": event["event_type"], "actor": event["actor"], "evidence_id": event.get("evidence_id"),
-                   "evaluation_id": event.get("evaluation_id"), "bundle_sha256": event["bundle_sha256"], "details": details or {},
-                   "previous_hash": previous_hash, "created_at": event["created_at"]}
-        digest = hashlib.sha256(canonical(payload)).hexdigest()
-        if event.get("previous_hash") != previous_hash or not hmac.compare_digest(digest, str(event.get("event_hash", ""))):
+        try:
+            if not isinstance(event, dict):
+                raise ValueError("event must be an object")
+            details = event.get("details")
+            if isinstance(event.get("details_json"), str):
+                parsed = strict_json(event["details_json"])
+                if details is not None and canonical(details) != canonical(parsed):
+                    raise ValueError("conflicting event details")
+                details = parsed
+            if details is None:
+                details = {}
+            if not isinstance(details, dict):
+                raise ValueError("event details must be an object")
+            # The bundle digest is claimed evidence data, including historical
+            # failed-verification markers such as "invalid-digest". Only the
+            # chain entry digest is an integrity control here.
+            if not _digest(event.get("event_hash")) or not isinstance(event.get("bundle_sha256"), str):
+                raise ValueError("event digest format")
+            payload = {"event_type": event["event_type"], "actor": event["actor"], "evidence_id": event.get("evidence_id"),
+                       "evaluation_id": event.get("evaluation_id"), "bundle_sha256": event["bundle_sha256"], "details": details,
+                       "previous_hash": previous_hash, "created_at": event["created_at"]}
+            digest = hashlib.sha256(canonical(payload)).hexdigest()
+        except (ValueError, KeyError, TypeError, RecursionError):
+            return {"valid": False, "chain_prefix_valid": False, "reason": "invalid_event_shape", "failed_event_index": index, "checked_events": index}
+        if event.get("previous_hash") != previous_hash or not hmac.compare_digest(digest, event["event_hash"]):
             return {"valid": False, "chain_prefix_valid": False, "reason": "event_hash_mismatch", "failed_event_index": index, "checked_events": index}
         previous_hash = event["event_hash"]
     expected_head = previous_hash if count else None
@@ -129,8 +232,8 @@ def verify_custody_events(checkpoint: dict, events: list[dict]) -> dict:
 
 
 def verify_file(path: str | Path, public_key_path: str | Path | None = None, custody_events_path: str | Path | None = None) -> dict:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    key = Path(public_key_path).read_text(encoding="utf-8").strip() if public_key_path else None
+    data = strict_json(read_regular(path))
+    key = read_regular(public_key_path, MAX_KEY_BYTES).decode("utf-8").strip() if public_key_path else None
     if isinstance(data, dict) and data.get("format") == "cybersec-policy-evidence-bundle":
         if custody_events_path:
             raise ValueError("--custody-events is only valid with a custody checkpoint")
@@ -140,7 +243,7 @@ def verify_file(path: str | Path, public_key_path: str | Path | None = None, cus
             raise ValueError("A trusted public-key file is required for checkpoint verification")
         result = verify_checkpoint(data, key)
         if custody_events_path:
-            event_data = json.loads(Path(custody_events_path).read_text(encoding="utf-8"))
+            event_data = strict_json(read_regular(custody_events_path))
             events = event_data.get("events") if isinstance(event_data, dict) else event_data
             if not isinstance(events, list):
                 raise ValueError("Custody events file must be a JSON array or an object with an events array")

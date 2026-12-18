@@ -54,11 +54,15 @@ def test_preview_does_not_send_or_change_status(tmp_path):
 def test_delivery_requires_confirmation_and_https(monkeypatch, tmp_path):
     repo = setup_event(tmp_path)
     monkeypatch.setenv("CYBERSEC_WEBHOOK_URL", "http://example.org/hook")
+    fake = FakeOpener([])
     with pytest.raises(PermissionError, match="explicit --confirm"):
-        deliver_event(repo, 1)
-    with pytest.raises(ValueError, match="HTTPS"):
-        deliver_event(repo, 1, confirmed=True)
+        deliver_event(repo, 1, opener=fake)
+    # R15 rejects ambiguous or non-HTTPS configuration before delivery.
+    with pytest.raises(ValueError, match=r"^Malformed or ambiguous webhook URL or allowlist$"):
+        deliver_event(repo, 1, confirmed=True, opener=fake)
+    assert fake.requests == []
     assert list_deliveries(repo) == []
+    assert preview_event(repo, 1)["status"] == "pending"
 
 
 def test_successful_delivery_is_audited_and_acknowledged(monkeypatch, tmp_path):

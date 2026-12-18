@@ -109,6 +109,12 @@ class ZapPassiveAdapter:
         self.max_wait = max_wait
         self.poll_interval = poll_interval
         parsed = urlparse(self.api_url)
+        try:
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError("Invalid ZAP API port.") from exc
+        if parsed.netloc.endswith(":") or port == 0:
+            raise ValueError("Invalid ZAP API port.")
         if parsed.scheme != "http" or not parsed.hostname:
             raise ValueError("ZAP API must use http:// on a loopback address (for example http://127.0.0.1:8080).")
         try:
