@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import time
 from typing import Callable
 
@@ -24,9 +25,14 @@ def run_worker(repo, *, worker_id: str, lease_seconds: int = 60, max_events: int
     """Process queue events until stopped or max_events reached. max_events=0 means unlimited."""
     if not confirmed:
         raise PermissionError("Worker requires explicit confirmation because it may transmit webhook payloads.")
+    worker_id = worker_id.strip()
+    if not worker_id or len(worker_id) > 128:
+        raise ValueError("Worker ID must be 1-128 characters.")
+    if not 5 <= lease_seconds <= 3600:
+        raise ValueError("Lease duration must be between 5 and 3600 seconds.")
     if max_events < 0:
         raise ValueError("max_events must be zero (unlimited) or positive.")
-    if idle_seconds < 0.1 or idle_seconds > 300:
+    if not math.isfinite(idle_seconds) or not 0.1 <= idle_seconds <= 300:
         raise ValueError("Idle interval must be between 0.1 and 300 seconds.")
     if max_attempts < 1 or max_attempts > 100:
         raise ValueError("Maximum attempts must be between 1 and 100.")

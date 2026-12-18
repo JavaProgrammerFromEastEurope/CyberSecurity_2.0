@@ -3,8 +3,41 @@ from __future__ import annotations
 
 import logging
 import os
+import stat
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+
+from cybersec.config import configured_data_dir
+
+
+def _validate_rotation_paths(path: Path, backups: int) -> None:
+    """Check all configured rotation slots before creating directories or files.
+
+    Static path and hardlink checks only; not a race-proof kernel boundary.
+    A log file must be a distinct regular file, never a protected DB/journal.
+    """
+    db = configured_data_dir() / "cybersec.db"
+    protected = (db, *(Path(str(db) + ext) for ext in ("-wal", "-shm", "-journal")))
+    slots = (path, *(Path(str(path) + f".{i}") for i in range(1, backups + 1)))
+    resolved = set()
+    for slot in slots:
+        if slot.is_symlink():
+            raise ValueError("Log destination or backup must not be a symbolic link")
+        actual = slot.resolve()
+        if actual in resolved:
+            raise ValueError("Log destinations must be distinct")
+        resolved.add(actual)
+        for target in protected:
+            other = target.resolve()
+            if actual == other or actual in other.parents or other in actual.parents:
+                raise ValueError("Log destination or backup overlaps database or journal")
+        if slot.exists():
+            info = slot.stat()
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise ValueError("Log destination or backup must be a single-link regular file")
+        for parent in slot.parents:
+            if parent.exists() and not parent.is_dir():
+                raise ValueError("Log destination parent must be a directory")
 
 
 def configure_logging() -> None:
@@ -25,6 +58,7 @@ def configure_logging() -> None:
         if not 1 <= backups <= 20:
             raise ValueError("CYBERSEC_LOG_BACKUPS must be between 1 and 20")
         path = Path(filename).expanduser()
+        _validate_rotation_paths(path, backups)
         path.parent.mkdir(parents=True, exist_ok=True)
         file_handler = RotatingFileHandler(path, maxBytes=max_bytes, backupCount=backups, encoding="utf-8")
     formatter = logging.Formatter("%(message)s")

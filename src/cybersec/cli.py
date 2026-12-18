@@ -5,6 +5,7 @@ import argparse
 import json
 import sys
 import stat
+import math
 from pathlib import Path
 
 from cybersec.config import configured_data_dir, database_path
@@ -27,41 +28,81 @@ def _repository() -> Repository:
     return Repository(database_path())
 
 
-def _report_export_paths(output_arg: str, manifest_arg: str | None) -> tuple[Path, Path]:
-    """Reject obvious destination collisions before any repository or file mutation.
+def _checked_output_paths(paths: tuple[Path, ...], *, protected_inputs: tuple[Path, ...] = ()) -> None:
+    """Preflight static output collisions before repository or evidence mutation.
 
-    This is a preflight for ordinary local operation, not a TOCTOU-safe MAC boundary.
-    Existing distinct regular output files remain overwrite-compatible.
+    Ordinary existing distinct regular destinations remain overwrite-compatible.
+    This is not a kernel-enforced TOCTOU boundary or atomic pair publication.
     """
-    output = Path(output_arg)
-    manifest = Path(manifest_arg) if manifest_arg else Path(str(output) + ".manifest.json")
     def aliases(a: Path, b: Path) -> bool:
         if a.resolve() == b.resolve():
             return True
         try:
             return a.samefile(b)
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError):
             return False
-        except NotADirectoryError:
-            return False
+
     def overlaps(a: Path, b: Path) -> bool:
         x, y = a.resolve(), b.resolve()
         return aliases(a, b) or x in y.parents or y in x.parents
-    if overlaps(output, manifest):
-        raise ValueError("Report output and manifest must be distinct, non-overlapping paths.")
+
     db = configured_data_dir() / "cybersec.db"
-    protected = (db, *(Path(str(db) + ext) for ext in ("-wal", "-shm", "-journal")))
-    for path in (output, manifest):
+    protected = (db, *(Path(str(db) + ext) for ext in ("-wal", "-shm", "-journal")), *protected_inputs)
+    for index, path in enumerate(paths):
+        if any(overlaps(path, item) for item in paths[:index]):
+            raise ValueError("Output destinations must be distinct, non-overlapping paths.")
         if any(overlaps(path, item) for item in protected):
-            raise ValueError("Report destination overlaps database or journal paths.")
+            raise ValueError("Output destination overlaps database, journal or protected input paths.")
         if path.is_symlink():
-            raise ValueError("Report destination must not be a symbolic link.")
+            raise ValueError("Output destination must not be a symbolic link.")
         if path.exists() and not stat.S_ISREG(path.stat().st_mode):
-            raise ValueError("Report destination must be a regular file.")
+            raise ValueError("Output destination must be a regular file.")
         for parent in path.parents:
             if parent.exists() and not parent.is_dir():
-                raise ValueError("Report destination parent must be a directory.")
+                raise ValueError("Output destination parent must be a directory.")
+
+
+def _report_export_paths(output_arg: str, manifest_arg: str | None) -> tuple[Path, Path]:
+    output = Path(output_arg)
+    manifest = Path(manifest_arg) if manifest_arg else Path(str(output) + ".manifest.json")
+    _checked_output_paths((output, manifest))
     return output, manifest
+
+
+def _preflight_offline_outputs(args: argparse.Namespace) -> None:
+    """Inventory of CLI writes; check destinations before any product dispatch."""
+    command = args.command
+    if command == "report":
+        kind = args.report_command
+        if kind == "export":
+            # The export dispatch validates its pair and obtains the two paths.
+            return
+        if kind == "pdf":
+            output = Path(args.output)
+            inputs = (Path(args.font_path),) if args.font_path is not None else ()
+            _checked_output_paths((output, Path(str(output) + ".manifest.json")), protected_inputs=inputs)
+        elif kind in ("html", "history-html"):
+            _checked_output_paths((Path(args.output),))
+    elif command == "job" and args.job_command in ("compare", "history", "analytics"):
+        if args.output is not None:
+            _checked_output_paths((Path(args.output),))
+    elif command == "artifact" and args.artifact_command == "show":
+        if args.output is not None:
+            _checked_output_paths((Path(args.output),))
+    elif command == "evidence":
+        kind = args.evidence_command
+        if kind == "history-append":
+            _checked_output_paths((Path(args.history),), protected_inputs=(Path(args.report),))
+        elif kind in ("history-export", "trust-snapshot-export", "revalidate", "trust-diff"):
+            names = {
+                "history-export": ("history",),
+                "trust-snapshot-export": ("signing_key",),
+                "revalidate": ("evidence_dir", "trust_snapshot", "registry_public_key", "previous_report"),
+                "trust-diff": ("previous_snapshot", "current_snapshot", "registry_public_key"),
+            }[kind]
+            if args.output is not None:
+                protected = tuple(Path(getattr(args, name)) for name in names if getattr(args, name) is not None)
+                _checked_output_paths((Path(args.output),), protected_inputs=protected)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -320,10 +361,45 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _preflight_alert_args(args: argparse.Namespace) -> None:
+    """Reject unconfirmed or invalid queue operations before opening local state.
+
+    Does not authorize delivery, contact an endpoint, start a worker, or replace
+    the existing execution-time checks in the delivery/queue APIs.
+    """
+    if args.command != "alert":
+        return
+    kind = args.alert_command
+    if kind in {"deliver", "retry", "worker", "worker-once"} and not args.confirm:
+        raise PermissionError(f"{kind} requires --confirm because it may transmit event payloads externally.")
+    if kind in {"claim", "release", "worker", "worker-once"}:
+        if args.worker_id is not None:
+            args.worker_id = args.worker_id.strip()
+            if not args.worker_id or len(args.worker_id) > 128:
+                raise ValueError("Worker ID must be 1-128 characters.")
+        if kind != "release" and not 5 <= args.lease_seconds <= 3600:
+            raise ValueError("Lease duration must be between 5 and 3600 seconds.")
+    if hasattr(args, "event_id") and args.event_id <= 0:
+        raise ValueError("Event ID must be positive.")
+    if kind == "worker":
+        if args.max_events < 0:
+            raise ValueError("max_events must be zero (unlimited) or positive.")
+        if not math.isfinite(args.idle_seconds) or not 0.1 <= args.idle_seconds <= 300:
+            raise ValueError("Idle interval must be finite and between 0.1 and 300 seconds.")
+        if not 1 <= args.max_attempts <= 100:
+            raise ValueError("Maximum attempts must be between 1 and 100.")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        _preflight_offline_outputs(args)
+        _preflight_alert_args(args)
+        if args.command == "alert" and args.alert_command == "delivery-config":
+            result = check_delivery_config()
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["valid"] else 1
         if args.command == "alert" and getattr(args, "alert_command", None) == "worker":
             from cybersec.logging_setup import configure_logging
             configure_logging()
@@ -624,10 +700,6 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(deliver_event(repo, args.event_id, confirmed=args.confirm), indent=2, ensure_ascii=False))
             elif args.alert_command == "retry":
                 print(json.dumps(retry_failed_delivery(repo, args.event_id, confirmed=args.confirm), indent=2, ensure_ascii=False))
-            elif args.alert_command == "delivery-config":
-                result = check_delivery_config()
-                print(json.dumps(result, indent=2, ensure_ascii=False))
-                return 0 if result["valid"] else 1
             elif args.alert_command == "queue-stats":
                 print(json.dumps(queue_stats(repo), indent=2, ensure_ascii=False))
             elif args.alert_command == "metrics":
