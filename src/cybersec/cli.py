@@ -17,7 +17,7 @@ from cybersec.scope import ScopeError
 from cybersec.reports import filter_report_data, write_html_report
 from cybersec.validation import validate_payload, build_export_manifest, verify_export_manifest
 from cybersec.comparison import compare_jobs
-from cybersec.analytics import build_history_analytics, render_history_html
+from cybersec.analytics import build_history_analytics, render_history_html, validate_history_window
 from cybersec.notifications import add_policy, list_policies, evaluate_comparison, list_events, update_event_status, preview_event, deliver_event, list_deliveries, check_delivery_config, retry_failed_delivery
 from cybersec.delivery_queue import queue_stats, claim_next, finish_claim, release_claim, list_dead_letters, resolve_dead_letter
 from cybersec.worker import run_worker
@@ -72,6 +72,8 @@ def _report_export_paths(output_arg: str, manifest_arg: str | None) -> tuple[Pat
 def _preflight_offline_outputs(args: argparse.Namespace) -> None:
     """Inventory of CLI writes; check destinations before any product dispatch."""
     command = args.command
+    if (command == "job" and args.job_command == "analytics") or (command == "report" and args.report_command == "history-html"):
+        validate_history_window(args.since, args.until)
     if command == "report":
         kind = args.report_command
         if kind == "export":
