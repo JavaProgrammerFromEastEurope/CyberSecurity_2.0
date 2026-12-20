@@ -48,13 +48,19 @@ def test_client_end_to_end_lists_and_details(api_server):
     assert client.openapi()["openapi"] == "3.1.0"
 
 
-def test_client_requires_loopback_and_token():
+def test_client_requires_loopback_and_token(monkeypatch):
+    def unexpected_network(*args, **kwargs):
+        pytest.fail("invalid local API configuration must not access the network")
+    monkeypatch.setattr("cybersec.api_client.urlopen", unexpected_network)
     with pytest.raises(ValueError, match="loopback"):
         CyberSecAPIClient("http://example.com:8765", token=TOKEN)
     with pytest.raises(ValueError, match="token"):
         CyberSecAPIClient(token=" ")
-    with pytest.raises(ValueError, match="credentials"):
+    # R13/R15 rejects the raw userinfo delimiter before URL parsing.
+    with pytest.raises(ValueError, match=r"^base_url must be an unambiguous ASCII origin without whitespace or delimiters$") as exc:
         CyberSecAPIClient("http://user:pass@127.0.0.1:8765", token=TOKEN)
+    assert "user:pass" not in str(exc.value)
+    assert TOKEN not in str(exc.value)
 
 
 def test_mutating_operations_require_explicit_authorization_and_validate_ids(api_server):

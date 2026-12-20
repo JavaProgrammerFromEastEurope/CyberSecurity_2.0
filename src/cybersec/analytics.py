@@ -4,8 +4,37 @@ from __future__ import annotations
 import html
 import json
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone, time
 from typing import Any
+
+
+def _window_time(value: str, *, end: bool = False) -> datetime:
+    """Parse ISO dates/timestamps; naive values are UTC (as stored by SQLite).
+    A date-only upper bound includes the entire UTC calendar day.
+    """
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if len(value) == 10 and end and value[4:5] == "-" and value[7:8] == "-":
+        parsed = datetime.combine(parsed.date(), time.max)
+    return (parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None
+            else parsed.astimezone(timezone.utc))
+
+
+def validate_history_window(since: str | None, until: str | None) -> tuple[datetime | None, datetime | None]:
+    bounds = []
+    for label, value in (("since", since), ("until", until)):
+        if value is None:
+            bounds.append(None)
+            continue
+        try:
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError("empty date")
+            bounds.append(_window_time(value, end=label == "until"))
+        except (ValueError, OverflowError) as exc:
+            raise ValueError(f"Invalid {label} date/time; use ISO 8601.") from exc
+    start, end = bounds
+    if start is not None and end is not None and start > end:
+        raise ValueError("Analytics since must not be later than until.")
+    return start, end
 
 
 def build_history_analytics(repo, *, target_id: int | None = None, limit: int = 1000,
@@ -13,12 +42,7 @@ def build_history_analytics(repo, *, target_id: int | None = None, limit: int = 
     """Summarize stored comparisons only; this function never runs scanners or makes network calls."""
     if not 1 <= limit <= 1000:
         raise ValueError("Analytics limit must be between 1 and 1000.")
-    for label, value in (("since", since), ("until", until)):
-        if value:
-            try:
-                datetime.fromisoformat(value.replace("Z", "+00:00"))
-            except ValueError as exc:
-                raise ValueError(f"Invalid {label} date/time; use ISO 8601.") from exc
+    start, end = validate_history_window(since, until)
     entries = repo.list_comparisons(limit=limit)
     snapshots: list[dict[str, Any]] = []
     for entry in entries:
@@ -33,10 +57,13 @@ def build_history_analytics(repo, *, target_id: int | None = None, limit: int = 
         if target_id is not None and current_target != target_id:
             continue
         created = str(saved.get("created_at", ""))
-        if since and created and created < since:
-            continue
-        if until and created and created > until:
-            continue
+        if start is not None or end is not None:
+            try:
+                observed = _window_time(created)
+            except (ValueError, OverflowError) as exc:
+                raise ValueError("Stored comparison has invalid created_at.") from exc
+            if (start is not None and observed < start) or (end is not None and observed > end):
+                continue
         snapshots.append({"id": saved["id"], "created_at": created,
                           "before_job_id": saved["before_job_id"], "after_job_id": saved["after_job_id"],
                           "target_id": current_target, "result": result})

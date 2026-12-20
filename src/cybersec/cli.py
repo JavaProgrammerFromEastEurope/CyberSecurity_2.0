@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import stat
+import math
 from pathlib import Path
 
-from cybersec.config import database_path
+from cybersec.config import configured_data_dir, database_path
 from cybersec.artifacts import import_artifact_file, replay_artifact
 from cybersec.repository import Repository
 from cybersec.runner import JobRunner
@@ -15,7 +17,7 @@ from cybersec.scope import ScopeError
 from cybersec.reports import filter_report_data, write_html_report
 from cybersec.validation import validate_payload, build_export_manifest, verify_export_manifest
 from cybersec.comparison import compare_jobs
-from cybersec.analytics import build_history_analytics, render_history_html
+from cybersec.analytics import build_history_analytics, render_history_html, validate_history_window
 from cybersec.notifications import add_policy, list_policies, evaluate_comparison, list_events, update_event_status, preview_event, deliver_event, list_deliveries, check_delivery_config, retry_failed_delivery
 from cybersec.delivery_queue import queue_stats, claim_next, finish_claim, release_claim, list_dead_letters, resolve_dead_letter
 from cybersec.worker import run_worker
@@ -26,6 +28,85 @@ def _repository() -> Repository:
     return Repository(database_path())
 
 
+def _checked_output_paths(paths: tuple[Path, ...], *, protected_inputs: tuple[Path, ...] = ()) -> None:
+    """Preflight static output collisions before repository or evidence mutation.
+
+    Ordinary existing distinct regular destinations remain overwrite-compatible.
+    This is not a kernel-enforced TOCTOU boundary or atomic pair publication.
+    """
+    def aliases(a: Path, b: Path) -> bool:
+        if a.resolve() == b.resolve():
+            return True
+        try:
+            return a.samefile(b)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+
+    def overlaps(a: Path, b: Path) -> bool:
+        x, y = a.resolve(), b.resolve()
+        return aliases(a, b) or x in y.parents or y in x.parents
+
+    db = configured_data_dir() / "cybersec.db"
+    protected = (db, *(Path(str(db) + ext) for ext in ("-wal", "-shm", "-journal")), *protected_inputs)
+    for index, path in enumerate(paths):
+        if any(overlaps(path, item) for item in paths[:index]):
+            raise ValueError("Output destinations must be distinct, non-overlapping paths.")
+        if any(overlaps(path, item) for item in protected):
+            raise ValueError("Output destination overlaps database, journal or protected input paths.")
+        if path.is_symlink():
+            raise ValueError("Output destination must not be a symbolic link.")
+        if path.exists() and not stat.S_ISREG(path.stat().st_mode):
+            raise ValueError("Output destination must be a regular file.")
+        for parent in path.parents:
+            if parent.exists() and not parent.is_dir():
+                raise ValueError("Output destination parent must be a directory.")
+
+
+def _report_export_paths(output_arg: str, manifest_arg: str | None) -> tuple[Path, Path]:
+    output = Path(output_arg)
+    manifest = Path(manifest_arg) if manifest_arg else Path(str(output) + ".manifest.json")
+    _checked_output_paths((output, manifest))
+    return output, manifest
+
+
+def _preflight_offline_outputs(args: argparse.Namespace) -> None:
+    """Inventory of CLI writes; check destinations before any product dispatch."""
+    command = args.command
+    if (command == "job" and args.job_command == "analytics") or (command == "report" and args.report_command == "history-html"):
+        validate_history_window(args.since, args.until)
+    if command == "report":
+        kind = args.report_command
+        if kind == "export":
+            # The export dispatch validates its pair and obtains the two paths.
+            return
+        if kind == "pdf":
+            output = Path(args.output)
+            inputs = (Path(args.font_path),) if args.font_path is not None else ()
+            _checked_output_paths((output, Path(str(output) + ".manifest.json")), protected_inputs=inputs)
+        elif kind in ("html", "history-html"):
+            _checked_output_paths((Path(args.output),))
+    elif command == "job" and args.job_command in ("compare", "history", "analytics"):
+        if args.output is not None:
+            _checked_output_paths((Path(args.output),))
+    elif command == "artifact" and args.artifact_command == "show":
+        if args.output is not None:
+            _checked_output_paths((Path(args.output),))
+    elif command == "evidence":
+        kind = args.evidence_command
+        if kind == "history-append":
+            _checked_output_paths((Path(args.history),), protected_inputs=(Path(args.report),))
+        elif kind in ("history-export", "trust-snapshot-export", "revalidate", "trust-diff"):
+            names = {
+                "history-export": ("history",),
+                "trust-snapshot-export": ("signing_key",),
+                "revalidate": ("evidence_dir", "trust_snapshot", "registry_public_key", "previous_report"),
+                "trust-diff": ("previous_snapshot", "current_snapshot", "registry_public_key"),
+            }[kind]
+            if args.output is not None:
+                protected = tuple(Path(getattr(args, name)) for name in names if getattr(args, name) is not None)
+                _checked_output_paths((Path(args.output),), protected_inputs=protected)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="cybersec",
@@ -33,6 +114,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    sub.add_parser("fq08-publication-review", help="Read-only historical publication inventory").add_argument("--root", required=True)
+    historical_report = sub.add_parser("fq08-report-review", help="Read-only historical report on stdout")
+    historical_report.add_argument("--ledger", required=True)
+    historical_report.add_argument("--profile", choices=("persistent", "canonical"), required=True)
+    historical_report.add_argument("--format", choices=("json", "html", "dashboard", "pdf", "native-pdf"), required=True)
+    historical_report.add_argument("--font")
+    historical = sub.add_parser("fq08-review", help="Read-only historical FQ08 accounting")
+    historical.add_argument("--ledger", required=True)
+    historical.add_argument("--profile", choices=("persistent", "canonical"), required=True)
+    sub.add_parser("fq09-review", help="Read-only offline FQ09 review").add_argument("--contract", choices=("legacy", "r2", "2"), default="r2")
     sub.add_parser("init", help="Initialize local database")
     sub.add_parser("host-preflight", help="Read-only Ubuntu Server 26.10 host compatibility and NO-GO admission audit")
     sub.add_parser("host65-preflight", help="Read-only Stage 65 cross-UID and independent cgroup admission NO-GO audit")
@@ -272,13 +363,77 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _preflight_alert_args(args: argparse.Namespace) -> None:
+    """Reject unconfirmed or invalid queue operations before opening local state.
+
+    Does not authorize delivery, contact an endpoint, start a worker, or replace
+    the existing execution-time checks in the delivery/queue APIs.
+    """
+    if args.command != "alert":
+        return
+    kind = args.alert_command
+    if kind in {"deliver", "retry", "worker", "worker-once"} and not args.confirm:
+        raise PermissionError(f"{kind} requires --confirm because it may transmit event payloads externally.")
+    if kind in {"claim", "release", "worker", "worker-once"}:
+        if args.worker_id is not None:
+            args.worker_id = args.worker_id.strip()
+            if not args.worker_id or len(args.worker_id) > 128:
+                raise ValueError("Worker ID must be 1-128 characters.")
+        if kind != "release" and not 5 <= args.lease_seconds <= 3600:
+            raise ValueError("Lease duration must be between 5 and 3600 seconds.")
+    if hasattr(args, "event_id") and args.event_id <= 0:
+        raise ValueError("Event ID must be positive.")
+    if kind == "worker":
+        if args.max_events < 0:
+            raise ValueError("max_events must be zero (unlimited) or positive.")
+        if not math.isfinite(args.idle_seconds) or not 0.1 <= args.idle_seconds <= 300:
+            raise ValueError("Idle interval must be finite and between 0.1 and 300 seconds.")
+        if not 1 <= args.max_attempts <= 100:
+            raise ValueError("Maximum attempts must be between 1 and 100.")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command == "alert" and getattr(args, "alert_command", None) == "worker":
-        from cybersec.logging_setup import configure_logging
-        configure_logging()
     try:
+        _preflight_offline_outputs(args)
+        _preflight_alert_args(args)
+        if args.command == "alert" and args.alert_command == "delivery-config":
+            result = check_delivery_config()
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["valid"] else 1
+        if args.command == "alert" and getattr(args, "alert_command", None) == "worker":
+            from cybersec.logging_setup import configure_logging
+            configure_logging()
+        if args.command in ("fq08-review", "fq08-publication-review"):
+            from cybersec.fq08_review import review, publication, publication_exit
+            import sqlite3, subprocess
+            try:
+                result = review(args.ledger, args.profile) if args.command == "fq08-review" else publication(args.root)
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, subprocess.TimeoutExpired):
+                print(json.dumps({"result":"DENIED","production":"BLOCKED/NO-GO"}))
+                return 1
+            print(json.dumps(result, sort_keys=True, ensure_ascii=True))
+            return publication_exit(result) if args.command == "fq08-publication-review" else 0
+        if args.command == "fq08-report-review":
+            from cybersec.fq08_review import render
+            import sqlite3, subprocess
+            try:
+                if (args.format == "native-pdf") != bool(args.font): raise ValueError("explicit font only for native-pdf")
+                result = render(args.ledger, args.profile, font=args.font)
+                if args.format == "native-pdf": sys.stdout.buffer.write(result[0])
+                elif args.format == "pdf": sys.stdout.buffer.write(result["pdf"])
+                elif args.format == "dashboard": print(json.dumps(result["dashboard"], sort_keys=True))
+                else: print(result[args.format])
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, subprocess.TimeoutExpired):
+                print(json.dumps({"result":"DENIED","production":"BLOCKED/NO-GO"}), file=sys.stderr)
+                return 1
+            return 0
+        if args.command == "fq09-review":
+            from cybersec.fq09_product import review_configured
+            result = review_configured(args.contract)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["result"] == "PASS" else 1
         if args.command == "evidence" and args.evidence_command == "verify-offline":
             from cybersec.evidence_offline import verify_file
             result = verify_file(args.input, args.public_key, args.custody_events)
@@ -346,6 +501,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "remote":
             from cybersec.api_client_cli import run_remote_command
             return run_remote_command(args)
+        if args.command == "report" and args.report_command == "verify":
+            result = verify_export_manifest(args.input, args.manifest)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result["valid"] else 1
+        export_paths = None
+        if args.command == "report" and args.report_command == "export":
+            export_paths = _report_export_paths(args.output, args.manifest_output)
         repo = _repository()
         if args.command == "init":
             print(f"Initialized database at: {repo.db_path}")
@@ -540,10 +702,6 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(deliver_event(repo, args.event_id, confirmed=args.confirm), indent=2, ensure_ascii=False))
             elif args.alert_command == "retry":
                 print(json.dumps(retry_failed_delivery(repo, args.event_id, confirmed=args.confirm), indent=2, ensure_ascii=False))
-            elif args.alert_command == "delivery-config":
-                result = check_delivery_config()
-                print(json.dumps(result, indent=2, ensure_ascii=False))
-                return 0 if result["valid"] else 1
             elif args.alert_command == "queue-stats":
                 print(json.dumps(queue_stats(repo), indent=2, ensure_ascii=False))
             elif args.alert_command == "metrics":
@@ -589,11 +747,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(json.dumps(list_deliveries(repo), indent=2, ensure_ascii=False))
         elif args.command == "report":
-            if args.report_command == "verify":
-                result = verify_export_manifest(args.input, args.manifest)
-                print(json.dumps(result, indent=2, ensure_ascii=False))
-                return 0 if result["valid"] else 1
-            elif args.report_command == "history-html":
+            if args.report_command == "history-html":
                 data = build_history_analytics(repo, target_id=args.target_id, limit=args.limit, since=args.since, until=args.until)
                 output = Path(args.output); output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(render_history_html(data), encoding="utf-8")
@@ -622,18 +776,20 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 print(f"Exported {args.profile} HTML assessment report to: {output}")
             else:
-                output = Path(args.output)
+                if export_paths is None:
+                    raise ValueError("Report export destinations were not validated.")
+                output, manifest_path = export_paths
                 output.parent.mkdir(parents=True, exist_ok=True)
                 data = repo.export_data()
                 output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-                manifest_path = Path(args.manifest_output) if args.manifest_output else Path(str(output) + ".manifest.json")
                 manifest_path.parent.mkdir(parents=True, exist_ok=True)
                 manifest = build_export_manifest(output, data)
                 manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 print(f"Exported JSON report to: {output}")
                 print(f"Wrote integrity manifest to: {manifest_path} (sha256={manifest['sha256']})")
         return 0
-    except (ValueError, PermissionError, ScopeError, LookupError, RuntimeError, TimeoutError) as exc:
+    except (ValueError, PermissionError, ScopeError, LookupError, RuntimeError, TimeoutError,
+            FileNotFoundError, FileExistsError, NotADirectoryError, IsADirectoryError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 

@@ -76,15 +76,23 @@ class CyberSecAPIClient:
         retries: int = 2,
         retry_backoff: float = 0.15,
     ) -> None:
-        if not token or not token.strip():
-            raise ValueError("token must not be empty")
-        if not math.isfinite(timeout) or timeout <= 0:
+        if not isinstance(token, str) or not token or any(ord(ch) < 33 or ord(ch) > 126 for ch in token):
+            raise ValueError("token must be nonempty visible ASCII without whitespace")
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("timeout must be a finite number greater than zero")
-        if not 0 <= retries <= 5:
+        if type(retries) is not int or not 0 <= retries <= 5:
             raise ValueError("retries must be between 0 and 5")
-        if not math.isfinite(retry_backoff) or retry_backoff < 0:
+        if type(retry_backoff) not in (int, float) or not math.isfinite(retry_backoff) or retry_backoff < 0:
             raise ValueError("retry_backoff must be finite and not negative")
+        if not isinstance(base_url, str) or any(ord(ch) <= 32 or ord(ch) >= 127 for ch in base_url) or any(ch in base_url for ch in "?#@\\"):
+            raise ValueError("base_url must be an unambiguous ASCII origin without whitespace or delimiters")
         parsed = urlsplit(base_url.rstrip("/"))
+        if parsed.netloc.endswith(":"):
+            raise ValueError("base_url contains an empty port")
+        # Validate port at configuration admission, not on the first request.
+        port = parsed.port
+        if port is not None and not 1 <= port <= 65535:
+            raise ValueError("base_url port must be between 1 and 65535")
         if parsed.scheme != "http" or not parsed.hostname:
             raise ValueError("base_url must be an HTTP loopback origin")
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
@@ -274,7 +282,7 @@ def client_from_env(environ: dict[str, str] | None = None) -> CyberSecAPIClient:
     """Create a configured client from CYBERSEC_API_* environment variables."""
     env = os.environ if environ is None else environ
     token = env.get("CYBERSEC_API_TOKEN", "")
-    if not token.strip():
+    if not isinstance(token, str) or not token.strip():
         raise ValueError("CYBERSEC_API_TOKEN must be set to use the remote API client")
     settings = APIClientSettings.from_env(env)
     return CyberSecAPIClient(

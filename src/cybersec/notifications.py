@@ -173,20 +173,52 @@ def mask_sensitive(value):
     return value
 
 
-def check_delivery_config() -> dict:
-    """Validate delivery configuration locally; does not resolve DNS or contact the endpoint."""
-    destination = os.environ.get("CYBERSEC_WEBHOOK_URL", "").strip()
-    allowed = [host.strip().lower() for host in os.environ.get("CYBERSEC_WEBHOOK_ALLOWED_HOSTS", "").split(",") if host.strip()]
+def _webhook_host(value):
+    """ASCII exact hostname/IP, no wildcard, port or userinfo; no DNS."""
+    from ipaddress import ip_address
+    if not value or any(ord(c)<=32 or ord(c)>=127 for c in value):
+        raise ValueError("invalid hostname")
+    try:
+        ip_address(value)
+    except ValueError:
+        if len(value)>253 or not all(re.fullmatch(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?",label)
+                                      for label in value.split(".")):
+            raise ValueError("invalid hostname")
+    return value.lower()
+
+
+def _delivery_config(destination, allowed_raw):
+    configured_allowed=bool(allowed_raw.strip())
+    def result(valid,configured,reason,scheme=None,hostname=None):
+        return {"valid":valid,"configured":configured,"scheme":scheme,"hostname":hostname,
+                "allowed_hosts_configured":configured_allowed,"reason":reason}
     if not destination:
-        return {"valid": False, "configured": False, "reason": "CYBERSEC_WEBHOOK_URL is not configured", "allowed_hosts_configured": bool(allowed)}
-    parsed = urlsplit(destination)
-    valid = parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password and not parsed.fragment
-    reason = None if valid else "URL must be HTTPS, include a hostname, contain no embedded credentials, and have no fragment"
-    if valid and allowed and parsed.hostname.lower() not in allowed:
-        valid = False
-        reason = "Webhook hostname is not in the configured allowlist (CYBERSEC_WEBHOOK_ALLOWED_HOSTS)"
-    return {"valid": valid, "configured": True, "scheme": parsed.scheme or None,
-            "hostname": parsed.hostname, "allowed_hosts_configured": bool(allowed), "reason": reason}
+        # Keep the historic unconfigured response contract.
+        return {"valid":False,"configured":False,"reason":"CYBERSEC_WEBHOOK_URL is not configured",
+                "allowed_hosts_configured":configured_allowed}
+    try:
+        if any(ord(c)<=32 or ord(c)>=127 for c in destination) or any(c in destination for c in "#@\\"):
+            raise ValueError("ambiguous URL")
+        if any(ord(c)<32 or ord(c)>=127 for c in allowed_raw):
+            raise ValueError("invalid allowlist")
+        allowed={_webhook_host(host.strip()) for host in allowed_raw.split(",")} if configured_allowed else set()
+        parsed=urlsplit(destination)
+        if parsed.scheme!="https" or not parsed.hostname or parsed.netloc.endswith(":") or parsed.username is not None or parsed.password is not None:
+            raise ValueError("invalid origin")
+        port=parsed.port
+        if port is not None and not 1<=port<=65535:raise ValueError("invalid port")
+        host=_webhook_host(parsed.hostname)
+    except ValueError:
+        return result(False,True,"Malformed or ambiguous webhook URL or allowlist")
+    if allowed and host not in allowed:
+        return result(False,True,"Webhook hostname is not in the configured allowlist (CYBERSEC_WEBHOOK_ALLOWED_HOSTS)",parsed.scheme,host)
+    return result(True,True,None,parsed.scheme,host)
+
+
+def check_delivery_config() -> dict:
+    """Validate metadata only, without DNS, database or request."""
+    return _delivery_config(os.environ.get("CYBERSEC_WEBHOOK_URL",""),
+                            os.environ.get("CYBERSEC_WEBHOOK_ALLOWED_HOSTS",""))
 
 
 def retry_failed_delivery(repo, event_id: int, *, confirmed: bool = False, opener=None) -> dict:
@@ -228,18 +260,16 @@ def deliver_event(repo, event_id: int, *, confirmed: bool = False, timeout: floa
                   retries: int = 2, opener=None) -> dict:
     """Deliver a single queued event; no delivery occurs without explicit confirmation."""
     event = preview_event(repo, event_id)
-    destination = os.environ.get("CYBERSEC_WEBHOOK_URL", "").strip()
+    destination = os.environ.get("CYBERSEC_WEBHOOK_URL", "")
+    allowed_raw = os.environ.get("CYBERSEC_WEBHOOK_ALLOWED_HOSTS", "")
     if not confirmed:
         raise PermissionError("External delivery requires explicit --confirm. Preview the event first.")
     if event["status"] != "pending":
         raise ValueError("Only pending events can be delivered; review or re-queue the event explicitly.")
-    config = check_delivery_config()
+    config = _delivery_config(destination, allowed_raw)
     if not config["valid"]:
         raise ValueError(config.get("reason") or "CYBERSEC_WEBHOOK_URL must be a valid HTTPS URL.")
     parsed = urlsplit(destination)
-    allowed_hosts = [host.strip().lower() for host in os.environ.get("CYBERSEC_WEBHOOK_ALLOWED_HOSTS", "").split(",") if host.strip()]
-    if allowed_hosts and parsed.hostname.lower() not in allowed_hosts:
-        raise ValueError("Webhook hostname is not in the configured allowlist (CYBERSEC_WEBHOOK_ALLOWED_HOSTS).")
     if timeout <= 0 or timeout > 30:
         raise ValueError("Timeout must be greater than 0 and at most 30 seconds.")
     if retries < 0 or retries > 3:
