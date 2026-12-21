@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import os
+import math
 import signal
 import subprocess
 import time
@@ -24,12 +25,43 @@ class ProcessCancelled(RuntimeError):
     pass
 
 
+def _positive_number(value, name):
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a finite positive number")
+
+
+def supervision_required(cancelled=None, *, environ=None) -> bool:
+    """Validate opt-in before execution; workers cannot disable supervision.
+
+    Unset/empty and explicit 0 retain the historical direct-call default.
+    Unsupported values are configuration errors, not an implicit opt-out.
+    """
+    if cancelled is not None and not callable(cancelled):
+        raise TypeError("worker interruption callback must be callable")
+    env = os.environ if environ is None else environ
+    value = env.get("CYBERSEC_PROCESS_SUPERVISION", "")
+    if value not in ("", "0", "1"):
+        raise ValueError("CYBERSEC_PROCESS_SUPERVISION must be unset, empty, 0 or 1")
+    return cancelled is not None or value == "1"
+
+
+def run_configured_process(argv, *, timeout, cancelled=None):
+    """Single execution dispatch shared by the explicitly authorised adapters."""
+    _positive_number(timeout, "timeout")
+    if not argv or not all(isinstance(x, str) and x for x in argv):
+        raise ValueError("argv must be nonempty string arguments")
+    if supervision_required(cancelled):
+        return ProcessSupervisor().run(argv, timeout=timeout, cancelled=cancelled)
+    return subprocess.run(argv, capture_output=True, text=True, timeout=timeout,
+                          check=False, shell=False)
+
+
 class ProcessSupervisor:
     def __init__(self, *, grace_seconds: float = 1.0, poll_seconds: float = 0.05):
         if os.name != "posix" or not hasattr(os, "killpg"):
             raise RuntimeError("POSIX process-group supervision unavailable: fail closed")
-        if grace_seconds <= 0 or poll_seconds <= 0:
-            raise ValueError("grace_seconds and poll_seconds must be positive")
+        _positive_number(grace_seconds, "grace_seconds")
+        _positive_number(poll_seconds, "poll_seconds")
         self.grace_seconds = grace_seconds
         self.poll_seconds = poll_seconds
 
@@ -46,8 +78,9 @@ class ProcessSupervisor:
             cwd: str | None = None) -> ProcessOutcome:
         if not argv or not all(isinstance(x, str) and x for x in argv):
             raise ValueError("argv must be nonempty string arguments")
-        if timeout <= 0:
-            raise ValueError("timeout must be positive")
+        _positive_number(timeout, "timeout")
+        if cancelled is not None and not callable(cancelled):
+            raise TypeError("worker interruption callback must be callable")
         if cancelled is not None and cancelled():
             raise ProcessCancelled("cancelled before process start")
         start = time.monotonic()

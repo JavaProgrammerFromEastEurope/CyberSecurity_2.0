@@ -89,9 +89,11 @@ def verify_export_manifest(export_path: str | Path, manifest_path: str | Path) -
     """Verify an export against a manifest, returning errors instead of raising for mismatch."""
     export_file, manifest_file = Path(export_path), Path(manifest_path)
     try:
-        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        from cybersec.evidence_offline import strict_json
+        manifest = strict_json(manifest_file.read_bytes())
         raw = export_file.read_bytes()
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        data = strict_json(raw)
+    except (OSError, UnicodeError, ValueError) as exc:
         return {"valid": False, "error": str(exc)}
     if not isinstance(manifest, dict):
         return {"valid": False, "error": "Manifest must be a JSON object."}
@@ -101,4 +103,15 @@ def verify_export_manifest(export_path: str | Path, manifest_path: str | Path) -
         "size_matches": type(manifest.get("size_bytes")) is int and len(raw) == manifest["size_bytes"],
         "filename_matches": export_file.name == manifest.get("file"),
     }
-    return {"valid": all(checks.values()), "checks": checks, "actual_sha256": digest}
+    keys = ("targets", "jobs", "findings", "scan_artifacts")
+    fields = isinstance(data, dict) and all(isinstance(data.get(k), list) for k in keys)
+    counts = manifest.get("counts")
+    metadata = {
+        "manifest_version_matches": type(manifest.get("manifest_version")) is int and manifest["manifest_version"] == 1,
+        "schema_version_matches": isinstance(data, dict) and type(data.get("schema_version")) is int
+            and type(manifest.get("schema_version")) is int and manifest["schema_version"] == data["schema_version"],
+        "counts_match": fields and isinstance(counts, dict) and set(counts) == set(keys)
+            and all(type(counts[k]) is int and counts[k] == len(data[k]) for k in keys),
+    }
+    return {"valid": all(checks.values()) and all(metadata.values()), "checks": checks,
+            "metadata_checks": metadata, "actual_sha256": digest}

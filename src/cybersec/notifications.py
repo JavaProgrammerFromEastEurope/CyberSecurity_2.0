@@ -143,6 +143,7 @@ import os
 import time
 import hashlib
 import re
+from contextlib import closing
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -286,15 +287,18 @@ def deliver_event(repo, event_id: int, *, confirmed: bool = False, timeout: floa
     for attempt in range(retries + 1):
         attempts += 1
         try:
-            response = client.open(request, timeout=timeout)
-            status_code = getattr(response, "status", response.getcode())
-            # Read a small amount only; never persist remote response bodies.
-            response.read(1024)
+            with closing(client.open(request, timeout=timeout)) as response:
+                status_code = getattr(response, "status", None)
+                if status_code is None:
+                    status_code = response.getcode()
+                # Read a small amount only; never persist remote response bodies.
+                response.read(1024)
             if 200 <= status_code < 300:
                 outcome = "sent"
                 break
             error_text = f"Unexpected HTTP status {status_code}"
         except HTTPError as exc:
+            exc.close()
             status_code = exc.code
             error_text = f"HTTP status {exc.code}"
             if 300 <= exc.code < 400:

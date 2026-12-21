@@ -103,16 +103,23 @@ class ZapPassiveAdapter:
 
     def __init__(self, api_url: str | None = None, api_key: str | None = None,
                  timeout: float = 30.0, max_wait: float = 90.0, poll_interval: float = 0.5):
-        self.api_url = (api_url or os.environ.get("CYBERSEC_ZAP_API_URL", "http://127.0.0.1:8080")).rstrip("/")
+        raw_url = os.environ.get("CYBERSEC_ZAP_API_URL", "http://127.0.0.1:8080") if api_url is None else api_url
+        if (not isinstance(raw_url, str) or not raw_url or
+                any(ord(ch) <= 32 or ord(ch) >= 127 for ch in raw_url) or
+                any(ch in raw_url for ch in "?#@\\")):
+            raise ValueError("ZAP API must be an unambiguous ASCII loopback origin without credentials or delimiters.")
+        self.api_url = raw_url.rstrip("/")
         self.api_key = api_key if api_key is not None else os.environ.get("CYBERSEC_ZAP_API_KEY", "")
         self.timeout = timeout
         self.max_wait = max_wait
         self.poll_interval = poll_interval
-        parsed = urlparse(self.api_url)
         try:
+            parsed = urlparse(self.api_url)
             port = parsed.port
         except ValueError as exc:
-            raise ValueError("Invalid ZAP API port.") from exc
+            raise ValueError("Invalid ZAP API origin or port.") from exc
+        if parsed.path or parsed.params or parsed.query or parsed.fragment:
+            raise ValueError("ZAP API must be an origin without a path, query or fragment.")
         if parsed.netloc.endswith(":") or port == 0:
             raise ValueError("Invalid ZAP API port.")
         if parsed.scheme != "http" or not parsed.hostname:
@@ -270,21 +277,9 @@ class NucleiAdapter:
             "-severity", "info,low,medium,high,critical",
         ]
         try:
-            interruption = context.options.get("_worker_interrupted")
-            if interruption is not None and not callable(interruption):
-                raise TypeError("worker interruption callback must be callable")
-            # Worker-owned scans MUST use process-group supervision; fail closed
-            # if POSIX process-group control is unavailable. Direct CLI retains
-            # its Stage 62 opt-in for backward compatibility.
-            if interruption is not None or os.environ.get("CYBERSEC_PROCESS_SUPERVISION") == "1":
-                from cybersec.process_supervisor import ProcessSupervisor
-                completed = ProcessSupervisor().run(command, timeout=self.timeout,
-                                                    cancelled=interruption)
-            else:
-                completed = subprocess.run(
-                    command, capture_output=True, text=True, timeout=self.timeout,
-                    check=False, shell=False,
-                )
+            from cybersec.process_supervisor import run_configured_process
+            completed = run_configured_process(
+                command, timeout=self.timeout, cancelled=context.options.get("_worker_interrupted"))
         except subprocess.TimeoutExpired as exc:
             raise TimeoutError(f"Nuclei exceeded the {self.timeout:g}-second job timeout.") from exc
         except OSError as exc:
@@ -404,16 +399,9 @@ class SqlmapConfirmationAdapter:
                 "--smart", "--disable-coloring", "--output-dir=/tmp/cybersec-sqlmap",
                 "--fresh-queries", "--ignore-redirects"]
         try:
-            interruption = context.options.get("_worker_interrupted")
-            if interruption is not None and not callable(interruption):
-                raise TypeError("worker interruption callback must be callable")
-            if interruption is not None or os.environ.get("CYBERSEC_PROCESS_SUPERVISION") == "1":
-                from cybersec.process_supervisor import ProcessSupervisor
-                proc = ProcessSupervisor().run(argv, timeout=self.timeout,
-                                               cancelled=interruption)
-            else:
-                proc = subprocess.run(argv, capture_output=True, text=True,
-                                      timeout=self.timeout, check=False, shell=False)
+            from cybersec.process_supervisor import run_configured_process
+            proc = run_configured_process(
+                argv, timeout=self.timeout, cancelled=context.options.get("_worker_interrupted"))
         except subprocess.TimeoutExpired as exc:
             raise TimeoutError("sqlmap confirmation exceeded bounded timeout") from exc
         if proc.returncode != 0:

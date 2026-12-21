@@ -761,15 +761,23 @@ def make_handler(repo: Repository, token: str):
     return APIHandler
 
 
+def validate_server_settings(*, host: str = "127.0.0.1", port: int = 8765,
+                             token: str | None = None) -> str:
+    """Validate settings without opening state, sockets or exposing the token."""
+    if not isinstance(host, str) or host not in ALLOWED_HOSTS:
+        raise ValueError("API can bind only to loopback addresses (127.0.0.1, localhost, ::1)")
+    if type(port) is not int or not 0 <= port <= 65535:
+        raise ValueError("port must be between 0 and 65535")
+    token = os.environ.get("CYBERSEC_API_TOKEN") if token is None else token
+    if (not isinstance(token, str) or len(token) < 24 or
+            any(ord(ch) < 33 or ord(ch) > 126 for ch in token)):
+        raise ValueError("Set CYBERSEC_API_TOKEN to a random secret of at least 24 visible ASCII characters without whitespace")
+    return token
+
+
 def serve_api(repo: Repository, *, host: str = "127.0.0.1", port: int = 8765, token: str | None = None) -> None:
     """Serve the API on loopback only. A bearer token must be configured."""
-    if host not in ALLOWED_HOSTS:
-        raise ValueError("API can bind only to loopback addresses (127.0.0.1, localhost, ::1)")
-    if not 0 <= port <= 65535:
-        raise ValueError("port must be between 0 and 65535")
-    token = token or os.environ.get("CYBERSEC_API_TOKEN")
-    if not token or len(token) < 24:
-        raise ValueError("Set CYBERSEC_API_TOKEN to a random secret of at least 24 characters")
+    token = validate_server_settings(host=host, port=port, token=token)
     server = ThreadingHTTPServer((host, port), make_handler(repo, token))
     server.daemon_threads = True
     print(f"CyberSec local API listening on http://{host}:{server.server_port}; scanner execution is not exposed")

@@ -508,6 +508,10 @@ def main(argv: list[str] | None = None) -> int:
         export_paths = None
         if args.command == "report" and args.report_command == "export":
             export_paths = _report_export_paths(args.output, args.manifest_output)
+        api_token = None
+        if args.command == "api" and args.api_command == "serve":
+            from cybersec.api import validate_server_settings
+            api_token = validate_server_settings(host=args.host, port=args.port)
         repo = _repository()
         if args.command == "init":
             print(f"Initialized database at: {repo.db_path}")
@@ -532,7 +536,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "api":
             if args.api_command == "serve":
                 from cybersec.api import serve_api
-                serve_api(repo, host=args.host, port=args.port)
+                serve_api(repo, host=args.host, port=args.port, token=api_token)
         elif args.command == "target":
             if args.target_command == "add":
                 target = repo.add_target(args.url, args.authorized)
