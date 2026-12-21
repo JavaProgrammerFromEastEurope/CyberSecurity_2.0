@@ -1,0 +1,37 @@
+{
+  "active_scan": false,
+  "audit_sha256": "235c83c00f24545a006fe48441379536676a61c429f13dfe6a541a52b4d809dc",
+  "budgets": [
+    256,
+    384
+  ],
+  "causality": "NOT_PROVEN",
+  "day04": "NOT_RUN",
+  "evidence_sha256": "3b8aa7a82700e4965a1547fbfbe5ad95c70728f4309e8c71229d46a9d9b5ce9f",
+  "exact_r18_qa_sha256": "6611f628fc13e41cd938cda071e1bba81f105922cce318dbd6f4d428aeeb92e2",
+  "exact_r18_sha256": "3bbed76ea13aeb9823e3a5b4946ef5d3f1e804eefffb388683280cbf6922472b",
+  "files": {
+    "README_RU.md": "9eac5cb564d72532a9e8f13d0d1e9c30c8d96ee84d5815ac6aa384a2b7140fb2",
+    "Run_Stage70_V75_AJAX_R19.command": "fbae32557a9c0a2dfd1a6367c7986b7bbcf29d867ca1579cb032e10f61bc2bdd",
+    "r19_driver.py": "4b25c3b40995b5b57aecfc81fc3702675874ef36e3d004451ee528489b2cf969",
+    "r19_readiness.py": "a7c0771c709b900480a8768a05fd56063f01dac1cdf1e426d67c68a80235526f",
+    "r19_terminal.py": "a9608f26d557900935d721dabc4bac40b289ea57b224d491c5229f40ff9831aa",
+    "tests/test_r19.py": "ef1a8585627768b29c1729f4f41cd63a9a8e21295ebb4eae02e40c0e6f30bb0b"
+  },
+  "manual_consent": [
+    "READONLY",
+    "APPLY",
+    "256",
+    "384",
+    "LAB",
+    "SNAPSHOT",
+    "YES"
+  ],
+  "production": "BLOCKED/NO-GO",
+  "remote_quiescence_after_interrupt": "UNVERIFIED",
+  "remote_r19_e2e": "NOT_RUN",
+  "schema": "stage70-r19-immutable-source-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED",
+  "terminal_sha256": "cf59f2b9db07bc5fd9413258b4473d86b41f615821ed6280c5dace804f285942"
+}

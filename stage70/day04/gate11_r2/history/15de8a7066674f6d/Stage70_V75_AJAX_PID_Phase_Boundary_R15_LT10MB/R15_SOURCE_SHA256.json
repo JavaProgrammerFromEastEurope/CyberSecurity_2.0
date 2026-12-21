@@ -1,0 +1,20 @@
+{
+  "A": 256,
+  "B": 384,
+  "day04": "NOT_RUN",
+  "files": {
+    "README_RU.md": "104a0c06b44a7072c44a895ed4b8db93bd1642368c9fda3016454f657ce683a2",
+    "Run_Stage70_V75_AJAX_PID_R15.command": "d2d970ff6eff7b401921cc6eebac402f60286828aaf20ecb604c3c0dd75d2f0b",
+    "r15_driver.py": "c19e499d937b39a51910661f61b0cb7442066d086e5dfcaac8203c6026373240",
+    "r15_forensics.py": "436ae8b900f41b30a91fe05e758b3ad4686ef47990d15d0a7680981bc831167f",
+    "r15_inject.py": "4fa8a6e3934b9806d04c59b1b07cd8a6f28864430685d7f68f3cdd38516f5918",
+    "r15_phase_observer.py": "8611fe003d5f67ea9b586b828ace7fac1502a0ef3ff21d268b5bffe97bed97b3",
+    "r15_vm_patch.py": "de41c16f6588c7316730ec3f87ea5637efedb39d5ef1315a21ac15a52b98418a"
+  },
+  "parent_r14_qa_sha256": "c479d6a61fe841e8e4b1b0fd5c37785eaa74dc909c6ee3d4a46186dc7e25e8c2",
+  "parent_r14_sha256": "49a8f39ea71fd4e60128fdb6b6ca12927bc4d329c0009589d8f97d546d312798",
+  "production": "BLOCKED/NO-GO",
+  "schema": "stage70-r15-source-chain-v1",
+  "stage71": "NOT_OPENED",
+  "ubuntu_evidence_sha256": "4d8045e9c06820021a025e44e2da5992120c549f2e50aad4b7a0593afef0c3b6"
+}

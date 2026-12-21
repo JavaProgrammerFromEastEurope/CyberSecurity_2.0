@@ -49,3 +49,25 @@ dist/
 # Stage 21 runtime logs
 .cybersec-logs/
 *.jsonl.*
+
+# Private laboratory material and generated artifacts (new files only)
+private-evidence/
+private_evidence/
+raw-evidence/
+lab-evidence/
+secrets/
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.zip
+*.tar
+*.tar.gz
+*.pcap
+*.pcapng
+DAY06_*_LOCAL_*/

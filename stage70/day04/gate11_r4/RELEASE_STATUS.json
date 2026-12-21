@@ -1,0 +1,96 @@
+{
+  "classification": "NEW_REACQUISITION_CANDIDATE_LOCAL_TESTS_ONLY",
+  "day05": "NOT_OPENED",
+  "freshness": "NOT_ESTABLISHED",
+  "historical_errors": [
+    "test_external_trust.RealIntake.test_original_bytes",
+    "test_provisioning.Receipts.test_oci_plan_real"
+  ],
+  "independent_vendor_trust": false,
+  "installation_authorized": false,
+  "kernel_confinement_verified": false,
+  "new_live_ubuntu_evidence": false,
+  "oci_closure_verified": false,
+  "original_raw": {
+    "name": "Archive(20261201-130107).zip",
+    "sha256": "165f8040583d06dd0a6b7fa2ebc1128eafdfb9a0b4ddd1469448cb3e7a65a690",
+    "size": 49213285,
+    "status": "UNAVAILABLE_REPORTED_BY_OPERATOR"
+  },
+  "parent_git_head": "57ebc5d8bf825eaf555f9722318fc426493beea6",
+  "prior_qa_receipts": {
+    "name": "DAY04_GATE11_R3_LOCAL_QA_RECEIPTS.json",
+    "sha256": "9d5effb9d92e8a3c73843b786bc13e16531df405d4ade3022bfaf63ff5824397"
+  },
+  "production": "BLOCKED/NO-GO",
+  "r3_archives": {
+    "QA_AND_EVIDENCE": {
+      "name": "Stage70_DAY04_GATE11_RAW_EVIDENCE_AND_VENDOR_CHAIN_RECOVERY_R3_QA_AND_EVIDENCE.zip",
+      "sha256": "927e2916c97bcbe96c6a68cebff4b986caacecca6c0ad4f976924ce50e8c9e58",
+      "size": 9992443
+    },
+    "SHA256_CHECKSUM": {
+      "name": "Stage70_DAY04_GATE11_RAW_EVIDENCE_AND_VENDOR_CHAIN_RECOVERY_R3_SHA256_CHECKSUM.zip",
+      "sha256": "9086e8fe116222b502397ffdc72e73182e6af1ede10da620e06e813a29163d3f",
+      "size": 9999374
+    },
+    "SOURCE_LT10MB": {
+      "name": "Stage70_DAY04_GATE11_RAW_EVIDENCE_AND_VENDOR_CHAIN_RECOVERY_R3_SOURCE_LT10MB.zip",
+      "sha256": "1819ccdeee8bd2f0d087cce5b4ec51d12c9d4ab553fabceee862359a4628b0f4",
+      "size": 9999904
+    }
+  },
+  "runs": [
+    {
+      "inherited": {
+        "errors": 2,
+        "exitcode": 4,
+        "pass": 1094,
+        "report_sha256": "6b5d8a3b35ffbc0a8d2a3c8328a42c685dc108af027fa3db2f05c3425e2e9b0d",
+        "total": 1096
+      },
+      "r3_r4_unit": {
+        "exitcode": 0,
+        "pass": 78,
+        "total": 78
+      },
+      "run": 1,
+      "total_pass": 1172,
+      "total_tests": 1174
+    },
+    {
+      "inherited": {
+        "errors": 2,
+        "exitcode": 4,
+        "pass": 1094,
+        "report_sha256": "019bc1502f8d7e6a1b52e341866c1066b9033d4dd8f71bdf201c0c0f1bf2ac41",
+        "total": 1096
+      },
+      "r3_r4_unit": {
+        "exitcode": 0,
+        "pass": 78,
+        "total": 78
+      },
+      "run": 2,
+      "total_pass": 1172,
+      "total_tests": 1174
+    },
+    {
+      "inherited": {
+        "errors": 2,
+        "exitcode": 4,
+        "pass": 1094,
+        "report_sha256": "d68829f1786a49ede662b47e71fc132b54f64406a63fc1b10c27637c65737673",
+        "total": 1096
+      },
+      "r3_r4_unit": {
+        "exitcode": 0,
+        "pass": 78,
+        "total": 78
+      },
+      "run": 3,
+      "total_pass": 1172,
+      "total_tests": 1174
+    }
+  ]
+}

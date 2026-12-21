@@ -1,0 +1,47 @@
+{
+  "active_scan": false,
+  "ajax_mandatory_for_success": true,
+  "budgets": [
+    256,
+    384
+  ],
+  "day04": "NOT_RUN",
+  "files": {
+    "README_RU.md": "e613d40c0f60ff46d10477c44225c9faa827caa28fb470b839e48d105152b74e",
+    "Run_Stage70_V75_AJAX_R21.command": "1598271169a63c198bfc3518f2666083b83ce6d02f9d88b4312755f62732376a",
+    "r21_ajax_contract.py": "9b43b014c75ca6c83a662b8bbceda840d96cb6f0552f3f2540165bd4cab926ff",
+    "r21_driver.py": "47db3169c52c2e04c4de558d5b32904e8e5adafd9ea8fae3497a3e097a24d964",
+    "r21_evidence.py": "3c1faa6cbf9d65a5b34c54b10a36120b7199db90393dad6225dda75d169882db",
+    "tests/test_r21.py": "569ba31ceea7bc8772a5731d77b56b0587cdfd083d823db4e6da8ef41c89eb66"
+  },
+  "historical_B384_controls": 2,
+  "manual_consent": [
+    "READONLY",
+    "APPLY",
+    "256",
+    "384",
+    "LAB",
+    "SNAPSHOT",
+    "YES"
+  ],
+  "manual_yes_real_mac": "NOT_VERIFIED",
+  "matrix": "BLOCKED_INCOMPLETE",
+  "new_evidence_sha256": "8292cb3ca4a97e941777103c0575b34e6258d3b2c4af8de37bbda9758f9c5db8",
+  "new_remote_quiescence": "UNVERIFIED",
+  "new_ubuntu_r21_e2e": "NOT_RUN",
+  "positive_B_pid_denials": 0,
+  "production": "BLOCKED/NO-GO",
+  "protocol_json_sha256": "8386cba95e0c7ff00922da7aec28f45a93c97219715884d3f8f169f53127cc18",
+  "protocol_md_sha256": "129edcd0246d69be211fd63550865e997f7dddeebd322a302a74b355b0426260",
+  "r20_exact_sha256": "79bb9b85d520808fca36858e85a7bae21798b03f82313cb2306ce878e1404711",
+  "r20_qa_exact_sha256": "cc1a4b6c1ebfbae1329e9b05c3d3ba84293700319e402ec0a7b1c9648da9187f",
+  "r20_remote_runner": "EXACT_UNMODIFIED",
+  "r8_requirement": "ORIGINAL_FAIL_CLOSED",
+  "read_only_references": {
+    "UPSTREAM_READONLY_REFERENCES/r10_runtime_patch.py": "32e7889c857ad67315a9990e912f6836a12da9a1f19a8a9e90d4c1c0a74e8291",
+    "UPSTREAM_READONLY_REFERENCES/r9_runtime_patch.py": "0f6a4c533de8ce827666175b583d3271c84677241cf622c10dd4899384292072"
+  },
+  "schema": "stage70-r21-pinned-cumulative-ajax-contract-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED"
+}

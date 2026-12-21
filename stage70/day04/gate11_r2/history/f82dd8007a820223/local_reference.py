@@ -1,0 +1,11 @@
+import sys,os,zipfile,tempfile,json,subprocess,pathlib
+D=pathlib.Path(__file__).parent;B=D.parent
+sys.path[:0]=[str(D/'work')]+[str(B/n/'work') for n in ('gate11_isolated_apt','gate11_keyring','gate11_acquisition','gate11_freshness','gate11','cross_scope','current_index')]
+import gate11_retained as r
+from gate11_acquisition import gp,ci
+from gate11_isolated_apt import GUEST,items_for
+from evidence_intake import sha,strict,archive
+expected=strict((B/'current_index/work/retained_expected.json').read_bytes());guest=strict(zipfile.ZipFile(B/'Archive(20261201-143658).zip').read('PREFLIGHT_EVIDENCE/DAY04_BOOT_RECOVERY_5di18frp/ubuntu_index_guest_report.json'));status=archive((B/'current_index/work/mac_baseline_delta.zip').read_bytes())['PREFLIGHT_EVIDENCE/'+ci.RUN+'/dpkg.status'];prov=strict((B/'gate11_freshness/MAC_GATE11_PROVENANCE_AUDIT.json').read_bytes())['guest'];z=pathlib.Path('/usr/bin/zstd');result,index=r.review((B/'Archive(20261201-184227).zip').read_bytes(),(D/'work/MAC_GATE11_ISOLATED_APT_AUDIT.json').read_bytes(),B/'Archive(20261201-130107).zip',expected,guest,status,prov,'/usr/bin/gpgv',(z,sha(z.read_bytes())))
+(D/'qa/current_review.json').write_text(json.dumps(result,indent=2,sort_keys=True));(D/'work/current_projection.Packages').write_bytes(index)
+with tempfile.TemporaryDirectory() as td:
+ p=pathlib.Path(td);p.chmod(0o755);(p/'status').write_bytes(status);(p/'index').write_bytes(index);(p/'items').write_text(json.dumps(items_for(result['plan'])));(p/'guest.py').write_text(GUEST+'\nimport sys,json\nfrom pathlib import Path\nd=Path(sys.argv[1]);print(json.dumps(isolated_apt_simulation((d/"status").read_bytes(),(d/"index").read_bytes(),json.loads((d/"items").read_text()))))\n');q=subprocess.run([sys.executable,'-I','-B',str(p/'guest.py'),str(p)],user=65533,group=65533,extra_groups=[],capture_output=True,timeout=80);(D/'qa/reference.stdout').write_bytes(q.stdout);(D/'qa/reference.stderr').write_bytes(q.stderr);(D/'qa/reference.exitcode').write_text(str(q.returncode));assert q.returncode==0,q.stderr;v=json.loads(q.stdout);assert v['exitcode']==0;v['review']=r.g.apt_review(v['stdout'],result['plan']);v['classification']='RETAINED_NEW_SIGNED_INDEX_PROJECTION_DEBIAN_LOCAL_NOT_UBUNTU';(D/'qa/reference.json').write_text(json.dumps(v,indent=2));print('PASS',len(result['content_reviews']),len(index),v['uid'],v['review'])
