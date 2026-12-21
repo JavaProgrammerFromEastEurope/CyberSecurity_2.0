@@ -1,0 +1,21 @@
+{
+  "files": {
+    "README_RU.md": "9ea466969a635a8136a7f8a946c0f5e86f41e2ef7568926b723297e150878466",
+    "Run_Stage70_V75_Firefox_PID_R13.command": "1e3d73584a991cab7c5db824af21fafc30bf62d5b475f88f675512316697f448",
+    "r12_exact.part00": "34189051372705e5d707a2b67a31112312c85c2ee58c40d4408aba53e29df526",
+    "r12_exact.part01": "741946b2989c3e8db9e5a0e81fb366d96d66eebfdba8d604d1bafe811c547e59",
+    "r13_driver.py": "07473c58f7cec4073b0dc3bcaefff7017a14a211db7349e8b448a143592bcb13",
+    "r13_evidence.py": "48c2536b65b5b9424a940cdd0cb1b62fd17016abd448ab9d0202e7df3b14b337",
+    "r13_inject.py": "db3c3b0724bde3b223098f91ccf5fe4dbffed9a0ad926c8a804edf20d781a469",
+    "r13_observer.py": "79e7e5e8fed7fd718b93c6d115e770e2bd4e959492ff07530595872272c1f780",
+    "r13_r9_crosscheck.py": "8146b8e1cd5968faa461ddd6cfbebc8b4cbf7e99be23c78c227d34c14c8dca3d",
+    "r13_runtime_patch.py": "3d38a19d17273f3cdfc78fa64d65ad7b969516d336ff2a4a0dd10026bd46106f"
+  },
+  "latest_evidence_sha256": "9c2f2cb987974757e3a22abcd1a9ee96859b5c6bf605520983c60e05282c2c80",
+  "r12_qa_sha256": "0455c11241e4f048b44488f25091c4a8c227fc816413d48c306ac20ef7efdd32",
+  "r12_sha256": "b9faed8214963a6c71108ebcdea0139ddf4afbb453b376fcd31d9337af9b34d8",
+  "r12_size": 9999543,
+  "r9_evidence_sha256": "2d17dfc9806c0fa2ad534dad057a2080951457c6c82161021b42967d2728dd80",
+  "r9_source_sha256": "ae98d33f6a3c228a4f7af761a841f01a730c3959f0b0345ac8f594aafdf3520d",
+  "schema": "stage70-r13-r9-crosscheck-v1"
+}

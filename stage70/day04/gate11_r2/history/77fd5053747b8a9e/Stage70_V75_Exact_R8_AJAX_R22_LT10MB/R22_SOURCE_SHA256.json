@@ -1,0 +1,47 @@
+{
+  "active_scan": false,
+  "ajax": "REQUIRED_FOR_SUCCESS_NOT_AFTER_FAIL_CLOSED",
+  "budgets": [
+    256,
+    384
+  ],
+  "day04": "NOT_RUN",
+  "files": {
+    "README_RU.md": "fdca7137b1930784b33d2be52c1ace54daedba9da4f0f0afea7e11bf6eda3699",
+    "Run_Stage70_V75_AJAX_R22.command": "e6dd424bee035aa7ca5b1910799736fbb2bec162d65bc96a861ca715a8336d66",
+    "r22_driver.py": "116c5e32d5450c3e2c606e5401447bc34068d0223a3845ebe6bfc663640b44df",
+    "r22_evidence.py": "e27ef1ad7ddf9b5177a72a2055ca9b550e71884db03a2bf0ef16507a89be09d7",
+    "r22_hook.py": "6d519b3670ec5484365917a99b24428cad03f5f1ddbbfbb058b6c237c6043354",
+    "r22_sitecustomize.py": "6cf17e732563c02bc15f47117efb4c976862dc5fef79a7ffe865f45fbc487fee",
+    "tests/test_r22.py": "f63c7650cac74ff879210f167f09f5a247380c49b0cf2e8a9058bab2e157cf67"
+  },
+  "manual_consent": [
+    "READONLY",
+    "APPLY",
+    "256",
+    "384",
+    "LAB",
+    "SNAPSHOT",
+    "YES"
+  ],
+  "new_ubuntu_e2e": "NOT_RUN",
+  "original_r21": "BYTE_EXACT_UNMODIFIED",
+  "original_r8_audit": "MANDATORY_UNCHANGED",
+  "production": "BLOCKED/NO-GO",
+  "r21_exact_sha256": "af6cfc335e0674d6783caaedc719fa2916d8f3d886f6d71d34cdbbab35726d15",
+  "r21_qa_sha256": "1e9d220ec0518dcac700a22197e4be3768ef1c985fd03d1303b45f38a3e33b35",
+  "r8_auditor_sha256": "6541abfdb8113d28ab9a2f4acdf303bf768582f1cec532068816c5e5f22b3e08",
+  "r8_evidence_sha256": "914bf0d866ce907a22a13c78d496e526fcb8cb30b4e704d82fee955b8e639687",
+  "r9_references": {
+    "UPSTREAM_READONLY_R9/r9_inner_patch.py": "a9af58a21403a3654e593722efdb414955d0251932a0510c6acd4c304158b00c",
+    "UPSTREAM_READONLY_R9/r9_launcher.py": "144a73c3d395b2baaafc39100783373c27339504887cd672a0308627f7222325",
+    "UPSTREAM_READONLY_R9/r9_runtime_patch.py": "0f6a4c533de8ce827666175b583d3271c84677241cf622c10dd4899384292072"
+  },
+  "schema": "stage70-r22-exact-r8-evidence-forwarding-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED",
+  "terminals": {
+    "TERMINAL_R21_2.md": "3b3643daf4c8a2e69730e3eb51dbb8781516ae0c26e8f5849a855982db9debab",
+    "TERMINAL_R21_20261128_101657.md": "147abfdd58ddad018b038202238fe37e6e98ba45f68839d9aa1f9d3fb9202974"
+  }
+}

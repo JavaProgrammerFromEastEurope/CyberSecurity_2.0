@@ -1,0 +1,11 @@
+{
+  "classification": "PUBLIC_DOCUMENTATION_REFERENCE_NOT_APPROVAL",
+  "source_urls": [
+    "https://docs.docker.com/engine/install/ubuntu/",
+    "https://github.com/canonical/cloud-init/issues/6345",
+    "https://github.com/docker/for-linux/issues/905"
+  ],
+  "primary_fingerprint": "9DC858229FC7DD38854AE2D88D81803C0EBFCD88",
+  "independent_approval": false,
+  "current_revocation_verified": false
+}

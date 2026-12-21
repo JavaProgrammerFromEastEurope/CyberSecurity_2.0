@@ -1,0 +1,41 @@
+{
+  "active_scan": false,
+  "budgets": [
+    256,
+    384
+  ],
+  "causality": "NOT_PROVEN",
+  "day04": "NOT_RUN",
+  "evidence_sha256": "1a8c4126502d06a6c0f0ac27ea3089b16fda36695421ae3a25538d47dc98b302",
+  "files": {
+    "README_RU.md": "49abe08065184dfef08f76cd1025af2c37f99a142bebd741a877542fe22fc8f8",
+    "Run_Stage70_V75_AJAX_R20.command": "8c1d4eadba7c3b1d7ee0852feea7d23ffb693f07e2b987566d52e07429427df7",
+    "r20_driver.py": "86aaedfb615377877c0c415f37b1792dca36af2ba2d46c2d187cd6af5effef27",
+    "r20_forensics.py": "c1c9b2569b82db1a9f84414522f1c81b74c3ee2b0697336e29920125d36f975f",
+    "r20_terminal.py": "1eef4a3024c08166a1099e43706839cd9c7413a0c29600db0cb9dcac994fc6a7",
+    "tests/test_r20.py": "ce4f1241ee717dee6f7120c332861eccd7a3aee61fc7289899a544bd0dd00d18"
+  },
+  "manual_consent": [
+    "READONLY",
+    "APPLY",
+    "256",
+    "384",
+    "LAB",
+    "SNAPSHOT",
+    "YES"
+  ],
+  "matrix": "BLOCKED_INCOMPLETE",
+  "new_ubuntu_r20_e2e": "NOT_RUN",
+  "previous_evidence_sha256": "4b735370ee2e5ba0b78d7a4779071c6f87666e17069bb641f1e72fbc9cee8328",
+  "production": "BLOCKED/NO-GO",
+  "r19_exact_sha256": "adbe950b34f2bd5762e197eb164f78226f04d8909d2ac1bb391f45af60c21beb",
+  "r19_qa_sha256": "49dce3fad36eab0ef5f2d5a143704547d3655d17a0895c2f64141a1c3249ecbc",
+  "r19_remote_runtime": "BYTE_EXACT",
+  "r20_operator_tty": "MANUAL_ONLY",
+  "remote_quiescence": "UNVERIFIED_IN_LATEST_EVIDENCE",
+  "sandbox_seccomp_nnp": "UNCHANGED_BY_R20",
+  "schema": "stage70-r20-pinned-cumulative-v1",
+  "scope": "ONLY_INTERNAL_LAB",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED"
+}

@@ -1,0 +1,21 @@
+{
+  "budgets": [
+    256,
+    384
+  ],
+  "day04": "NOT_RUN",
+  "evidence_sha256": "87c2bfd977ff0c273cc3f804c1324ac9a45dd181ea1e41af9cb330da2031099a",
+  "exact_r15_qa_sha256": "25503b37df091f1fc14815d8be8c0b411039a0c2f95d2a9d9fc7b2f92cb56f72",
+  "exact_r15_sha256": "15de8a7066674f6d667494de5afef670cb3cd99fe7839e4ef8cb34cbb4506c53",
+  "files": {
+    "README_RU.md": "dbeac5bb905a264cc6030bec428da97c0376c303d2929ec3607a280e48374331",
+    "Run_Stage70_V75_AJAX_R16.command": "c6150e2d85a4136173e3edd7bc05a20a27f3a11cc440faeefd18a1991479a39c",
+    "r16_driver.py": "d4b17b4b211de9e160078681dbd242de4142ac631356eb1070ff83dc5b2f0f62",
+    "r16_evidence.py": "f5cd3dc0dc37b1307831136b00b67434d5358a4e5f7192442f303b51e8e5142b",
+    "r16_phase_final.py": "f0bcb19876224fc21ba022be1a84902faf350acf577cbed2070b4ba93b878399"
+  },
+  "production": "BLOCKED/NO-GO",
+  "schema": "stage70-r16-exact-source-v1",
+  "stage70": "BLOCKED/NO-GO",
+  "stage71": "NOT_OPENED"
+}

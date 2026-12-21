@@ -1,0 +1,15 @@
+# Gate 11 — Retained Current Package Reconciliation & Offline APT Recovery Candidate
+
+Production BLOCKED/NO-GO. Gate 11 = 0/1. Gate 12, DAY-05, Stage 71 remain closed. Cold Acquisition deferred to external SSD.
+
+## Inputs and run
+Keep all historical archives and the original raw Ubuntu archive. The exact Isolated APT predecessor and its QA are embedded; the prior Keyring Recovery checksum and earlier external dependencies remain required. New original Mac archive `Archive(20261201-184227).zip` (13,228,253 bytes, SHA256 4292dec4e9eb4d00f07537c933b63921f3d33fb5670fb88e80597b6624b9b26a) is an external immutable input. Put that exact file in `~/Documents/CyberSecurity_2.0/Events`, or download both optional `GATE11_RETAINED_CURRENT_EVIDENCE_PART*.zip` to Downloads. The launcher can reconstruct and verify the exact original bytes from the two parts. No re-download of Ubuntu repositories. Wrong explicit input is rejected, never silently replaced. The three release archives and launcher belong in Downloads. Keep the existing raw archive of 20261201-130107 or its pinned parent in the existing location.
+
+```bash
+bash "$HOME/Downloads/Run_DAY04_GATE11_RETAINED_APT.command" --gate11-retained-simulate --gate11-zstd /opt/homebrew/bin/zstd --gate11-zstd-sha256 "$(shasum -a 256 /opt/homebrew/bin/zstd | awk '{print $1}')"
+```
+
+If using an explicitly selected original, add `--gate11-retained-archive /absolute/path/to/Archive(20261201-184227).zip` (quote paths). The hash of the decoder pins the local executable only, not its independent provenance. The default audit-only run does not attempt guest simulation. New mode requires macOS and manual `LAB_GATE11_RETAINED_OFFLINE_REVIEW`, ten inherited fixed-SSH consents, `LAB_GATE11_APT_SIMULATION_ONLY`, `LAB_GATE11_ISOLATED_APT_PROJECTION_ONLY`. Enter only truthful confirmations. Start the existing Ubuntu UTM guest and confirm its lab snapshot. No sudo, no installation, no apt update, no AppArmor changes. Exact baseline and boot identity remain required. No network package downloads; fixed SSH only in the new mode. Results automatically exported to `~/Documents/CyberSecurity_2.0/Events/DAY04_GATE11_RETAINED_APT_*.zip`. Expected exit 4 even on successful review. Return that ZIP and terminal output.
+
+## Assurance boundaries
+Three InRelease signatures, six compressed/plain signed indexes, seven original segments, exact 12 DEB matched against historical SHA256 and new signed SHA512 and control metadata. APT gets only exact selected stanzas and a copy of the status database. The isolated projection is not a full system resolver nor OS-enforced network confinement. No freshness claim; retained keys are not independently commissioned; external revocation knowledge is not established. AppArmor and containerd.io original signed DEB content remain unverified. Local Debian reference runs are not guest Ubuntu evidence. No hardware rollback or gate count changes. All prior failed receipts retained including HTTP403 and timeout. No runtime execution.
