@@ -1,0 +1,149 @@
+test_constraints (test_docker31.DockerScript.test_constraints) ... ok
+test_syntax (test_docker31.DockerScript.test_syntax) ... ok
+test_unknown_mode (test_docker31.DockerScript.test_unknown_mode) ... ok
+test_repository_contract (test_docker32.Bootstrap.test_repository_contract) ... ok
+test_syntax (test_docker32.Bootstrap.test_syntax) ... ok
+test_unknown (test_docker32.Bootstrap.test_unknown) ... ok
+test_evidence (test_extended33.Extended.test_evidence) ... ERROR
+test_failure (test_extended33.Extended.test_failure) ... ERROR
+test_empty (test_hash28.Streaming.test_empty) ... ok
+test_large (test_hash28.Streaming.test_large) ... ok
+test_limit (test_hash28.Streaming.test_limit) ... ok
+test_drift (test_installer33.Installer.test_drift) ... ok
+test_evidence (test_installer33.Installer.test_evidence) ... ok
+test_failure_evidence (test_installer33.Installer.test_failure_evidence) ... ok
+test_symlink (test_installer33.Installer.test_symlink) ... ok
+test_valid (test_installer33.Installer.test_valid) ... ok
+test_duplicate_component (test_integrity.Tests.test_duplicate_component) ... ok
+test_duplicate_json (test_integrity.Tests.test_duplicate_json) ... ok
+test_empty_inventory (test_integrity.Tests.test_empty_inventory) ... ok
+test_gate (test_integrity.Tests.test_gate) ... ok
+test_media (test_integrity.Tests.test_media) ... ok
+test_missing (test_integrity.Tests.test_missing) ... ok
+test_size (test_integrity.Tests.test_size) ... ok
+test_subject (test_integrity.Tests.test_subject) ... ok
+test_tamper (test_integrity.Tests.test_tamper) ... ok
+test_valid (test_integrity.Tests.test_valid) ... ok
+test_check (test_lifecycle33.Lifecycle.test_check) ... ERROR
+test_denial (test_lifecycle33.Lifecycle.test_denial) ... ERROR
+test_missing (test_lifecycle33.Lifecycle.test_missing) ... ERROR
+test_internal_symlink (test_path29.PathTests.test_internal_symlink) ... ok
+test_root_alias (test_path29.PathTests.test_root_alias) ... ok
+test_diffid_mismatch (test_qualification27.Integrated.test_diffid_mismatch) ... ok
+test_historical (test_qualification27.Integrated.test_historical) ... ok
+test_sbom (test_qualification27.Integrated.test_sbom) ... ok
+test_sbom_tamper (test_qualification27.Integrated.test_sbom_tamper) ... ok
+test_bool_type (test_recovery26.Recovery.test_bool_type) ... ok
+test_config (test_recovery26.Recovery.test_config) ... ok
+test_context (test_recovery26.Recovery.test_context) ... ok
+test_duplicate (test_recovery26.Recovery.test_duplicate) ... ok
+test_gzip (test_recovery26.Recovery.test_gzip) ... ok
+test_limit (test_recovery26.Recovery.test_limit) ... ok
+test_mismatch (test_recovery26.Recovery.test_mismatch) ... ok
+test_plain (test_recovery26.Recovery.test_plain) ... ok
+test_sbom (test_recovery26.Recovery.test_sbom) ... ok
+test_fifo (test_stream30.Streaming.test_fifo) ... ok
+test_gzip (test_stream30.Streaming.test_gzip) ... ok
+test_large (test_stream30.Streaming.test_large) ... ok
+test_parent_link (test_stream30.Streaming.test_parent_link) ... ok
+test_blob (test_verify.Tests.test_blob) ... ok
+test_config (test_verify.Tests.test_config) ... ok
+test_drift (test_verify.Tests.test_drift) ... ok
+test_invalid_descriptor (test_verify.Tests.test_invalid_descriptor) ... ok
+test_pin (test_verify.Tests.test_pin) ... ok
+test_privileged (test_verify.Tests.test_privileged) ... ok
+
+======================================================================
+ERROR: test_evidence (test_extended33.Extended.test_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r33ext/src/test_extended33.py", line 10, in test_evidence
+    self.assertEqual(main(d,d,out,'fixture'),0)
+                     ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r33ext/src/extended33.py", line 6, in main
+    logs={}; report={'production':'BLOCKED/NO-GO','runtime':'NOT_RUN','python':sys.version,'platform':platform.platform(),'release_sha256':pin,'output':str(output.resolve()),'runs':[]}
+                                                                                                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/platform.py", line 1364, in platform
+    platform = _platform(system, release, machine, processor,
+                         'with',
+                         libcname+libcversion)
+  File "/usr/lib/python3.13/platform.py", line 662, in _platform
+    platform = '-'.join(x.strip() for x in filter(len, args))
+TypeError: sequence item 3: expected str instance, bytes found
+
+======================================================================
+ERROR: test_failure (test_extended33.Extended.test_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r33ext/src/test_extended33.py", line 18, in test_failure
+    self.assertEqual(main(d,d,pathlib.Path(d)/'e.zip','fixture'),1)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r33ext/src/extended33.py", line 6, in main
+    logs={}; report={'production':'BLOCKED/NO-GO','runtime':'NOT_RUN','python':sys.version,'platform':platform.platform(),'release_sha256':pin,'output':str(output.resolve()),'runs':[]}
+                                                                                                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/platform.py", line 1364, in platform
+    platform = _platform(system, release, machine, processor,
+                         'with',
+                         libcname+libcversion)
+  File "/usr/lib/python3.13/platform.py", line 662, in _platform
+    platform = '-'.join(x.strip() for x in filter(len, args))
+TypeError: sequence item 3: expected str instance, bytes found
+
+======================================================================
+ERROR: test_check (test_lifecycle33.Lifecycle.test_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r33ext/src/test_lifecycle33.py", line 7, in test_check
+    self.assertEqual(run(pathlib.Path(__file__).parent,out,'check'),0)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r33ext/src/lifecycle33.py", line 6, in run
+    report = {'mode': mode, 'production':'BLOCKED/NO-GO', 'runtime':'NOT_RUN', 'platform':platform.platform()}
+                                                                                          ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/platform.py", line 1364, in platform
+    platform = _platform(system, release, machine, processor,
+                         'with',
+                         libcname+libcversion)
+  File "/usr/lib/python3.13/platform.py", line 662, in _platform
+    platform = '-'.join(x.strip() for x in filter(len, args))
+TypeError: sequence item 3: expected str instance, bytes found
+
+======================================================================
+ERROR: test_denial (test_lifecycle33.Lifecycle.test_denial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r33ext/src/test_lifecycle33.py", line 16, in test_denial
+    self.assertEqual(run(pathlib.Path(__file__).parent,pathlib.Path(d)/'e.zip','install'),1)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r33ext/src/lifecycle33.py", line 6, in run
+    report = {'mode': mode, 'production':'BLOCKED/NO-GO', 'runtime':'NOT_RUN', 'platform':platform.platform()}
+                                                                                          ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/platform.py", line 1364, in platform
+    platform = _platform(system, release, machine, processor,
+                         'with',
+                         libcname+libcversion)
+  File "/usr/lib/python3.13/platform.py", line 662, in _platform
+    platform = '-'.join(x.strip() for x in filter(len, args))
+TypeError: sequence item 3: expected str instance, bytes found
+
+======================================================================
+ERROR: test_missing (test_lifecycle33.Lifecycle.test_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r33ext/src/test_lifecycle33.py", line 13, in test_missing
+    self.assertEqual(run(d,out,'check'),1)
+                     ~~~^^^^^^^^^^^^^^^
+  File "/tmp/r33ext/src/lifecycle33.py", line 6, in run
+    report = {'mode': mode, 'production':'BLOCKED/NO-GO', 'runtime':'NOT_RUN', 'platform':platform.platform()}
+                                                                                          ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/platform.py", line 1364, in platform
+    platform = _platform(system, release, machine, processor,
+                         'with',
+                         libcname+libcversion)
+  File "/usr/lib/python3.13/platform.py", line 662, in _platform
+    platform = '-'.join(x.strip() for x in filter(len, args))
+TypeError: sequence item 3: expected str instance, bytes found
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.116s
+
+FAILED (errors=5)
