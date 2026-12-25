@@ -1,0 +1,33 @@
+{
+  "old_wheel_sha256": "fe468bcb4a859009e7e03d9de3d428604ae51304559e66621b2b4f1e82956f3a",
+  "new_wheel_sha256": "218dca93527cf8c995bd85564061c7bfcaa4a9579577dffe4486d2381a4edc87",
+  "product_files": 90,
+  "changed": [
+    "cybersec/__init__.py",
+    "cybersec/repository.py"
+  ],
+  "unchanged": 88,
+  "direct_static_calls": [
+    {
+      "path": "cybersec/artifacts.py",
+      "line": 120,
+      "function": "repo.add_finding"
+    },
+    {
+      "path": "cybersec/cli.py",
+      "line": 744,
+      "function": "repo.add_finding"
+    },
+    {
+      "path": "cybersec/cli.py",
+      "line": 683,
+      "function": "repo.add_finding"
+    },
+    {
+      "path": "cybersec/cli.py",
+      "line": 787,
+      "function": "replay_artifact"
+    }
+  ],
+  "dynamic_calls_not_excluded": true
+}
