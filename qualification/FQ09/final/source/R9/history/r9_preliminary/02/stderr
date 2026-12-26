@@ -1,0 +1,75 @@
+test_historical_publication_kernel_mode (__main__.R9.test_historical_publication_kernel_mode) ... ok
+test_kernel_api_contracts (__main__.R9.test_kernel_api_contracts) ... ERROR
+test_kernel_dashboard_firefox (__main__.R9.test_kernel_dashboard_firefox) ... ERROR
+test_kernel_historical_all_formats (__main__.R9.test_kernel_historical_all_formats) ... ERROR
+test_kernel_mode_rollback_consumer_parity (__main__.R9.test_kernel_mode_rollback_consumer_parity) ... ok
+test_kernel_pdf_html_profiles (__main__.R9.test_kernel_pdf_html_profiles) ... ERROR
+test_r8_evidence_pin (__main__.R9.test_r8_evidence_pin) ... ok
+test_r9_intake (__main__.R9.test_r9_intake) ... ok
+test_strict_report_missing_configuration (__main__.R9.test_strict_report_missing_configuration) ... ok
+test_strict_wal_sidecar_denial_all_consumers (__main__.R9.test_strict_wal_sidecar_denial_all_consumers) ... ok
+
+======================================================================
+ERROR: test_kernel_api_contracts (__main__.R9.test_kernel_api_contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fq9r9/test_product_r9.py", line 101, in test_kernel_api_contracts
+    kernel_required();w=self.product_wal();before=self.bytes(self.f.db)
+    ~~~~~~~~~~~~~~~^^
+  File "/tmp/fq9r9/test_product_r7.py", line 23, in kernel_required
+    n=worker.abi()
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 42, in abi
+    return syscall(SYSCALLS[0], ctypes.c_void_p(), ctypes.c_size_t(0), ctypes.c_uint(1))
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 36, in syscall
+    raise OSError(err, os.strerror(err))
+OSError: [Errno 38] Function not implemented
+
+======================================================================
+ERROR: test_kernel_dashboard_firefox (__main__.R9.test_kernel_dashboard_firefox)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fq9r9/test_product_r9.py", line 110, in test_kernel_dashboard_firefox
+    kernel_required();w=self.product_wal();before=self.bytes(self.f.db)
+    ~~~~~~~~~~~~~~~^^
+  File "/tmp/fq9r9/test_product_r7.py", line 23, in kernel_required
+    n=worker.abi()
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 42, in abi
+    return syscall(SYSCALLS[0], ctypes.c_void_p(), ctypes.c_size_t(0), ctypes.c_uint(1))
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 36, in syscall
+    raise OSError(err, os.strerror(err))
+OSError: [Errno 38] Function not implemented
+
+======================================================================
+ERROR: test_kernel_historical_all_formats (__main__.R9.test_kernel_historical_all_formats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fq9r9/test_product_r9.py", line 138, in test_kernel_historical_all_formats
+    kernel_required()
+    ~~~~~~~~~~~~~~~^^
+  File "/tmp/fq9r9/test_product_r7.py", line 23, in kernel_required
+    n=worker.abi()
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 42, in abi
+    return syscall(SYSCALLS[0], ctypes.c_void_p(), ctypes.c_size_t(0), ctypes.c_uint(1))
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 36, in syscall
+    raise OSError(err, os.strerror(err))
+OSError: [Errno 38] Function not implemented
+
+======================================================================
+ERROR: test_kernel_pdf_html_profiles (__main__.R9.test_kernel_pdf_html_profiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/fq9r9/test_product_r9.py", line 131, in test_kernel_pdf_html_profiles
+    kernel_required();w=self.product_wal();before=self.bytes(self.f.db)
+    ~~~~~~~~~~~~~~~^^
+  File "/tmp/fq9r9/test_product_r7.py", line 23, in kernel_required
+    n=worker.abi()
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 42, in abi
+    return syscall(SYSCALLS[0], ctypes.c_void_p(), ctypes.c_size_t(0), ctypes.c_uint(1))
+  File "/tmp/fq9r9prod/src/cybersec/fq09_landlock_worker.py", line 36, in syscall
+    raise OSError(err, os.strerror(err))
+OSError: [Errno 38] Function not implemented
+
+----------------------------------------------------------------------
+Ran 10 tests in 12.720s
+
+FAILED (errors=4)

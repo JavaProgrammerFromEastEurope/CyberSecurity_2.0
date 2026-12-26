@@ -1,0 +1,11 @@
+revision	version	unit	count	qualified	status	limitation
+R152	2.45.14–2.45.20	receipt rows	327	not a PASS total	HISTORICAL_AUDITED	285 guarded, 42 logical-only; 183 CLI and 102 guarded library; not a current full CLI run
+R168	2.45.20	CLI cases	681	681	SCOPED	645 original PASS, 36 original FAIL requalified by precise trace parser only; 68 routes; 2 demo-only, 2 diagnostic NO-GO
+R169.1	2.45.20	CLI cases	24	24	SCOPED	12 pair contracts, queue claim/release/cancel; no external service
+R170.1	2.45.20	CLI cases	24	24	SCOPED	12 pair contracts, findings/replay/evaluate; synthetic data
+R171.1	2.45.20	crash cases	12	6 startup quiescent	DEFECT_CONFIRMED	12/12 data preservation; 6/12 startup strict FAIL; 12 recover init and 6 probe outputs kept separately
+R172.1	2.45.21	CLI cases	36	36	NATIVE_SCOPED	6 exact recovery fixes, 6 clean, 24 refusals; 3 direct routes
+R173	2.45.21	static parser routes	68	68	STATIC_EQUIVALENCE_NOT_NATIVE	88 identical product files; only init runtime change
+R173	2.45.20/2.45.21	local fresh init controls	15	15	LOCAL_ONLY	6 baseline and 9 current
+R174	2.45.21	local fresh init contracts	9	9	LOCAL_ONLY	6 preliminary oracle FAIL preserved; final 9/9 after harness fix
+R174	2.45.21	native fresh init contracts	9	0	PENDING_NATIVE	3 scenarios × 3, not executed on user's Ubuntu ARM64 yet

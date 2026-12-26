@@ -1,0 +1,7 @@
+revision	version	unit	count	result	native_sha256	native_manifest_entries	strace_lines	guard_denials	held_reserved_denials	allowed_transaction_bytes
+R132.1	2.45.14	pair_predispatch	12	FAIL	461ee4fe351213abf081c04141501af5d0a72efc6c76ee87659ccec1cafb5b3c	191	11932	0	0	0
+R132.3	2.45.14	concurrent_pair	12	PASS_SCOPED	88fc7fa783d36521c56fb64da17068c63c34a0a07d842ad6a821bda985667ac0	194	68828	216	88	350688
+R133.1	2.45.14	concurrent_pair	12	PASS_SCOPED	3b83ab40c3c9172bfcba483609f4e0d7f1beab0cec0f823b622bc5e86e528776	194	70950	216	93	947376
+R134 baseline	2.45.14	local_forced_pair	12	FAIL_LOCAL_NOT_NATIVE		0	0	0	0	0
+R134.1	2.45.15	concurrent_pair	12	PASS_SCOPED	59b1c84f7e0b922f224114956f55dcc6d32bcfc8ffc12b12ec421105e46c07da	194	72577	216	115	1070376
+R135.1	2.45.15	cli_case	18	PASS_SCOPED	e5b940af2dc3cdddc15676a9cd1c0be5f2c884685dfeb1aa91ddd781b4115324	227	54628	162	0	572088

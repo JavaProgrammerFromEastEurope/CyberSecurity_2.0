@@ -1,0 +1,124 @@
+--- a/cybersec/local_config.py
++++ b/cybersec/local_config.py
+@@ -5,7 +5,7 @@
+ 
+ DEFAULT={'schema':'defensive-workspace-v1','data_dir':'data','sqlite_busy_timeout_ms':2000,'production':'BLOCKED/NO-GO'}
+ MAX_BYTES=4096
+-VERSION="0.17.0"
++VERSION="0.18.0"
+ SEAL="config.sha256"
+ 
+ def need(ok,reason):
+--- a/cybersec/consolidated.py
++++ b/cybersec/consolidated.py
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ from . import integrated as i, local_config as c, local_trust as t, live_store as s, remediation as r, publication, dashboard
+ 
+-VERSIONS=('0.15.0','0.16.0','0.17.0')
++VERSIONS=('0.15.0','0.16.0','0.17.0','0.18.0')
+ LIMIT=32*1024*1024
+ MAX_GENERATIONS=4
+ APP=0x43534431
+--- a/cybersec/defensive_cli.py
++++ b/cybersec/defensive_cli.py
+@@ -9,7 +9,7 @@
+ from .reports import render_html_report
+ from .local_observations import archive
+ from .local_recovery import recover
+-from . import live_store, local_trust, local_findings, remediation, client_reporting, dashboard, access, local_config, workspace, lifecycle, integrated, consolidated
++from . import live_store, local_trust, local_findings, remediation, client_reporting, dashboard, access, local_config, workspace, lifecycle, integrated, consolidated, repository
+ 
+ 
+ def main(argv=None):
+@@ -87,10 +87,22 @@
+             if name=='storage-view':b.add_argument('route',choices=tuple(dashboard.ROUTES))
+             if name in ('storage-backup','storage-restore'):b.add_argument('output',type=Path)
+     b=sub.add_parser('integrated-migrate-r44');b.add_argument('source',type=Path);b.add_argument('pin');b.add_argument('policy_pin')
++    sub.add_parser('repository-probe')
++    for name in ('repository-create','repository-transition'):
++        b=sub.add_parser(name);b.add_argument('output',type=Path)
++        for k in ('policy','key','registry'):b.add_argument('--'+k,type=Path,required=True)
++        for k in ('policy-pin','registry-pin','actor','at','as-of'):b.add_argument('--'+k,required=True)
++        if name=='repository-create':
++            b.add_argument('source',type=Path);b.add_argument('source_pin')
++        else:
++            b.add_argument('previous',type=Path);b.add_argument('pin');b.add_argument('task');b.add_argument('revision',type=int);b.add_argument('dest');b.add_argument('note');b.add_argument('--verification',type=Path);b.add_argument('--verification-pin')
+     a = p.parse_args(argv)
+     if a.command == 'status':
+         print(json.dumps({'scope':'DEFENSIVE_COMPONENT_CANDIDATE','production':'BLOCKED/NO-GO','stage71':'HOLD','scanners':False,'full_product':False}))
+         return 0
++    allowed={'config-init','config-check','config-sqlite-probe','repository-probe','repository-create','repository-transition','trust-keygen','trust-init','trust-add','trust-revoke','storage-import','storage-append','storage-verify','storage-view','storage-backup','storage-restore'}
++    if a.command not in allowed:
++        print(json.dumps({'status':'DENIED','error':'LEGACY_INTERFACE_DISABLED'}));return 4
+     try:
+         if a.command=='integrated-migrate-r44':
+             print(json.dumps(integrated.migrate(a.workspace_root,a.source,a.pin,a.policy_pin),sort_keys=True));return 0
+@@ -101,6 +113,10 @@
+             fn={'config-init':local_config.initialize,'config-check':local_config.inspect,'config-sqlite-probe':local_config.sqlite_probe}[a.command]
+             print(json.dumps(fn(a.root),sort_keys=True));return 0
+         with workspace.session(a.workspace_root,a) as (folder,cfg):
++            if a.command=='repository-probe':
++                print(json.dumps(repository.probe(folder),sort_keys=True));return 0
++            if a.command in ('repository-create','repository-transition'):
++                print(json.dumps(repository.mutate(folder,a),sort_keys=True));return 0
+             if a.command.startswith('storage-'):
+                 result=consolidated.run(folder,a)
+                 if a.command=='storage-view':sys.stdout.buffer.write(result.body)
+--- /dev/null
++++ b/cybersec/repository.py
+@@ -0,0 +1,54 @@
++"""Selected offline repository. Persistent application state is a verified SQLite generation.
++Legacy schemas are transient compatibility projections, never live authorities here.
++Cooperative private UID; no independent custody or OS sandbox.
++"""
++import tempfile
++from pathlib import Path
++from types import SimpleNamespace
++from . import consolidated as u, integrated as i, local_config as c, local_trust as t, live_store as s, remediation as r, client_reporting as reports
++
++
++def probe(folder):
++    with u.db() as con:
++        u.schema(con)
++        c.need(con.execute('PRAGMA foreign_keys').fetchone()==(1,), 'REPOSITORY_FK')
++        c.need(con.execute('SELECT count(*) FROM generation').fetchone()==(0,), 'REPOSITORY_EMPTY')
++    return {'status':'REPOSITORY_SCHEMA_PASS','schema':1,'foreign_keys':True,'persistent_writes':False,'production':i.PROD}
++
++
++def mutate(folder,a):
++    i.require(a.policy,a.policy_pin)
++    t.load_registry(a.registry,a.registry_pin)
++    c.need(not a.output.exists() and not a.output.is_symlink(),'DESTINATION_EXISTS')
++    raw=None
++    if a.command=='repository-transition':raw=u.pinned(a.previous,a.pin)
++    with u.db(raw) as con:
++        count=0;old=None
++        if raw is not None:
++            count,old=u.verify(con,folder,a.policy_pin,a.registry_pin)
++        c.need(count<u.MAX_GENERATIONS,'STORAGE_GENERATION_LIMIT')
++        with tempfile.TemporaryDirectory(prefix='.repository-',dir=folder) as temp:
++            p=Path(temp)/'generation'
++            if old is None:
++                args=SimpleNamespace(**vars(a));args.run=p
++                receipt=i.create(folder,args)
++                pin=receipt['manifest_sha256']
++            else:
++                p.mkdir(mode=0o700)
++                for name in ('source.json','findings.json','observations.db','remediation.db','registry.json'):
++                    i.write(p/name,old['files'][name])
++                oldmeta=t.parse(old['files']['manifest.json'])
++                c.need(r.timestamp(a.as_of)>=r.timestamp(oldmeta['as_of']),'REPORT_TIME_REGRESSION')
++                r.transition(p/'remediation.db',a.task,a.revision,a.dest,a.actor,a.at,a.note,a.verification,a.verification_pin)
++                r.report(p/'remediation.db',p/'remediation.json',a.as_of)
++                reports.create(p/'source.json',old['source'],p/'remediation.db',a.as_of,p/'client.zip')
++                m=t.canonical(i.meta(p,i.inventory(p,i.FILES),i.config_hash(folder),a.policy_pin,a.registry_pin,a.as_of))
++                i.write(p/'manifest.json',m);t.sign(p/'manifest.json',a.key,a.registry,a.registry_pin,p/'signature.json');pin=t.sha(m)
++            g=u.snapshot(folder,p,pin,a.policy_pin,a.registry_pin,legacy=False)
++            if old is not None:u.lineage(old,g)
++            with s.transaction(con,True):
++                u.add(con,count+1,g);u.verify(con,folder,a.policy_pin,a.registry_pin)
++            data=con.serialize();c.need(len(data)<=u.LIMIT,'STORAGE_LIMIT')
++    with u.db(data) as check:count,g=u.verify(check,folder,a.policy_pin,a.registry_pin)
++    s.publish(a.output,data)
++    return u.result(data,count,g)
