@@ -1,0 +1,59 @@
+{
+  "WP02": "NOT_OPENED",
+  "added": [
+    "cybersec/init_recovery.py"
+  ],
+  "ast_equivalent_after_exact_removal": true,
+  "changed": [
+    "cybersec/__init__.py",
+    "cybersec/cli.py",
+    "cybersec_orchestrator-VERSION.dist-info/METADATA",
+    "cybersec_orchestrator-VERSION.dist-info/RECORD"
+  ],
+  "formal": "35/38",
+  "formal_credit": 0,
+  "functional": "35/37",
+  "guard_paths": {
+    "GUARD_FALSE_OR_EARLIER_RETURN": 42,
+    "RECOVERY_CALL": 1,
+    "RETURNS_BEFORE_INSERT": 25
+  },
+  "historical_only_routes": 65,
+  "insert_line": 624,
+  "new_cli_cases": 36,
+  "new_direct_routes": 3,
+  "old_cli_cases": 729,
+  "old_crash_cases": 12,
+  "old_product_identical": 88,
+  "production": "BLOCKED/NO-GO",
+  "records": [
+    96,
+    97
+  ],
+  "removed": [],
+  "routes": 68,
+  "version_recovery_refs": [
+    [
+      "cybersec/__init__.py",
+      1,
+      "__version__ = \"2.45.21\""
+    ],
+    [
+      "cybersec/cli.py",
+      625,
+      "from cybersec.init_recovery import recover_init_journal"
+    ],
+    [
+      "cybersec/cli.py",
+      626,
+      "recover_init_journal(configured_data_dir() / \"cybersec.db\")"
+    ],
+    [
+      "cybersec/init_recovery.py",
+      60,
+      "def recover_init_journal(path: Path) -> bool:"
+    ]
+  ],
+  "wheel_new": "592ede89d427de7659e5f8e7463fd237d6ab2c325adf3f8e1b308dfe570d7ad0",
+  "wheel_old": "7e5c174bc2304824301db40efee42cb934ba05400979d5c2640dc171b02be615"
+}
