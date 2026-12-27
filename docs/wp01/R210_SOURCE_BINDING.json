@@ -1,0 +1,12 @@
+{
+  "wheel": "f6bcc2c174cb11ddaabc597eecf782ef83c7e43eee24b5bb4d372cfef6fa4592",
+  "package_tree_100644": "935732c8a821c991b909edaa58d431c0250a245f",
+  "git_comparison": "6eb8b9631c604975435e0569772aa9162d7928ee",
+  "reference_src_bytes_checked": true,
+  "files": {
+    "CHANGED": 21,
+    "SAME": 69,
+    "WHEEL_ONLY": 4
+  },
+  "is_original_git_tree": false
+}
