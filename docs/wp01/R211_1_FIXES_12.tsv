@@ -1,0 +1,13 @@
+cycle	case	route	event	baseline	candidate	rc	reason
+1	deliver_leased	alert deliver	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+1	deliver_quarantine	alert deliver	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
+1	retry_leased	alert retry	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+1	retry_quarantine	alert retry	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
+2	deliver_leased	alert deliver	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+2	deliver_quarantine	alert deliver	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
+2	retry_leased	alert retry	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+2	retry_quarantine	alert retry	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
+3	deliver_leased	alert deliver	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+3	deliver_quarantine	alert deliver	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
+3	retry_leased	alert retry	1	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event already has an active lease.
+3	retry_quarantine	alert retry	3	SENT_HTTP_204	DENIED_BEFORE_POST	2	Error: Event is quarantined. Resolve the dead letter before delivery.
