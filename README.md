@@ -3,6 +3,10 @@ Stage 59: atomic worker result commit with attempt fencing. See docs/STAGE_59_AT
 
 # Cyber Security Orchestrator 2.0
 
+## Development roadmap — Astra High
+
+The active January–March 2027 planning budget is **540 iterations (I001–I540)**. Start with [AGENTS.md](AGENTS.md), then read the [roadmap](docs/roadmap/CyberSecurity_2.0_Roadmap_540_RU.md) and [full iteration register](docs/roadmap/CyberSecurity_2.0_Roadmap_540_Iterations.tsv). These are planning documents, not release acceptance; applicable WP gates and original RTM remain authoritative. Review the latest WP handoff before choosing an iteration.
+
 **Current release: 2.45.0 — Stage 65 (BLOCKED/NO-GO)**
 
 An authorized security assessment orchestrator with evidence provenance, offline cryptographic verification, trust-registry snapshots, and continuous trust monitoring. The project retains earlier stages and their tests.
