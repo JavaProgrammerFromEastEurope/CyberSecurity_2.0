@@ -1,0 +1,7 @@
+cycle	scenario	rollbacks	retry_requests	same_uuid	deduplicated	effects	event	operational_credit
+1	retry_ack	3	1	1	0	1	acknowledged	0
+1	retry_lost	3	2	0	1	1	acknowledged	0
+2	retry_ack	3	1	1	0	1	acknowledged	0
+2	retry_lost	3	2	0	1	1	acknowledged	0
+3	retry_ack	3	1	1	0	1	acknowledged	0
+3	retry_lost	3	2	0	1	1	acknowledged	0
