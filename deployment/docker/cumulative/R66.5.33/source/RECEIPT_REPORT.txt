@@ -1,0 +1,1 @@
+RECEIPT: offline consistency only. Build and provenance not independently verified. 6309 historical + 18 targeted PASS. Production BLOCKED/NO-GO.

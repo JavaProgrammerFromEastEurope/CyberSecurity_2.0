@@ -1,0 +1,10 @@
+test_deterministic (test_snapshot33.SnapshotTests.test_deterministic) ... ok
+test_independent_bytes (test_snapshot33.SnapshotTests.test_independent_bytes) ... ok
+test_members (test_snapshot33.SnapshotTests.test_members) ... ok
+test_no_overwrite (test_snapshot33.SnapshotTests.test_no_overwrite) ... ok
+test_tamper (test_snapshot33.SnapshotTests.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

@@ -1,0 +1,1 @@
+R33 offline diagnostic candidate. Run python3 -B installer33.py evidence.zip from extracted release. No Docker changes. Runtime NOT_RUN; Production BLOCKED/NO-GO. Historical 5070 executions; 147 new local executions. NT-04 0/8; G18 0/6; PR24 0%; DAY08 26.92%; Stage71 HOLD. Exact R32 retained in historical33. Not a complete application installer.

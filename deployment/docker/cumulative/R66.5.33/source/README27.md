@@ -1,0 +1,1 @@
+R66.5.27: restricted offline OCI profile; source SBOM profile only, not full CycloneDX schema or image inventory. Docker runtime not tested. Historical archive manifest checked, not full historical qualification. Exit 2 means local PASS, production denied; exit 1 means local failure. Python 3.11+.

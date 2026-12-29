@@ -1,0 +1,11 @@
+test_fifo (test_tarcheck33.TestTar.test_fifo) ... ok
+test_hardlink (test_tarcheck33.TestTar.test_hardlink) ... ok
+test_symlink (test_tarcheck33.TestTar.test_symlink) ... ok
+test_tamper (test_tarcheck33.TestTar.test_tamper) ... ok
+test_truncate (test_tarcheck33.TestTar.test_truncate) ... ok
+test_valid (test_tarcheck33.TestTar.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

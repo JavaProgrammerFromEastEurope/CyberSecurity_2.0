@@ -1,0 +1,13 @@
+test_extra (test_context33.ContextTests.test_extra) ... ok
+test_fifo (test_context33.ContextTests.test_fifo) ... ok
+test_hardlink (test_context33.ContextTests.test_hardlink) ... ok
+test_missing (test_context33.ContextTests.test_missing) ... ok
+test_mode (test_context33.ContextTests.test_mode) ... ok
+test_symlink (test_context33.ContextTests.test_symlink) ... ok
+test_tamper (test_context33.ContextTests.test_tamper) ... ok
+test_valid (test_context33.ContextTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK

@@ -1,0 +1,53 @@
+name: Diagnostic Docker Installer
+on:
+  push:
+    branches: [feature/docker-installer-r66-5-33]
+  pull_request:
+    paths: ['deployment/docker/**', '.github/workflows/docker-installer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: deployment/docker
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Static and denial checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n CyberSecurity_Installer.command
+          rc=0
+          bash CyberSecurity_Installer.command deploy || rc=$?
+          test "$rc" = 2
+          docker compose -f compose.json config --quiet
+          python3 - <<'PY'
+          import json
+          s=json.load(open('compose.json'))['services']['doctor']
+          assert s['read_only'] is True
+          assert s['network_mode']=='none'
+          assert s['user']=='10001:10001'
+          assert s['cap_drop']==['ALL']
+          assert 'no-new-privileges:true' in s['security_opt']
+          assert s['pids_limit']==64
+          assert s['mem_limit']==s['memswap_limit']=='256m'
+          assert s['cpus']==1 and s['restart']=='no'
+          PY
+      - name: Build and verify diagnostic exit contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p cs33ci -f compose.json build
+          for run in 1 2 3; do
+            rc=0
+            docker compose -p cs33ci -f compose.json run --rm --no-deps doctor > "doctor-$run.log" || rc=$?
+            test "$rc" = 2
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["uid"]==10001 and d["production"]=="BLOCKED/NO-GO"' "doctor-$run.log"
+          done
+      - name: Cleanup diagnostic project
+        if: always()
+        run: docker compose -p cs33ci -f compose.json down

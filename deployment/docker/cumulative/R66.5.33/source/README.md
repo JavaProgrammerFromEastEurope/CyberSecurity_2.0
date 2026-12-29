@@ -1,0 +1,1 @@
+R30: bounded streaming layer hashes and DiffID; descriptor-relative no-follow reads. Source SBOM profile only; no official schema or Docker runtime qualification. Limits: 1 GiB layers, 8 MiB metadata. Production denied.

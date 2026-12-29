@@ -1,0 +1,11 @@
+{
+  "parent_sha256": "0a6cfc4aba2fee1e835bd7e45de8845f60e1ad01168baa64de1aa487a6dfaabe",
+  "parent_parts": [
+    "parent.part1",
+    "parent.part2"
+  ],
+  "historical_credited": 6222,
+  "new_targeted_pass": 12,
+  "production": "BLOCKED/NO-GO",
+  "build": "NOT_RUN"
+}

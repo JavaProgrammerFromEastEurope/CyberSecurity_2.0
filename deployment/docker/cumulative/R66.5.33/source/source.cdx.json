@@ -1,0 +1,17 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "file",
+      "name": "doctor.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5408094bd0f94d410e0cce7adc8f8b50286a6c9c1fc4c8eb10f8cae594eb53a2"
+        }
+      ]
+    }
+  ]
+}

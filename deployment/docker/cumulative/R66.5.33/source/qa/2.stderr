@@ -1,0 +1,30 @@
+test_duplicate_component (test_integrity.Tests.test_duplicate_component) ... ok
+test_duplicate_json (test_integrity.Tests.test_duplicate_json) ... ok
+test_empty_inventory (test_integrity.Tests.test_empty_inventory) ... ok
+test_gate (test_integrity.Tests.test_gate) ... ok
+test_media (test_integrity.Tests.test_media) ... ok
+test_missing (test_integrity.Tests.test_missing) ... ok
+test_size (test_integrity.Tests.test_size) ... ok
+test_subject (test_integrity.Tests.test_subject) ... ok
+test_tamper (test_integrity.Tests.test_tamper) ... ok
+test_valid (test_integrity.Tests.test_valid) ... ok
+test_bool_type (test_recovery26.Recovery.test_bool_type) ... ok
+test_config (test_recovery26.Recovery.test_config) ... ok
+test_context (test_recovery26.Recovery.test_context) ... ok
+test_duplicate (test_recovery26.Recovery.test_duplicate) ... ok
+test_gzip (test_recovery26.Recovery.test_gzip) ... ok
+test_limit (test_recovery26.Recovery.test_limit) ... ok
+test_mismatch (test_recovery26.Recovery.test_mismatch) ... ok
+test_plain (test_recovery26.Recovery.test_plain) ... ok
+test_sbom (test_recovery26.Recovery.test_sbom) ... ok
+test_blob (test_verify.Tests.test_blob) ... ok
+test_config (test_verify.Tests.test_config) ... ok
+test_drift (test_verify.Tests.test_drift) ... ok
+test_invalid_descriptor (test_verify.Tests.test_invalid_descriptor) ... ok
+test_pin (test_verify.Tests.test_pin) ... ok
+test_privileged (test_verify.Tests.test_privileged) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.013s
+
+OK

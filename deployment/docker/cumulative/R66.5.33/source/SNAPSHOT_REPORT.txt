@@ -1,0 +1,1 @@
+Offline snapshot qualification. 6258 historical + 15 new local PASS. Build/runtime NOT_RUN. Production BLOCKED/NO-GO.

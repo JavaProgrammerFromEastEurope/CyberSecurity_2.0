@@ -1,0 +1,1 @@
+R32: local tests only. Install mode requires Ubuntu ARM64 jammy/noble, curl, gpg, sudo, snapshot and explicit INSTALL. Key fingerprint is a historical pin, not independently refreshed. Existing APT sources are not audited; package origin is not independently proven. Runtime inherited from R31, not executed. Production BLOCKED/NO-GO.
