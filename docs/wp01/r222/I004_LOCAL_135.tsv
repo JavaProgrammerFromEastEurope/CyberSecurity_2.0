@@ -1,0 +1,136 @@
+cycle	case	command	expected	actual	effect	event_count	result	formal_credit
+1	legacy1_0	job list	0	0	UNCHANGED	0	PASS	0
+1	legacy1_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+1	legacy1_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+1	legacy1_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+1	legacy2_0	job list	0	0	UNCHANGED	0	PASS	0
+1	legacy2_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+1	legacy2_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+1	legacy2_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+1	absent0	job list	2	2	UNCHANGED	0	PASS	0
+1	no_db0	job list	2	2	UNCHANGED	0	PASS	0
+1	old0	job list	2	2	UNCHANGED	0	PASS	0
+1	bad0	job list	2	2	UNCHANGED	0	PASS	0
+1	strict0	job list --read-only-state	0	0	UNCHANGED	0	PASS	0
+1	absent1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+1	no_db1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+1	old1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+1	bad1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+1	strict1	alert dead-letters --read-only-state	0	0	UNCHANGED	0	PASS	0
+1	absent2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+1	no_db2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+1	old2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+1	bad2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+1	strict2	alert diagnostics --read-only-state	0	0	UNCHANGED	0	PASS	0
+1	absent3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+1	no_db3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+1	old3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+1	bad3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+1	strict3	alert queue-stats --read-only-state	0	0	UNCHANGED	0	PASS	0
+1	symlink	job list	2	2	UNCHANGED	0	PASS	0
+1	hardlink	job list	2	2	UNCHANGED	0	PASS	0
+1	journal	job list	2	2	UNCHANGED	0	PASS	0
+1	wal_stub	job list	2	2	UNCHANGED	0	PASS	0
+1	shm_stub	job list	2	2	UNCHANGED	0	PASS	0
+1	invalid_limit	alert dead-letters --limit 0	2	2	UNCHANGED	0	PASS	0
+1	limited	alert dead-letters --all --limit 1	0	0	UNCHANGED	0	PASS	0
+1	reconcile	alert diagnostics --reconcile-lab unavailable1 unavailable2	2	2	UNCHANGED	0	PASS	0
+1	reconcile_conflict	alert diagnostics --reconcile-lab unavailable1 unavailable2 --read-only-state	2	2	UNCHANGED	0	PASS	0
+1	compatible	job list	0	0	UNCHANGED	0	PASS	0
+1	reserved	job list	0	0	UNCHANGED	0	PASS	0
+1	exclusive	job list	2	2	UNCHANGED	0	PASS	0
+1	wal_read	job list	0	0	WAL_READ	2	PASS	0
+1	wal_strict	job list --read-only-state	2	2	UNCHANGED	0	PASS	0
+1	explicit_init	init	0	0	EXPLICIT_INIT	N/A	PASS	0
+1	empty_after_init	job list	0	0	UNCHANGED	0	PASS	0
+1	explicit_migration	init	0	0	EXPLICIT_INIT	N/A	PASS	0
+2	legacy1_0	job list	0	0	UNCHANGED	0	PASS	0
+2	legacy1_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+2	legacy1_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+2	legacy1_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+2	legacy2_0	job list	0	0	UNCHANGED	0	PASS	0
+2	legacy2_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+2	legacy2_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+2	legacy2_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+2	absent0	job list	2	2	UNCHANGED	0	PASS	0
+2	no_db0	job list	2	2	UNCHANGED	0	PASS	0
+2	old0	job list	2	2	UNCHANGED	0	PASS	0
+2	bad0	job list	2	2	UNCHANGED	0	PASS	0
+2	strict0	job list --read-only-state	0	0	UNCHANGED	0	PASS	0
+2	absent1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+2	no_db1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+2	old1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+2	bad1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+2	strict1	alert dead-letters --read-only-state	0	0	UNCHANGED	0	PASS	0
+2	absent2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+2	no_db2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+2	old2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+2	bad2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+2	strict2	alert diagnostics --read-only-state	0	0	UNCHANGED	0	PASS	0
+2	absent3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+2	no_db3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+2	old3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+2	bad3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+2	strict3	alert queue-stats --read-only-state	0	0	UNCHANGED	0	PASS	0
+2	symlink	job list	2	2	UNCHANGED	0	PASS	0
+2	hardlink	job list	2	2	UNCHANGED	0	PASS	0
+2	journal	job list	2	2	UNCHANGED	0	PASS	0
+2	wal_stub	job list	2	2	UNCHANGED	0	PASS	0
+2	shm_stub	job list	2	2	UNCHANGED	0	PASS	0
+2	invalid_limit	alert dead-letters --limit 0	2	2	UNCHANGED	0	PASS	0
+2	limited	alert dead-letters --all --limit 1	0	0	UNCHANGED	0	PASS	0
+2	reconcile	alert diagnostics --reconcile-lab unavailable1 unavailable2	2	2	UNCHANGED	0	PASS	0
+2	reconcile_conflict	alert diagnostics --reconcile-lab unavailable1 unavailable2 --read-only-state	2	2	UNCHANGED	0	PASS	0
+2	compatible	job list	0	0	UNCHANGED	0	PASS	0
+2	reserved	job list	0	0	UNCHANGED	0	PASS	0
+2	exclusive	job list	2	2	UNCHANGED	0	PASS	0
+2	wal_read	job list	0	0	WAL_READ	2	PASS	0
+2	wal_strict	job list --read-only-state	2	2	UNCHANGED	0	PASS	0
+2	explicit_init	init	0	0	EXPLICIT_INIT	N/A	PASS	0
+2	empty_after_init	job list	0	0	UNCHANGED	0	PASS	0
+2	explicit_migration	init	0	0	EXPLICIT_INIT	N/A	PASS	0
+3	legacy1_0	job list	0	0	UNCHANGED	0	PASS	0
+3	legacy1_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+3	legacy1_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+3	legacy1_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+3	legacy2_0	job list	0	0	UNCHANGED	0	PASS	0
+3	legacy2_1	alert dead-letters	0	0	UNCHANGED	0	PASS	0
+3	legacy2_2	alert diagnostics	0	0	UNCHANGED	0	PASS	0
+3	legacy2_3	alert queue-stats	0	0	UNCHANGED	0	PASS	0
+3	absent0	job list	2	2	UNCHANGED	0	PASS	0
+3	no_db0	job list	2	2	UNCHANGED	0	PASS	0
+3	old0	job list	2	2	UNCHANGED	0	PASS	0
+3	bad0	job list	2	2	UNCHANGED	0	PASS	0
+3	strict0	job list --read-only-state	0	0	UNCHANGED	0	PASS	0
+3	absent1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+3	no_db1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+3	old1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+3	bad1	alert dead-letters	2	2	UNCHANGED	0	PASS	0
+3	strict1	alert dead-letters --read-only-state	0	0	UNCHANGED	0	PASS	0
+3	absent2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+3	no_db2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+3	old2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+3	bad2	alert diagnostics	2	2	UNCHANGED	0	PASS	0
+3	strict2	alert diagnostics --read-only-state	0	0	UNCHANGED	0	PASS	0
+3	absent3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+3	no_db3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+3	old3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+3	bad3	alert queue-stats	2	2	UNCHANGED	0	PASS	0
+3	strict3	alert queue-stats --read-only-state	0	0	UNCHANGED	0	PASS	0
+3	symlink	job list	2	2	UNCHANGED	0	PASS	0
+3	hardlink	job list	2	2	UNCHANGED	0	PASS	0
+3	journal	job list	2	2	UNCHANGED	0	PASS	0
+3	wal_stub	job list	2	2	UNCHANGED	0	PASS	0
+3	shm_stub	job list	2	2	UNCHANGED	0	PASS	0
+3	invalid_limit	alert dead-letters --limit 0	2	2	UNCHANGED	0	PASS	0
+3	limited	alert dead-letters --all --limit 1	0	0	UNCHANGED	0	PASS	0
+3	reconcile	alert diagnostics --reconcile-lab unavailable1 unavailable2	2	2	UNCHANGED	0	PASS	0
+3	reconcile_conflict	alert diagnostics --reconcile-lab unavailable1 unavailable2 --read-only-state	2	2	UNCHANGED	0	PASS	0
+3	compatible	job list	0	0	UNCHANGED	0	PASS	0
+3	reserved	job list	0	0	UNCHANGED	0	PASS	0
+3	exclusive	job list	2	2	UNCHANGED	0	PASS	0
+3	wal_read	job list	0	0	WAL_READ	2	PASS	0
+3	wal_strict	job list --read-only-state	2	2	UNCHANGED	0	PASS	0
+3	explicit_init	init	0	0	EXPLICIT_INIT	N/A	PASS	0
+3	empty_after_init	job list	0	0	UNCHANGED	0	PASS	0
+3	explicit_migration	init	0	0	EXPLICIT_INIT	N/A	PASS	0
