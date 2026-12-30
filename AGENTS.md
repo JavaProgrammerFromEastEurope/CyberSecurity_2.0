@@ -6,7 +6,7 @@ Before planning or modifying a WP, read:
 
 1. [Roadmap I001–I540, January–March 2027](docs/roadmap/CyberSecurity_2.0_Roadmap_540_RU.md).
 2. [Iteration register (540 rows)](docs/roadmap/CyberSecurity_2.0_Roadmap_540_Iterations.tsv). Identify the applicable iteration(s), expected outcomes and dependencies.
-3. The most recent relevant WP handoff in `docs/` and approved requirements/RTM. The existing [R219.1 handoff](docs/WP01_R219_HANDOFF.md) is historical; always check for newer evidence and commits.
+3. The most recent relevant WP handoff in `docs/` and approved requirements/RTM. For WP01, start with the [R222.1 handoff](docs/WP01_R222_1_HANDOFF.md) and its I007 matrix; always check for newer evidence and commits.
 
 The roadmap is a planning budget, not evidence of completion or an authoritative replacement for the original 233-row RTM. WP02–WP17 allocations are provisional until reconciled with the original requirements. Do not mark an iteration PASS merely because its date has passed. Keep the plan distinct from actual status.
 
