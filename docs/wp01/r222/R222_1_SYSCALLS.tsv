@@ -1,0 +1,18 @@
+record	count
++++ exited with 0 +++	24
+brk	209
+close	4368
+execve	24
+exit_group	24
+faccessat	24
+fcntl	336
+ioctl	6240
+madvise	121
+mmap	2286
+mprotect	912
+mremap	88
+munmap	1146
+newfstatat	27192
+openat	4992
+readlinkat	72
+write	60
