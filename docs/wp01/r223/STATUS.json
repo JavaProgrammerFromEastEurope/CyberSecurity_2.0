@@ -1,0 +1,50 @@
+{
+  "revision": "R223.2",
+  "baseline": "92dbff45fbf9eee7ea377b74676e24e3465d9890",
+  "runner_sha256": "97040c52cae92c71384abd78f320b664a54c871d1ec52496e3152ea3b3461704",
+  "inputs": {
+    "SCHEMA": "838037ac61d284482b2c7af38b88d71f614b63319b823ce9c03b1c5d9a0be70c",
+    "LOCAL": "c5a06c1a16885835ab3fde4f5deb30ea8f956b8d4d56cd6608ab3437ee078c6d",
+    "PARTIAL": "d32bcb38320cbc9cdf6d4404d5c0b94037d6f555533a074981a90876fe27fe0a"
+  },
+  "wheel": "a7962c5013f8953debab17bd7b1c6101e43c7be7a1b21974efc5fe87848a5e55",
+  "local": {
+    "x86_64": 294,
+    "read_ok": 93,
+    "expected_refusals": 195,
+    "explicit_init": 6
+  },
+  "native": {
+    "arm64_r223": 54,
+    "cycles": 3,
+    "read_ok": 36,
+    "expected_refusals": 12,
+    "explicit_init": 6,
+    "excluded_previous": 7,
+    "lines": 111581,
+    "file_writes": 111,
+    "db_bytes": 110592,
+    "journal_bytes": 101640,
+    "syncs": 24,
+    "write_locks": 63,
+    "db_rw": 12,
+    "db_ro": 96
+  },
+  "planned": "2027-01-02",
+  "observed": "2026-12-31",
+  "accepted_lab": [
+    "I007",
+    "I008",
+    "I009",
+    "I010",
+    "I011",
+    "I012"
+  ],
+  "next": "I013",
+  "formal": "35/38",
+  "functional": "35/37",
+  "formal_credit": 0,
+  "WP02": "NOT_OPENED",
+  "Stage71": "HOLD",
+  "production": "BLOCKED/NO-GO"
+}

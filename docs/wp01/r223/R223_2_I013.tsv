@@ -1,0 +1,7 @@
+id	planned_date	profile	scope	expectation	status	formal_credit
+I013	2027-01-03	inventory	R223 vs prior receipts	Match wheel, SQLite, route, flags and fixture before reuse	PLANNED	0
+I013	2027-01-03	rollback	four reads, default and strict	No writes, no sidecars, shared read locks only	PLANNED	0
+I013	2027-01-03	wal_live	committed WAL with reader held	Check snapshot and DB, WAL, SHM separately	PLANNED	0
+I013	2027-01-03	wal_no_shm	private clone without writable sidecars	Check refusal or supported read against contract, no implicit repair	PLANNED	0
+I013	2027-01-03	writer	controlled contention and release	No partial output or corruption, bounded wait, verify subsequent read	PLANNED	0
+I013	2027-01-03	control	separate synthetic copy	Detect writes, transient files and writable shared mappings	PLANNED	0
