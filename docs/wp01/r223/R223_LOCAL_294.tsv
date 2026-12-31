@@ -1,0 +1,295 @@
+cycle	case	command	fixture	expected	actual	events	state	result	formal_credit
+1	empty0	job list	empty	0	0	0	UNCHANGED	PASS	0
+1	emptystrict0	job list --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+1	absent_strict0	job list --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+1	nodb_strict0	job list --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+1	missing_table0	job list	missing	2	2	0	UNCHANGED	PASS	0
+1	missing_table_strict0	job list --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_id	job list	scan_jobs:id	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_target_id	job list	scan_jobs:target_id	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_tool	job list	scan_jobs:tool	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_status	job list	scan_jobs:status	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_created_at	job list	scan_jobs:created_at	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_started_at	job list	scan_jobs:started_at	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_finished_at	job list	scan_jobs:finished_at	2	2	0	UNCHANGED	PASS	0
+1	omit0_scan_jobs_error	job list	scan_jobs:error	2	2	0	UNCHANGED	PASS	0
+1	filled_strict0	job list --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+1	filled0	job list	filled	0	0	0	UNCHANGED	PASS	0
+1	empty1	alert dead-letters	empty	0	0	0	UNCHANGED	PASS	0
+1	emptystrict1	alert dead-letters --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+1	absent_strict1	alert dead-letters --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+1	nodb_strict1	alert dead-letters --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+1	missing_table1	alert dead-letters	missing	2	2	0	UNCHANGED	PASS	0
+1	missing_table_strict1	alert dead-letters --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_id	alert dead-letters	notification_dead_letters:id	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_event_id	alert dead-letters	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_reason	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_attempts	alert dead-letters	notification_dead_letters:attempts	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_quarantined_at	alert dead-letters	notification_dead_letters:quarantined_at	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_dead_letters_resolved_at	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_events_id	alert dead-letters	notification_events:id	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_events_title	alert dead-letters	notification_events:title	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_events_event_type	alert dead-letters	notification_events:event_type	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_events_severity	alert dead-letters	notification_events:severity	2	2	0	UNCHANGED	PASS	0
+1	omit1_notification_events_status	alert dead-letters	notification_events:status	2	2	0	UNCHANGED	PASS	0
+1	filled_strict1	alert dead-letters --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+1	filled1	alert dead-letters	filled	0	0	0	UNCHANGED	PASS	0
+1	empty2	alert diagnostics	empty	0	0	0	UNCHANGED	PASS	0
+1	emptystrict2	alert diagnostics --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+1	absent_strict2	alert diagnostics --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+1	nodb_strict2	alert diagnostics --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+1	missing_table2	alert diagnostics	missing	2	2	0	UNCHANGED	PASS	0
+1	missing_table_strict2	alert diagnostics --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_id	alert diagnostics	notification_events:id	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_status	alert diagnostics	notification_events:status	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_next_attempt_at	alert diagnostics	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_lease_until	alert diagnostics	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_lease_owner	alert diagnostics	notification_events:lease_owner	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_delivery_attempts	alert diagnostics	notification_events:delivery_attempts	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_last_delivery_error	alert diagnostics	notification_events:last_delivery_error	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_created_at	alert diagnostics	notification_events:created_at	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_events_updated_at	alert diagnostics	notification_events:updated_at	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_dead_letters_event_id	alert diagnostics	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+1	omit2_notification_dead_letters_resolved_at	alert diagnostics	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	filled_strict2	alert diagnostics --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+1	filled2	alert diagnostics	filled	0	0	0	UNCHANGED	PASS	0
+1	empty3	alert queue-stats	empty	0	0	0	UNCHANGED	PASS	0
+1	emptystrict3	alert queue-stats --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+1	absent_strict3	alert queue-stats --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+1	nodb_strict3	alert queue-stats --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+1	missing_table3	alert queue-stats	missing	2	2	0	UNCHANGED	PASS	0
+1	missing_table_strict3	alert queue-stats --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_events_id	alert queue-stats	notification_events:id	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_events_status	alert queue-stats	notification_events:status	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_events_next_attempt_at	alert queue-stats	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_events_lease_until	alert queue-stats	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_dead_letters_event_id	alert queue-stats	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+1	omit3_notification_dead_letters_resolved_at	alert queue-stats	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	filled_strict3	alert queue-stats --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+1	filled3	alert queue-stats	filled	0	0	0	UNCHANGED	PASS	0
+1	delta0_0	alert dead-letters	extra	0	0	0	UNCHANGED	PASS	0
+1	delta_strict0_0	alert dead-letters --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+1	delta0_1	alert dead-letters --all	extra	0	0	0	UNCHANGED	PASS	0
+1	delta_strict0_1	alert dead-letters --all --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+1	delta1_0	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+1	delta_strict1_0	alert dead-letters --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+1	delta1_1	alert dead-letters --all	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+1	delta_strict1_1	alert dead-letters --all --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+1	delta2_0	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	delta_strict2_0	alert dead-letters --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	delta2_1	alert dead-letters --all	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	delta_strict2_1	alert dead-letters --all --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+1	all_limit	alert dead-letters --all --limit 1	extra	0	0	0	UNCHANGED	PASS	0
+1	no_attempts_empty	alert dead-letters --all --read-only-state	empty_bad	2	2	0	UNCHANGED	PASS	0
+1	no_dead_table	alert queue-stats	no_dead	2	2	0	UNCHANGED	PASS	0
+1	no_event_table	alert dead-letters	no_event	2	2	0	UNCHANGED	PASS	0
+1	before0	job list	before	0	0	0	UNCHANGED	PASS	0
+1	before1	alert dead-letters	before	0	0	0	UNCHANGED	PASS	0
+1	before2	alert diagnostics	before	2	2	0	UNCHANGED	PASS	0
+1	before3	alert queue-stats	before	2	2	0	UNCHANGED	PASS	0
+1	init_first	init	upgrade	0	0	12	MIGRATED	PASS	0
+1	after0	job list	after	0	0	0	UNCHANGED	PASS	0
+1	after1	alert dead-letters	after	0	0	0	UNCHANGED	PASS	0
+1	after2	alert diagnostics	after	0	0	0	UNCHANGED	PASS	0
+1	after3	alert queue-stats	after	0	0	0	UNCHANGED	PASS	0
+1	init_again	init	again	0	0	1	LOGICALLY_STABLE	PASS	0
+1	again0	job list --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+1	again1	alert dead-letters --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+1	again2	alert diagnostics --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+1	again3	alert queue-stats --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+2	empty0	job list	empty	0	0	0	UNCHANGED	PASS	0
+2	emptystrict0	job list --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+2	absent_strict0	job list --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+2	nodb_strict0	job list --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+2	missing_table0	job list	missing	2	2	0	UNCHANGED	PASS	0
+2	missing_table_strict0	job list --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_id	job list	scan_jobs:id	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_target_id	job list	scan_jobs:target_id	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_tool	job list	scan_jobs:tool	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_status	job list	scan_jobs:status	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_created_at	job list	scan_jobs:created_at	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_started_at	job list	scan_jobs:started_at	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_finished_at	job list	scan_jobs:finished_at	2	2	0	UNCHANGED	PASS	0
+2	omit0_scan_jobs_error	job list	scan_jobs:error	2	2	0	UNCHANGED	PASS	0
+2	filled_strict0	job list --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+2	filled0	job list	filled	0	0	0	UNCHANGED	PASS	0
+2	empty1	alert dead-letters	empty	0	0	0	UNCHANGED	PASS	0
+2	emptystrict1	alert dead-letters --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+2	absent_strict1	alert dead-letters --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+2	nodb_strict1	alert dead-letters --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+2	missing_table1	alert dead-letters	missing	2	2	0	UNCHANGED	PASS	0
+2	missing_table_strict1	alert dead-letters --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_id	alert dead-letters	notification_dead_letters:id	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_event_id	alert dead-letters	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_reason	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_attempts	alert dead-letters	notification_dead_letters:attempts	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_quarantined_at	alert dead-letters	notification_dead_letters:quarantined_at	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_dead_letters_resolved_at	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_events_id	alert dead-letters	notification_events:id	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_events_title	alert dead-letters	notification_events:title	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_events_event_type	alert dead-letters	notification_events:event_type	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_events_severity	alert dead-letters	notification_events:severity	2	2	0	UNCHANGED	PASS	0
+2	omit1_notification_events_status	alert dead-letters	notification_events:status	2	2	0	UNCHANGED	PASS	0
+2	filled_strict1	alert dead-letters --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+2	filled1	alert dead-letters	filled	0	0	0	UNCHANGED	PASS	0
+2	empty2	alert diagnostics	empty	0	0	0	UNCHANGED	PASS	0
+2	emptystrict2	alert diagnostics --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+2	absent_strict2	alert diagnostics --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+2	nodb_strict2	alert diagnostics --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+2	missing_table2	alert diagnostics	missing	2	2	0	UNCHANGED	PASS	0
+2	missing_table_strict2	alert diagnostics --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_id	alert diagnostics	notification_events:id	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_status	alert diagnostics	notification_events:status	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_next_attempt_at	alert diagnostics	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_lease_until	alert diagnostics	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_lease_owner	alert diagnostics	notification_events:lease_owner	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_delivery_attempts	alert diagnostics	notification_events:delivery_attempts	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_last_delivery_error	alert diagnostics	notification_events:last_delivery_error	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_created_at	alert diagnostics	notification_events:created_at	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_events_updated_at	alert diagnostics	notification_events:updated_at	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_dead_letters_event_id	alert diagnostics	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+2	omit2_notification_dead_letters_resolved_at	alert diagnostics	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	filled_strict2	alert diagnostics --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+2	filled2	alert diagnostics	filled	0	0	0	UNCHANGED	PASS	0
+2	empty3	alert queue-stats	empty	0	0	0	UNCHANGED	PASS	0
+2	emptystrict3	alert queue-stats --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+2	absent_strict3	alert queue-stats --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+2	nodb_strict3	alert queue-stats --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+2	missing_table3	alert queue-stats	missing	2	2	0	UNCHANGED	PASS	0
+2	missing_table_strict3	alert queue-stats --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_events_id	alert queue-stats	notification_events:id	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_events_status	alert queue-stats	notification_events:status	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_events_next_attempt_at	alert queue-stats	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_events_lease_until	alert queue-stats	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_dead_letters_event_id	alert queue-stats	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+2	omit3_notification_dead_letters_resolved_at	alert queue-stats	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	filled_strict3	alert queue-stats --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+2	filled3	alert queue-stats	filled	0	0	0	UNCHANGED	PASS	0
+2	delta0_0	alert dead-letters	extra	0	0	0	UNCHANGED	PASS	0
+2	delta_strict0_0	alert dead-letters --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+2	delta0_1	alert dead-letters --all	extra	0	0	0	UNCHANGED	PASS	0
+2	delta_strict0_1	alert dead-letters --all --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+2	delta1_0	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+2	delta_strict1_0	alert dead-letters --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+2	delta1_1	alert dead-letters --all	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+2	delta_strict1_1	alert dead-letters --all --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+2	delta2_0	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	delta_strict2_0	alert dead-letters --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	delta2_1	alert dead-letters --all	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	delta_strict2_1	alert dead-letters --all --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+2	all_limit	alert dead-letters --all --limit 1	extra	0	0	0	UNCHANGED	PASS	0
+2	no_attempts_empty	alert dead-letters --all --read-only-state	empty_bad	2	2	0	UNCHANGED	PASS	0
+2	no_dead_table	alert queue-stats	no_dead	2	2	0	UNCHANGED	PASS	0
+2	no_event_table	alert dead-letters	no_event	2	2	0	UNCHANGED	PASS	0
+2	before0	job list	before	0	0	0	UNCHANGED	PASS	0
+2	before1	alert dead-letters	before	0	0	0	UNCHANGED	PASS	0
+2	before2	alert diagnostics	before	2	2	0	UNCHANGED	PASS	0
+2	before3	alert queue-stats	before	2	2	0	UNCHANGED	PASS	0
+2	init_first	init	upgrade	0	0	12	MIGRATED	PASS	0
+2	after0	job list	after	0	0	0	UNCHANGED	PASS	0
+2	after1	alert dead-letters	after	0	0	0	UNCHANGED	PASS	0
+2	after2	alert diagnostics	after	0	0	0	UNCHANGED	PASS	0
+2	after3	alert queue-stats	after	0	0	0	UNCHANGED	PASS	0
+2	init_again	init	again	0	0	1	LOGICALLY_STABLE	PASS	0
+2	again0	job list --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+2	again1	alert dead-letters --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+2	again2	alert diagnostics --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+2	again3	alert queue-stats --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+3	empty0	job list	empty	0	0	0	UNCHANGED	PASS	0
+3	emptystrict0	job list --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+3	absent_strict0	job list --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+3	nodb_strict0	job list --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+3	missing_table0	job list	missing	2	2	0	UNCHANGED	PASS	0
+3	missing_table_strict0	job list --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_id	job list	scan_jobs:id	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_target_id	job list	scan_jobs:target_id	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_tool	job list	scan_jobs:tool	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_status	job list	scan_jobs:status	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_created_at	job list	scan_jobs:created_at	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_started_at	job list	scan_jobs:started_at	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_finished_at	job list	scan_jobs:finished_at	2	2	0	UNCHANGED	PASS	0
+3	omit0_scan_jobs_error	job list	scan_jobs:error	2	2	0	UNCHANGED	PASS	0
+3	filled_strict0	job list --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+3	filled0	job list	filled	0	0	0	UNCHANGED	PASS	0
+3	empty1	alert dead-letters	empty	0	0	0	UNCHANGED	PASS	0
+3	emptystrict1	alert dead-letters --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+3	absent_strict1	alert dead-letters --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+3	nodb_strict1	alert dead-letters --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+3	missing_table1	alert dead-letters	missing	2	2	0	UNCHANGED	PASS	0
+3	missing_table_strict1	alert dead-letters --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_id	alert dead-letters	notification_dead_letters:id	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_event_id	alert dead-letters	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_reason	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_attempts	alert dead-letters	notification_dead_letters:attempts	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_quarantined_at	alert dead-letters	notification_dead_letters:quarantined_at	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_dead_letters_resolved_at	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_events_id	alert dead-letters	notification_events:id	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_events_title	alert dead-letters	notification_events:title	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_events_event_type	alert dead-letters	notification_events:event_type	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_events_severity	alert dead-letters	notification_events:severity	2	2	0	UNCHANGED	PASS	0
+3	omit1_notification_events_status	alert dead-letters	notification_events:status	2	2	0	UNCHANGED	PASS	0
+3	filled_strict1	alert dead-letters --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+3	filled1	alert dead-letters	filled	0	0	0	UNCHANGED	PASS	0
+3	empty2	alert diagnostics	empty	0	0	0	UNCHANGED	PASS	0
+3	emptystrict2	alert diagnostics --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+3	absent_strict2	alert diagnostics --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+3	nodb_strict2	alert diagnostics --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+3	missing_table2	alert diagnostics	missing	2	2	0	UNCHANGED	PASS	0
+3	missing_table_strict2	alert diagnostics --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_id	alert diagnostics	notification_events:id	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_status	alert diagnostics	notification_events:status	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_next_attempt_at	alert diagnostics	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_lease_until	alert diagnostics	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_lease_owner	alert diagnostics	notification_events:lease_owner	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_delivery_attempts	alert diagnostics	notification_events:delivery_attempts	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_last_delivery_error	alert diagnostics	notification_events:last_delivery_error	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_created_at	alert diagnostics	notification_events:created_at	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_events_updated_at	alert diagnostics	notification_events:updated_at	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_dead_letters_event_id	alert diagnostics	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+3	omit2_notification_dead_letters_resolved_at	alert diagnostics	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	filled_strict2	alert diagnostics --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+3	filled2	alert diagnostics	filled	0	0	0	UNCHANGED	PASS	0
+3	empty3	alert queue-stats	empty	0	0	0	UNCHANGED	PASS	0
+3	emptystrict3	alert queue-stats --read-only-state	empty	0	0	0	UNCHANGED	PASS	0
+3	absent_strict3	alert queue-stats --read-only-state	absent	2	2	0	UNCHANGED	PASS	0
+3	nodb_strict3	alert queue-stats --read-only-state	nodb	2	2	0	UNCHANGED	PASS	0
+3	missing_table3	alert queue-stats	missing	2	2	0	UNCHANGED	PASS	0
+3	missing_table_strict3	alert queue-stats --read-only-state	missing	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_events_id	alert queue-stats	notification_events:id	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_events_status	alert queue-stats	notification_events:status	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_events_next_attempt_at	alert queue-stats	notification_events:next_attempt_at	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_events_lease_until	alert queue-stats	notification_events:lease_until	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_dead_letters_event_id	alert queue-stats	notification_dead_letters:event_id	2	2	0	UNCHANGED	PASS	0
+3	omit3_notification_dead_letters_resolved_at	alert queue-stats	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	filled_strict3	alert queue-stats --read-only-state	filled	0	0	0	UNCHANGED	PASS	0
+3	filled3	alert queue-stats	filled	0	0	0	UNCHANGED	PASS	0
+3	delta0_0	alert dead-letters	extra	0	0	0	UNCHANGED	PASS	0
+3	delta_strict0_0	alert dead-letters --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+3	delta0_1	alert dead-letters --all	extra	0	0	0	UNCHANGED	PASS	0
+3	delta_strict0_1	alert dead-letters --all --read-only-state	extra	0	0	0	UNCHANGED	PASS	0
+3	delta1_0	alert dead-letters	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+3	delta_strict1_0	alert dead-letters --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+3	delta1_1	alert dead-letters --all	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+3	delta_strict1_1	alert dead-letters --all --read-only-state	notification_dead_letters:reason	2	2	0	UNCHANGED	PASS	0
+3	delta2_0	alert dead-letters	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	delta_strict2_0	alert dead-letters --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	delta2_1	alert dead-letters --all	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	delta_strict2_1	alert dead-letters --all --read-only-state	notification_dead_letters:resolved_at	2	2	0	UNCHANGED	PASS	0
+3	all_limit	alert dead-letters --all --limit 1	extra	0	0	0	UNCHANGED	PASS	0
+3	no_attempts_empty	alert dead-letters --all --read-only-state	empty_bad	2	2	0	UNCHANGED	PASS	0
+3	no_dead_table	alert queue-stats	no_dead	2	2	0	UNCHANGED	PASS	0
+3	no_event_table	alert dead-letters	no_event	2	2	0	UNCHANGED	PASS	0
+3	before0	job list	before	0	0	0	UNCHANGED	PASS	0
+3	before1	alert dead-letters	before	0	0	0	UNCHANGED	PASS	0
+3	before2	alert diagnostics	before	2	2	0	UNCHANGED	PASS	0
+3	before3	alert queue-stats	before	2	2	0	UNCHANGED	PASS	0
+3	init_first	init	upgrade	0	0	12	MIGRATED	PASS	0
+3	after0	job list	after	0	0	0	UNCHANGED	PASS	0
+3	after1	alert dead-letters	after	0	0	0	UNCHANGED	PASS	0
+3	after2	alert diagnostics	after	0	0	0	UNCHANGED	PASS	0
+3	after3	alert queue-stats	after	0	0	0	UNCHANGED	PASS	0
+3	init_again	init	again	0	0	1	LOGICALLY_STABLE	PASS	0
+3	again0	job list --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+3	again1	alert dead-letters --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+3	again2	alert diagnostics --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
+3	again3	alert queue-stats --read-only-state	repeat	0	0	0	UNCHANGED	PASS	0
