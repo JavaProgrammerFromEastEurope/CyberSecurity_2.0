@@ -1,0 +1,53 @@
+profile	command	expected	actual	cycles	events	logical_view	formal_credit
+exclusive	job list	2	2	3	0	busy	0
+exclusive	job list --read-only-state	2	2	3	0	busy	0
+exclusive	alert dead-letters	2	2	3	0	busy	0
+exclusive	alert dead-letters --read-only-state	2	2	3	0	busy	0
+exclusive	alert diagnostics	2	2	3	0	busy	0
+exclusive	alert diagnostics --read-only-state	2	2	3	0	busy	0
+exclusive	alert queue-stats	2	2	3	0	busy	0
+exclusive	alert queue-stats --read-only-state	2	2	3	0	busy	0
+walA	job list --read-only-state	2	2	3	0	offline	0
+walA	alert dead-letters --read-only-state	2	2	3	0	offline	0
+walA	alert diagnostics --read-only-state	2	2	3	0	offline	0
+walA	alert queue-stats --read-only-state	2	2	3	0	offline	0
+no_shm	job list	2	2	3	0	missing	0
+no_shm	job list --read-only-state	2	2	3	0	offline	0
+no_shm	alert dead-letters	2	2	3	0	missing	0
+no_shm	alert dead-letters --read-only-state	2	2	3	0	offline	0
+no_shm	alert diagnostics	2	2	3	0	missing	0
+no_shm	alert diagnostics --read-only-state	2	2	3	0	offline	0
+no_shm	alert queue-stats	2	2	3	0	missing	0
+no_shm	alert queue-stats --read-only-state	2	2	3	0	offline	0
+no_shm_ro	job list	2	2	3	0	missing	0
+no_shm_ro	alert dead-letters	2	2	3	0	missing	0
+no_shm_ro	alert diagnostics	2	2	3	0	missing	0
+no_shm_ro	alert queue-stats	2	2	3	0	missing	0
+no_wal	job list	2	2	3	0	missing	0
+no_wal	alert dead-letters	2	2	3	0	missing	0
+no_wal	alert diagnostics	2	2	3	0	missing	0
+no_wal	alert queue-stats	2	2	3	0	missing	0
+bare	job list	2	2	3	0	missing	0
+bare	job list --read-only-state	2	2	3	0	format	0
+bare	alert dead-letters	2	2	3	0	missing	0
+bare	alert dead-letters --read-only-state	2	2	3	0	format	0
+bare	alert diagnostics	2	2	3	0	missing	0
+bare	alert diagnostics --read-only-state	2	2	3	0	format	0
+bare	alert queue-stats	2	2	3	0	missing	0
+bare	alert queue-stats --read-only-state	2	2	3	0	format	0
+short_wal	job list	2	2	3	0	short	0
+short_wal	alert dead-letters	2	2	3	0	short	0
+short_wal	alert diagnostics	2	2	3	0	short	0
+short_wal	alert queue-stats	2	2	3	0	short	0
+short_shm	job list	2	2	3	0	short	0
+short_shm	alert dead-letters	2	2	3	0	short	0
+short_shm	alert diagnostics	2	2	3	0	short	0
+short_shm	alert queue-stats	2	2	3	0	short	0
+journal	job list	2	2	3	0	journal	0
+journal	alert dead-letters	2	2	3	0	journal	0
+journal	alert diagnostics	2	2	3	0	journal	0
+journal	alert queue-stats	2	2	3	0	journal	0
+stray_shm	job list	2	2	3	0	unexpected	0
+stray_shm	alert dead-letters	2	2	3	0	unexpected	0
+stray_shm	alert diagnostics	2	2	3	0	unexpected	0
+stray_shm	alert queue-stats	2	2	3	0	unexpected	0
