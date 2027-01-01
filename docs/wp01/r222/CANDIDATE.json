@@ -1,0 +1,17 @@
+{
+  "baseline_wheel_sha256": "c0c7ea90ed2e12522dc33945c9da56acd20e10c09613613482180178b39964b6",
+  "bytes": 870292,
+  "changed": [
+    "cybersec/__init__.py",
+    "cybersec/cli.py",
+    "cybersec/repository.py"
+  ],
+  "expected_sha256": "06cb2a620408bb39fa4cc844af47d5afffd8784db2fd5a8eba70dd97c53ace95",
+  "gate": "NO_GO",
+  "git_commit": "71cb96e58deefb6c7310ce762c68f46753b1db6f",
+  "parent_sha256": "67c96efbe136ee8357e67a15c11efbab2885d3023dcb89b41abb5bd485621a54",
+  "plan": "I001-I006",
+  "sha256": "8f4618db7bc47124138592129febd283e6fd36d5d1b907131b7606dec20d0b9d",
+  "version": "2.45.25+wp01.r222",
+  "wheel": "cybersec_orchestrator-2.45.25+wp01.r222-py3-none-any.whl"
+}

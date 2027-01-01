@@ -1,0 +1,238 @@
+depth 19 path history/FQ09_chain_qualification.zip -> history/FQ09_receipts_qualification.zip -> history/FQ09_replay_qualification.zip -> history/FQ09_rollback_qualification.zip -> history/FQ09_monotonic_qualification.zip -> history/FQ09_time_qualification.zip -> history/FQ09_hardware_qualification.zip -> history/FQ09_custody_qualification.zip -> history/FQ09_verifier_qualification.zip -> history/FQ09_domain_qualification.zip -> history/FQ09_authorization_qualification.zip -> history/FQ09_lifecycle_qualification.zip -> history/FQ09_registry_qualification.zip -> history/FQ09_signature_qualification.zip -> history/FQ09_binding_qualification.zip -> history/FQ09_envelope_qualification.zip -> history/FQ09_inventory_qualification.zip -> history/FQ08_final_qualification.zip -> history/FQ08_full_qualification.zip
+candidate modules 20
+candidate/cybersec/publication_ledger.py 03d1b9fc2a3b9fa91726a61cabdea13454f2ca4aa9b2006bd489afb041256235 git/overlay ABSENT functions atomic,load,_state,state,diagnostic_state,pair,hash_pair,durable_pair,commit,complete_prepared,recover,publish,cancel_prepared
+candidate/cybersec/accounting_consumer.py 913e93215f0f26fe29cfc62b0d6d1e9f1700e58c93ad3c700189dfcdbd3b361a git/overlay ABSENT functions snapshot,json_report,dashboard
+candidate/cybersec/db.py 2232e1d723ceb2010f836bc835bbd6bae12165f8086d40b24689c237c09a2898 git/overlay 479426c3e6da23febf24c6a458549420ec73344db3c8d2bc220149c96b6949c5 functions connect,initialize
+candidate/cybersec/publication_audit.py 19e82a922c08d7dee8114547ba3b9e7a1222bea5bbd13933bc8931b6f92b6593 git/overlay ABSENT functions inspect
+candidate/cybersec/report_publication.py 9decd5aede5de021ce0af7d8b25d6ca2bd528afd3c65803ce0c8e3ebce6cf187 git/overlay ABSENT functions syncdir,locked,current,recover,publish
+candidate/cybersec/pdf_reports.py 9a98cf4045bf9c653b78bc27be778571482d36fcd1b36959c5329400f64ace7f git/overlay 63c453eec13b65b792424150b66c5942d843736f4e15a98711f30a0f8ce1b900 functions _safe,_font_path,write_pdf_report,verify_pdf_manifest
+candidate/cybersec/evidence_boundary.py 92479f32eaf6c391fac4dc918a94bc396f34569730839a28e2c34cb8941bb754 git/overlay ABSENT functions verify,diagnose
+candidate/cybersec/accounting_reporting.py b9865cb8e33afc59d6c71a3b8dac8abc5dc72bdf0ac3e841978423dfa8986c61 git/overlay ABSENT functions bundle,render
+candidate/cybersec/evidence_registry.py 0ca153fe3a829a6721e69a1085e1864129a9d56672430ca34082ab412e775929 git/overlay ABSENT functions digest,read_pinned,reconcile,inspect
+candidate/cybersec/evidence_credit.py 463c2db9775319fceb043c18dabfd921e56676af777f902791d7bc445a47fa2a git/overlay ABSENT functions summarize,content_identity
+candidate/cybersec/credit_ledger.py cd5a269de99dd027ee522eafc9296eb814e0bfd15490a3f96ca7bff823021bab git/overlay ABSENT functions canonical
+candidate/cybersec/canonical_credit.py fc42e6009d2054d2fe0f748afe249c4d65000f82c51a5f7efa233714c29e4055 git/overlay ABSENT functions canonical,audit
+candidate/cybersec/risk.py 2b8f1e5338792eb25e170e2e5efffb669893afaa46ab95165929bbfb304dcfc5 git/overlay 2b8f1e5338792eb25e170e2e5efffb669893afaa46ab95165929bbfb304dcfc5 functions _text,normalize_vuln_type,assess_risk
+candidate/cybersec/evidence_schema.py 9325f26d982b5b3bb4cace9615c6798919eba79b64aecbbb78557bc3d4e1056c git/overlay ABSENT functions verify
+candidate/cybersec/native_pdf.py 859ffbea59cd06679f9126e8c99e54bf76dd0f56beccdfdf569691196d2a9225 git/overlay ABSENT functions render_native
+candidate/cybersec/accounting_contract.py 6ef96fa06a6455ae5bc8f887741cac54ab118bb5d88cd65bc01ac2e09305a567 git/overlay ABSENT functions review
+candidate/cybersec/concurrent_credit.py c0c64fec2af766cc1a8b9aa2ace6443cacaad7e3bd69302f9463ee112bc110b7 git/overlay ABSENT functions sha
+candidate/cybersec/day02.py 4e504f3ddffe59cc8d4a0ac39cc56e6a06c2c141ff345509faf99f3d21cd2af3 git/overlay 4e504f3ddffe59cc8d4a0ac39cc56e6a06c2c141ff345509faf99f3d21cd2af3 functions apply_migration,_origin,require_scope,_canonical_json,ingest_raw_finding,add_report_asset,get_enriched_finding
+candidate/cybersec/reports.py f05058ab579ab64a2df3e05b826adfe8d4dec74ae32919c8aa3e4c00e41e034e git/overlay 0a5987e9c8a42532768b16f477f1981d557579e528320b1809f3294d40e24572 functions _e,filter_report_data,render_html_report,write_html_report
+candidate/cybersec/scope.py 837974e9171456399726109ed4795491093963bae01b75c173f2f22a177661a9 git/overlay 837974e9171456399726109ed4795491093963bae01b75c173f2f22a177661a9 functions normalize_target_url
+
+ candidate/cybersec/report_publication.py 
+ """Offline report publication in a trusted directory by cooperating POSIX writers."""
+import os, tempfile, json, fcntl
+from contextlib import contextmanager
+from pathlib import Path
+from .pdf_reports import write_pdf_report, verify_pdf_manifest
+
+class PublicationUncertain(OSError):
+    """Pointer may have committed; reconcile before retrying."""
+
+def syncdir(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+@contextmanager
+def locked(root):
+    with (root/'.publication.lock').open('a+b') as f:
+        fcntl.flock(f,fcntl.LOCK_EX)
+        yield
+
+def current(root):
+    root=Path(root)
+    try:
+        pointer=json.loads((root/'current.json').read_text())
+        name=pointer['generation']
+        if not isinstance(name,str) or not name.startswith('generation-') or Path(name).name!=name: raise ValueError('invalid generation')
+        p=root/name/'report.pdf'; m=p.with_suffix('.pdf.manifest.json')
+        if not verify_pdf_manifest(p,m): raise ValueError('invalid report')
+        return p,m
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        raise ValueError('invalid or unavailable current report') from e
+
+def recover(root):
+    """Revalidate and sync current; retain all unreferenced generations."""
+    root=Path(root)
+    with locked(root):
+        p,m=current(root)
+        for path in (p,m,root/'current.json'):
+            with path.open('rb') as f: os.fsync(f.fileno())
+        syncdir(p.parent); syncdir(root); syncdir(root.parent)
+        return p,m
+
+def publish(data, root, **kwargs):
+    root=Path(root); root.mkdir(parents=True,exist_ok=True)
+    with locked(root):
+        if (root/'current.json').exists(): current(root)
+        syncdir(root.parent)
+        generation=Path(tempfile.mkdtemp(prefix='generation-',dir=root))
+        p,m=write_pdf_report(data,generation/'report.pdf',**kwargs)
+        if not verify_pdf_manifest(p,m): raise ValueError('invalid report')
+        for path in (p,m):
+            with path.open('rb') as f: os.fsync(f.fileno())
+        syncdir(generation); syncdir(root)
+        fd,tmp=tempfile.mkstemp(prefix='.current-',dir=root)
+        try:
+            with os.fdopen(fd,'w') as f:
+                json.dump({'generation':generation.name},f); f.flush(); os.fsync(f.fileno())
+            os.replace(tmp,root/'current.json')
+            try: syncdir(root)
+            except OSError as e: raise PublicationUncertain(str(generation.name)) from e
+        finally:
+            if os.pat
+
+ candidate/cybersec/pdf_reports.py 
+ """Offline, bounded, customer-facing PDF reports; no scanner execution."""
+from __future__ import annotations
+import hashlib
+import json
+import os
+import re
+import tempfile
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from xml.sax.saxutils import escape
+
+from cybersec.reports import _SEVERITIES
+
+MAX_FIELD = 12000
+
+
+def _safe(value: Any, limit: int = MAX_FIELD) -> str:
+    """Treat all assessment content as untrusted text, never markup or URLs."""
+    raw = str(value) if value is not None else "—"
+    raw = "".join(c if c in "\n\t" or ord(c) >= 32 else " " for c in raw)
+    raw = raw[:limit] + ("… [truncated]" if len(raw) > limit else "")
+    return escape(raw).replace("\n", "<br/>")
+
+
+def _font_path(font_path: str | Path | None) -> Path:
+    paths = [Path(font_path)] if font_path else [Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'), Path('/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf')]
+    for path in paths:
+        if path.is_file():
+            return path
+    raise RuntimeError('Unicode TrueType font unavailable; supply --font-path to a local TTF')
+
+
+def write_pdf_report(data: dict[str, Any], output: str | Path, *, profile: str = 'technical', project_name: str = 'Cyber Security Assessment', assessment_start: str | None = None, assessment_end: str | None = None, font_path: str | Path | None = None, generated_at: str | None = None) -> tuple[Path, Path]:
+    """Write A4 PDF and SHA-256 manifest, atomically, without network or scanner calls."""
+    if profile not in ('technical', 'executive'):
+        raise ValueError('invalid report profile')
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether
+    font_file = _font_path(font_path)
+    # A unique font name prevents reportlab global font registration collisions.
+    font_name = 'CyberSecUnicode_' + hashlib.sha256(font_file.read_bytes()).hexdigest()[:12]
+    if font_name not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont(font_name, str(font_file)))
+    styles = getSampleStyleSheet()
+    styles.add(
+
+ candidate/cybersec/evidence_boundary.py 
+ """Offline validation of bounded, flat evidence archives; never extracts or repairs."""
+import hashlib,re,zipfile
+from pathlib import Path
+from . import publication_ledger as ledger
+
+def verify(path, source_manifest, expected_sha):
+    raw=Path(path).read_bytes()
+    if len(raw)>10_000_000 or hashlib.sha256(raw).hexdigest()!=expected_sha:
+        raise ValueError('archive identity')
+    with zipfile.ZipFile(path) as z:
+        names=z.namelist()
+        if len(names)!=len(set(names)) or len(names)>32 or any(not re.fullmatch(r'[A-Za-z0-9_.-]+',n) or n in ('.','..') for n in names) or sum(i.file_size for i in z.infolist())>20_000_000:
+            raise ValueError('archive structure')
+        if z.testzip() is not None: raise ValueError('CRC')
+        files={n:z.read(n) for n in names}
+    manifest=files.pop('SHA256SUMS.txt',None)
+    if manifest is None: raise ValueError('missing manifest')
+    seen=set()
+    for line in manifest.decode().splitlines():
+        m=re.fullmatch(r'([0-9a-f]{64})  (?:\./)?([A-Za-z0-9_.-]+)',line)
+        if not m: raise ValueError('manifest syntax')
+        h,n=m.groups()
+        if n in seen or n not in files or hashlib.sha256(files[n]).hexdigest()!=h: raise ValueError('manifest mismatch')
+        seen.add(n)
+    if seen!=set(files): raise ValueError('manifest coverage')
+    base={'source_manifest.txt','environment.txt','dependencies.txt','overall.exit','source_check.txt'}
+    if not base<=seen or files['source_manifest.txt']!=source_manifest: raise ValueError('source binding')
+    def code(n):
+        v=files.get(n,b'').strip()
+        if not re.fullmatch(rb'0|[1-9][0-9]{0,2}',v) or int(v)>255: raise ValueError('exit code')
+        return int(v)
+    overall=code('overall.exit')
+    if overall==2:
+        if seen!=base|{'preflight.txt'} or not files['preflight.txt'].strip(): raise ValueError('preflight shape')
+        return 'PREFLIGHT_FAILED'
+    required=base|{f'run_{i}.{s}' for i in range(1,4) for s in ('stdout','stderr','exit')}
+    if seen!=required: raise ValueError('run completeness')
+    codes=[code(f'run_{i}.exit') for i in range(1,4)]
+    if overall!=int(any(codes)): raise ValueError('overall mismatch')
+    for i,c in enumerate(codes,1):
+        log=files[f'run_{i}.stderr'].decode()
+        if c==0 and (not re.search(r'^Ran 6 tests in ',log,re.M) or not log.rstrip().endswith('\nOK') or len(re.findall(r'^test_.* \.\.\. ok$',log,re.M))!=6): raise ValueError('success log mismatch')
+    return 'PASS' if overall==0 else 'RU
+
+ candidate/cybersec/native_pdf.py 
+ """Optional native text PDF for synthetic accounting reports; explicit font required."""
+import io,json,hashlib
+from pathlib import Path
+from .accounting_reporting import bundle
+
+def render_native(path, *, profile, font_path):
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import SimpleDocTemplate, Preformatted
+    from reportlab.lib.styles import ParagraphStyle
+    font_path=Path(font_path)
+    name='Accounting-'+hashlib.sha256(font_path.read_bytes()).hexdigest()
+    font=TTFont(name,str(font_path))
+    payload=json.dumps(bundle(path,profile=profile),ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+    if any(ord(c) not in font.face.charToGlyph for c in payload):
+        raise ValueError('unsupported glyph')
+    pdfmetrics.registerFont(font)
+    buf=io.BytesIO()
+    lines='\n'.join(payload[i:i+60] for i in range(0,len(payload),60))
+    SimpleDocTemplate(buf).build([Preformatted(lines,ParagraphStyle('native',fontName=name,fontSize=8,leading=10))])
+    return buf.getvalue(),payload
+
+
+ candidate/cybersec/accounting_contract.py 
+ """Read-only synthetic accounting; legacy claims never become verified credit."""
+import json, sqlite3, re
+from pathlib import Path
+from contextlib import closing
+from .evidence_credit import summarize
+from .canonical_credit import audit
+
+def review(path, *, profile):
+    if profile == 'canonical':
+        result = audit(path)
+        return {'schema':'FQ08-ACC/1','profile':profile,'verified_local_pass':result['pass'],'historical_claims':None,'detail':result}
+    if profile != 'persistent':
+        raise ValueError('explicit supported profile required')
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)) as c:
+        c.execute('PRAGMA query_only=ON'); c.execute('BEGIN')
+        if c.execute('PRAGMA integrity_check').fetchall()!=[('ok',)] or c.execute('PRAGMA foreign_key_check').fetchall(): raise ValueError('integrity')
+        approvals={s:(d,n) for s,d,n in c.execute('SELECT slot,digest,count FROM approvals')}
+        if any(not s or not re.fullmatch('[0-9a-f]{64}',d) or type(n) is not int or n<1 for s,(d,n) in approvals.items()): raise ValueError('approval')
+        rows=c.execute('SELECT slot,digest,result FROM receipts ORDER BY slot,digest,result').fetchall()
+        records=[]
+        for s,d,r in rows:
+            if s not in approvals or d!=approvals[s][0]: raise ValueError('binding')
+            records.append((s,json.loads(r)))
+        result=summarize(records,{s:n for s,(d,n) in approvals.items()})
+        return {'schema':'FQ08-ACC/1','profile':profile,'verified_local_pass':0,'historical_claims':result,'detail':{'approvals':approvals,'original_receipts':rows}}
+

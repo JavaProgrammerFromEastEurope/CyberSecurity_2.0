@@ -1,0 +1,16 @@
+test_guard_transient_and_inplace (__main__.R5.test_guard_transient_and_inplace) ... ok
+test_historical_report_cli (__main__.R5.test_historical_report_cli) ... ok
+test_historical_report_denial (__main__.R5.test_historical_report_denial) ... ok
+test_original_historical_pins (__main__.R5.test_original_historical_pins) ... ok
+test_product_transient_sqlite_path (__main__.R5.test_product_transient_sqlite_path) ... ok
+test_publication_bound_invalid (__main__.R5.test_publication_bound_invalid) ... ok
+test_publication_cancelled_and_empty (__main__.R5.test_publication_cancelled_and_empty) ... ok
+test_publication_legacy_prepared_orphan (__main__.R5.test_publication_legacy_prepared_orphan) ... ok
+test_publication_symlink_hardlink_and_lock (__main__.R5.test_publication_symlink_hardlink_and_lock) ... ok
+test_publication_transient_replacement (__main__.R5.test_publication_transient_replacement) ... ok
+test_wal_transient_and_live (__main__.R5.test_wal_transient_and_live) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 20.003s
+
+OK

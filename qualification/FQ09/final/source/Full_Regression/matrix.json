@@ -1,0 +1,695 @@
+{
+  "chain": [
+    {
+      "name": "FQ09_productr9_qualification.zip",
+      "sha256": "06a3546e5f9095db4dd1b1b2789af7df45c6b3377a8d6603bd231761188c26ff",
+      "entries": 122
+    },
+    {
+      "name": "FQ09_productr8_qualification.zip",
+      "sha256": "e81de52cf1e3d5f567388cd54216151a6a366fd0619f5bbf5cfcfbd1543bfaa9",
+      "entries": 115
+    },
+    {
+      "name": "FQ09_productr7_qualification.zip",
+      "sha256": "c43f0320c3728df69aab1732c5100543be85f7d6e8c2435b3e29ba27c99df367",
+      "entries": 110
+    },
+    {
+      "name": "FQ09_productr6_qualification.zip",
+      "sha256": "896c07783e4211c20e4a200b83072569806d29d3267d1b6f6ab15dd81dcec21b",
+      "entries": 121
+    },
+    {
+      "name": "FQ09_productr5_qualification.zip",
+      "sha256": "95e89bc66ec2279d3a71253b6b32e9b5337de535cc1e45d8c50e3b6c4521b87e",
+      "entries": 98
+    },
+    {
+      "name": "FQ09_productr4_qualification.zip",
+      "sha256": "16c71d0b402b471afd1f8d936bdd4adfd443c6bd6b431303e4eb5cb920918d5d",
+      "entries": 93
+    },
+    {
+      "name": "FQ09_productr3_qualification.zip",
+      "sha256": "0705be02b85226f9260ec42a5351546bf3aa8dae2cba92ac57779cb3ead49882",
+      "entries": 94
+    },
+    {
+      "name": "FQ09_productr2_qualification.zip",
+      "sha256": "f63440a48f093ad866ddc1c0d0db515dce0d8f29c401ce3939767e7c360da09e",
+      "entries": 73
+    },
+    {
+      "name": "FQ09_product_qualification.zip",
+      "sha256": "070d249858e38dbb0a2b6af43c99ee5b312067c7879dae19783ca5250f29f94a",
+      "entries": 63
+    },
+    {
+      "name": "FQ09_chain_qualification.zip",
+      "sha256": "c305d06e90842cd6ab07d6871886d350cffdefe107d9998827f6f8043d1c8983",
+      "entries": 47
+    },
+    {
+      "name": "FQ09_receipts_qualification.zip",
+      "sha256": "aedf1a63fc2371a2b07d979229766080996a698b4093099918313f2e771a7bec",
+      "entries": 44
+    },
+    {
+      "name": "FQ09_replay_qualification.zip",
+      "sha256": "27e8eec4809c0c998b0ffce7367c15fbed36831afcf933f9e1e9dc2aeed4981e",
+      "entries": 42
+    },
+    {
+      "name": "FQ09_rollback_qualification.zip",
+      "sha256": "39ec5ccc497fd192c47751eeff7c85a32d88413fe0b815604db9b1dfe7599cb3",
+      "entries": 40
+    },
+    {
+      "name": "FQ09_monotonic_qualification.zip",
+      "sha256": "a6327c28b2282c3ffd5888145fbf6820fdcd22384d425de3235dca3077f9c40e",
+      "entries": 42
+    },
+    {
+      "name": "FQ09_time_qualification.zip",
+      "sha256": "f618d6db48bfdbf128bb761321fffe8888cfaf0df43b12b4af14dbd5494e1862",
+      "entries": 36
+    },
+    {
+      "name": "FQ09_hardware_qualification.zip",
+      "sha256": "28d6157d2cd4f97d0eff17ae1dce84f7be0f0f47f690f1231fdc1a79f1ce9399",
+      "entries": 34
+    },
+    {
+      "name": "FQ09_custody_qualification.zip",
+      "sha256": "8cec22d9005a71eac18e0ae2387302878e94aaa36fba6e4096cdff2e306868c3",
+      "entries": 31
+    },
+    {
+      "name": "FQ09_verifier_qualification.zip",
+      "sha256": "06f9be56610f594ed309dafa11a193d4e72cee90c1dbb5c9969d1fe0159db02b",
+      "entries": 36
+    },
+    {
+      "name": "FQ09_domain_qualification.zip",
+      "sha256": "de5c3165141035f34b8b2135d0668e6732554b38cf6bdcee45857db3c2b2b3f3",
+      "entries": 25
+    },
+    {
+      "name": "FQ09_authorization_qualification.zip",
+      "sha256": "1a68c7f2d56dfde9088e21f2af66afa983f77f27f0a4a48cd81209be6bd5c47d",
+      "entries": 27
+    },
+    {
+      "name": "FQ09_lifecycle_qualification.zip",
+      "sha256": "7e06fa6f6693a86168540dde0adff999f59ce5ba022c157ed5597bd67727698d",
+      "entries": 21
+    },
+    {
+      "name": "FQ09_registry_qualification.zip",
+      "sha256": "3c25590a314627e22c54fcbe078aa40d93de104daff8c0a9cbba8ab39b565a2a",
+      "entries": 21
+    },
+    {
+      "name": "FQ09_signature_qualification.zip",
+      "sha256": "338f0bf0a8fed4a4074942f5596015d42e8533360a8c944e350f6b1de2c8bebb",
+      "entries": 19
+    },
+    {
+      "name": "FQ09_binding_qualification.zip",
+      "sha256": "358821dd8bf6330685f87af443c01c95b4ff2711972da9cc4b1c2721ca12e28b",
+      "entries": 16
+    },
+    {
+      "name": "FQ09_envelope_qualification.zip",
+      "sha256": "15885297411927d855c03012a11506cad6243bfd30b52c3f3906eda92e037930",
+      "entries": 15
+    },
+    {
+      "name": "FQ09_inventory_qualification.zip",
+      "sha256": "984aef1812b7dd0a3bab0bc11c3547b5aa0682b2e73b48f9ed88b1bbf59923aa",
+      "entries": 15
+    }
+  ],
+  "jobs": [
+    {
+      "id": "01-inventory",
+      "direction": 1,
+      "archive": "FQ09_inventory_qualification.zip",
+      "script": "test_inventory.py",
+      "class": "Tests",
+      "tests": [
+        "test_binding",
+        "test_credit",
+        "test_denial",
+        "test_missing",
+        "test_readonly",
+        "test_tamper",
+        "test_trust"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "02-envelope",
+      "direction": 2,
+      "archive": "FQ09_envelope_qualification.zip",
+      "script": "test_envelope.py",
+      "class": "Tests",
+      "tests": [
+        "test_binding",
+        "test_digest",
+        "test_duplicate",
+        "test_fields",
+        "test_order",
+        "test_policy",
+        "test_roundtrip",
+        "test_size",
+        "test_whitespace"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "03-binding",
+      "direction": 3,
+      "archive": "FQ09_binding_qualification.zip",
+      "script": "test_binding.py",
+      "class": "Tests",
+      "tests": [
+        "test_artifact",
+        "test_digest",
+        "test_duplicate",
+        "test_missing",
+        "test_order",
+        "test_readonly",
+        "test_rebound_manifest",
+        "test_size",
+        "test_source",
+        "test_trust",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "04-signature",
+      "direction": 4,
+      "archive": "FQ09_signature_qualification.zip",
+      "script": "test_signature.py",
+      "class": "Tests",
+      "tests": [
+        "test_artifact",
+        "test_denial",
+        "test_digest",
+        "test_domain",
+        "test_manifest",
+        "test_readonly",
+        "test_short_key",
+        "test_short_signature",
+        "test_source",
+        "test_trust",
+        "test_valid",
+        "test_wrong_key",
+        "test_wrong_signature"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "05-registry",
+      "direction": 5,
+      "archive": "FQ09_registry_qualification.zip",
+      "script": "test_registry.py",
+      "class": "Tests",
+      "tests": [
+        "test_denial",
+        "test_duplicate",
+        "test_duplicate_json",
+        "test_empty",
+        "test_fields",
+        "test_identity",
+        "test_independent",
+        "test_noncanonical",
+        "test_pin",
+        "test_readonly",
+        "test_signature",
+        "test_source",
+        "test_unknown",
+        "test_valid",
+        "test_wrong_identity"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "06-lifecycle",
+      "direction": 6,
+      "archive": "FQ09_lifecycle_qualification.zip",
+      "script": "test_lifecycle.py",
+      "class": "Tests",
+      "tests": [
+        "test_before",
+        "test_bool_time",
+        "test_denial",
+        "test_duplicate",
+        "test_end",
+        "test_independent",
+        "test_last",
+        "test_missing",
+        "test_readonly",
+        "test_revoked",
+        "test_signature",
+        "test_source",
+        "test_time_trust",
+        "test_unknown_status",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "07-authorization",
+      "direction": 7,
+      "archive": "FQ09_authorization_qualification.zip",
+      "script": "test_authorization.py",
+      "class": "Tests",
+      "tests": [
+        "test_denial",
+        "test_duplicate",
+        "test_duplicate_json",
+        "test_expired",
+        "test_identity",
+        "test_independent",
+        "test_missing",
+        "test_pin",
+        "test_readonly",
+        "test_scope",
+        "test_signature",
+        "test_source",
+        "test_unknown_key",
+        "test_valid",
+        "test_wrong_signer"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "08-domain",
+      "direction": 8,
+      "archive": "FQ09_domain_qualification.zip",
+      "script": "test_domain.py",
+      "class": "Tests",
+      "tests": [
+        "test_authorization",
+        "test_cross_domain",
+        "test_denial",
+        "test_expired",
+        "test_independent",
+        "test_legacy_signature",
+        "test_lifecycle",
+        "test_pin",
+        "test_readonly",
+        "test_rebound_domain",
+        "test_registry",
+        "test_signature",
+        "test_signer",
+        "test_source",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "09-verifier",
+      "direction": 9,
+      "archive": "FQ09_verifier_qualification.zip",
+      "script": "test_verifier.py",
+      "class": "Tests",
+      "tests": [
+        "test_artifact",
+        "test_claim",
+        "test_denial",
+        "test_domain",
+        "test_domain_signature",
+        "test_missing",
+        "test_pin_override",
+        "test_readonly",
+        "test_registry",
+        "test_signature",
+        "test_source",
+        "test_time",
+        "test_trust",
+        "test_type",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "10-custody",
+      "direction": 10,
+      "archive": "FQ09_custody_qualification.zip",
+      "script": "test_custody.py",
+      "class": "Tests",
+      "tests": [
+        "test_claim",
+        "test_context",
+        "test_denial",
+        "test_hardware",
+        "test_legacy",
+        "test_missing",
+        "test_nonce",
+        "test_nonce_size",
+        "test_production",
+        "test_readonly",
+        "test_source",
+        "test_storage",
+        "test_trust",
+        "test_valid",
+        "test_wrong_key"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "11-hardware",
+      "direction": 11,
+      "archive": "FQ09_hardware_qualification.zip",
+      "script": "test_hardware.py",
+      "class": "Tests",
+      "tests": [
+        "test_admission",
+        "test_bad_proof",
+        "test_claim",
+        "test_empty",
+        "test_hardware",
+        "test_production",
+        "test_production_receipt",
+        "test_readonly",
+        "test_root",
+        "test_signed_claim",
+        "test_storage",
+        "test_trust",
+        "test_type",
+        "test_unknown",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "12-time",
+      "direction": 12,
+      "archive": "FQ09_time_qualification.zip",
+      "script": "test_time.py",
+      "class": "Tests",
+      "tests": [
+        "test_after",
+        "test_before",
+        "test_bool",
+        "test_context",
+        "test_missing",
+        "test_nonce",
+        "test_pin",
+        "test_production",
+        "test_production_receipt",
+        "test_readonly",
+        "test_same_key",
+        "test_signature",
+        "test_trust",
+        "test_trusted",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "13-monotonic",
+      "direction": 13,
+      "archive": "FQ09_monotonic_qualification.zip",
+      "script": "test_monotonic.py",
+      "class": "Tests",
+      "tests": [
+        "test_bool",
+        "test_equal",
+        "test_gap",
+        "test_hardware",
+        "test_overflow",
+        "test_previous_pin",
+        "test_production",
+        "test_production_receipt",
+        "test_readonly",
+        "test_rebound",
+        "test_regression",
+        "test_signature",
+        "test_time",
+        "test_trust",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "14-rollback",
+      "direction": 14,
+      "archive": "FQ09_rollback_qualification.zip",
+      "script": "test_rollback.py",
+      "class": "Tests",
+      "tests": [
+        "test_ahead",
+        "test_anchor_pin",
+        "test_anchor_separation",
+        "test_bool",
+        "test_checkpoint_pin",
+        "test_fork",
+        "test_hardware",
+        "test_missing",
+        "test_production",
+        "test_production_receipt",
+        "test_readonly",
+        "test_signature",
+        "test_stale",
+        "test_state_pin",
+        "test_state_separation",
+        "test_trust",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "15-replay",
+      "direction": 15,
+      "archive": "FQ09_replay_qualification.zip",
+      "script": "test_replay.py",
+      "class": "Tests",
+      "tests": [
+        "test_anchor_evidence_separation",
+        "test_anchor_time_separation",
+        "test_consumed",
+        "test_duplicate",
+        "test_hardware",
+        "test_identifier",
+        "test_key_pin",
+        "test_key_separation",
+        "test_missing",
+        "test_order",
+        "test_production",
+        "test_production_receipt",
+        "test_readonly",
+        "test_registry_pin",
+        "test_signature",
+        "test_trust",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "16-receipts",
+      "direction": 16,
+      "archive": "FQ09_receipts_qualification.zip",
+      "script": "test_receipts.py",
+      "class": "Tests",
+      "tests": [
+        "test_concurrent",
+        "test_conflict",
+        "test_corruption",
+        "test_crash_after",
+        "test_crash_before",
+        "test_idempotent",
+        "test_invalid",
+        "test_production",
+        "test_trust",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "17-chain",
+      "direction": 17,
+      "archive": "FQ09_chain_qualification.zip",
+      "script": "test_chain.py",
+      "class": "Chain",
+      "tests": [
+        "test_chain",
+        "test_concurrent",
+        "test_conflict",
+        "test_corruption",
+        "test_crash_after",
+        "test_crash_before",
+        "test_empty_pin",
+        "test_fork",
+        "test_gap",
+        "test_idempotent",
+        "test_invalid",
+        "test_order",
+        "test_packer_home",
+        "test_processes",
+        "test_production",
+        "test_rollback",
+        "test_trust",
+        "test_unlinked",
+        "test_valid"
+      ],
+      "kind": "product",
+      "product_env": false
+    },
+    {
+      "id": "18-r5",
+      "direction": 18,
+      "archive": "FQ09_productr5_qualification.zip",
+      "script": "test_product_r5.py",
+      "class": "R5",
+      "tests": [
+        "test_guard_transient_and_inplace",
+        "test_historical_report_cli",
+        "test_historical_report_denial",
+        "test_original_historical_pins",
+        "test_product_transient_sqlite_path",
+        "test_publication_bound_invalid",
+        "test_publication_cancelled_and_empty",
+        "test_publication_legacy_prepared_orphan",
+        "test_publication_symlink_hardlink_and_lock",
+        "test_publication_transient_replacement",
+        "test_wal_transient_and_live"
+      ],
+      "kind": "product",
+      "audit_tests": [],
+      "product_env": true
+    },
+    {
+      "id": "18-r6",
+      "direction": 18,
+      "archive": "FQ09_productr6_qualification.zip",
+      "script": "test_product_r6.py",
+      "class": "R6",
+      "tests": [
+        "test_authorizer",
+        "test_exclusive_lock",
+        "test_historical_strict",
+        "test_hot_journal_and_size",
+        "test_invalid_mode",
+        "test_product_strict_binding",
+        "test_r5_intake",
+        "test_r6_intake_negatives",
+        "test_r6_intake_positive",
+        "test_r6_transport",
+        "test_transient_path",
+        "test_wal_denial_and_diagnostic"
+      ],
+      "kind": "product",
+      "audit_tests": [
+        "test_r5_intake",
+        "test_r6_intake_negatives",
+        "test_r6_intake_positive",
+        "test_r6_transport"
+      ],
+      "product_env": true
+    },
+    {
+      "id": "18-r8",
+      "direction": 18,
+      "archive": "FQ09_productr8_qualification.zip",
+      "script": "test_product_r8.py",
+      "class": "R8",
+      "tests": [
+        "test_kernel_historical_wal",
+        "test_kernel_policy_enforcement",
+        "test_kernel_wal_concurrent_processes",
+        "test_kernel_wal_product",
+        "test_negative_r7_evidence_preserved",
+        "test_r8_intake",
+        "test_strict_worker_import",
+        "test_syscall_buffer_and_masks",
+        "test_uapi_native_layout"
+      ],
+      "kind": "product",
+      "audit_tests": [
+        "test_negative_r7_evidence_preserved",
+        "test_r8_intake"
+      ],
+      "product_env": true
+    },
+    {
+      "id": "18-r9",
+      "direction": 18,
+      "archive": "FQ09_productr9_qualification.zip",
+      "script": "test_product_r9.py",
+      "class": "R9",
+      "tests": [
+        "test_historical_publication_kernel_mode",
+        "test_kernel_api_contracts",
+        "test_kernel_dashboard_firefox",
+        "test_kernel_historical_all_formats",
+        "test_kernel_mode_rollback_consumer_parity",
+        "test_kernel_pdf_html_profiles",
+        "test_r8_evidence_pin",
+        "test_r9_intake",
+        "test_strict_report_missing_configuration",
+        "test_strict_wal_sidecar_denial_all_consumers"
+      ],
+      "kind": "product",
+      "audit_tests": [
+        "test_r8_evidence_pin",
+        "test_r9_intake"
+      ],
+      "product_env": true
+    },
+    {
+      "id": "18-integration",
+      "direction": 18,
+      "archive": "FQ09_productr9_qualification.zip",
+      "script": "test_integration.py",
+      "class": "Integrated",
+      "tests": [
+        "test_package_primitive_equivalence",
+        "test_signed_chain_all_modes",
+        "test_denial_across_trust_layers",
+        "test_unrelated_receipt_and_rollback",
+        "test_cross_version_receipt_contract"
+      ],
+      "kind": "product",
+      "product_env": true,
+      "new": true
+    },
+    {
+      "id": "19-intake",
+      "direction": 19,
+      "archive": "FQ09_productr9_qualification.zip",
+      "script": "test_intake.py",
+      "class": "Intake",
+      "tests": [
+        "test_log_inventory",
+        "test_negative_rehashed",
+        "test_manifest_and_source_pins",
+        "test_no_credit_for_missing_runs"
+      ],
+      "kind": "audit",
+      "product_env": false,
+      "new": true
+    }
+  ]
+}

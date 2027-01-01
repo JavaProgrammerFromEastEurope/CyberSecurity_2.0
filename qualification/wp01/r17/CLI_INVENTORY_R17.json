@@ -1,0 +1,1905 @@
+[
+  {
+    "path": "alert acknowledge",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert claim",
+    "options": [
+      {
+        "dest": "worker_id",
+        "flags": [
+          "--worker-id"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "lease_seconds",
+        "flags": [
+          "--lease-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 60,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert dead-letters",
+    "options": [
+      {
+        "dest": "all",
+        "flags": [
+          "--all"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      },
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert deliver",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "confirm",
+        "flags": [
+          "--confirm"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "alert deliveries",
+    "options": []
+  },
+  {
+    "path": "alert delivery-config",
+    "options": []
+  },
+  {
+    "path": "alert diagnostics",
+    "options": []
+  },
+  {
+    "path": "alert evaluate",
+    "options": [
+      {
+        "dest": "comparison_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert events",
+    "options": [
+      {
+        "dest": "status",
+        "flags": [
+          "--status"
+        ],
+        "required": false,
+        "choices": [
+          "pending",
+          "acknowledged",
+          "suppressed"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert metrics",
+    "options": []
+  },
+  {
+    "path": "alert policy-add",
+    "options": [
+      {
+        "dest": "name",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "severity",
+        "flags": [
+          "--severity"
+        ],
+        "required": false,
+        "choices": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low",
+          "Info"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "event",
+        "flags": [
+          "--event"
+        ],
+        "required": false,
+        "choices": [
+          "added",
+          "reappeared",
+          "changed"
+        ],
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert policy-list",
+    "options": []
+  },
+  {
+    "path": "alert preview",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert queue-stats",
+    "options": []
+  },
+  {
+    "path": "alert release",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "worker_id",
+        "flags": [
+          "--worker-id"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert resolve-dead-letter",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert retry",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "confirm",
+        "flags": [
+          "--confirm"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "alert suppress",
+    "options": [
+      {
+        "dest": "event_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "alert worker",
+    "options": [
+      {
+        "dest": "worker_id",
+        "flags": [
+          "--worker-id"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "lease_seconds",
+        "flags": [
+          "--lease-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 60,
+        "nargs": null
+      },
+      {
+        "dest": "idle_seconds",
+        "flags": [
+          "--idle-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 2.0,
+        "nargs": null
+      },
+      {
+        "dest": "max_events",
+        "flags": [
+          "--max-events"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 0,
+        "nargs": null
+      },
+      {
+        "dest": "max_attempts",
+        "flags": [
+          "--max-attempts"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 5,
+        "nargs": null
+      },
+      {
+        "dest": "confirm",
+        "flags": [
+          "--confirm"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "alert worker-once",
+    "options": [
+      {
+        "dest": "worker_id",
+        "flags": [
+          "--worker-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "lease_seconds",
+        "flags": [
+          "--lease-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 60,
+        "nargs": null
+      },
+      {
+        "dest": "confirm",
+        "flags": [
+          "--confirm"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "api serve",
+    "options": [
+      {
+        "dest": "host",
+        "flags": [
+          "--host"
+        ],
+        "required": false,
+        "choices": [
+          "127.0.0.1",
+          "localhost",
+          "::1"
+        ],
+        "default": "127.0.0.1",
+        "nargs": null
+      },
+      {
+        "dest": "port",
+        "flags": [
+          "--port"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 8765,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "artifact import",
+    "options": [
+      {
+        "dest": "job_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "input",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "source_tool",
+        "flags": [
+          "--source-tool"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "status",
+        "flags": [
+          "--status"
+        ],
+        "required": false,
+        "choices": [
+          "complete",
+          "partial",
+          "corrupt"
+        ],
+        "default": "complete",
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "artifact list",
+    "options": [
+      {
+        "dest": "job_id",
+        "flags": [
+          "--job-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "source_tool",
+        "flags": [
+          "--source-tool"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "status",
+        "flags": [
+          "--status"
+        ],
+        "required": false,
+        "choices": [
+          "complete",
+          "partial",
+          "corrupt"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "query",
+        "flags": [
+          "--query"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "artifact replay",
+    "options": [
+      {
+        "dest": "artifact_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "artifact show",
+    "options": [
+      {
+        "dest": "artifact_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "artifact validate",
+    "options": [
+      {
+        "dest": "artifact_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence audit-portable",
+    "options": [
+      {
+        "dest": "evidence_bundle",
+        "flags": [
+          "--evidence-bundle"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "trust_snapshot",
+        "flags": [
+          "--trust-snapshot"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "registry_public_key",
+        "flags": [
+          "--registry-public-key"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence history-append",
+    "options": [
+      {
+        "dest": "report",
+        "flags": [
+          "--report"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "history",
+        "flags": [
+          "--history"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence history-export",
+    "options": [
+      {
+        "dest": "history",
+        "flags": [
+          "--history"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence history-package-verify",
+    "options": [
+      {
+        "dest": "input",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence history-verify",
+    "options": [
+      {
+        "dest": "history",
+        "flags": [
+          "--history"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence revalidate",
+    "options": [
+      {
+        "dest": "evidence_dir",
+        "flags": [
+          "--evidence-dir"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "trust_snapshot",
+        "flags": [
+          "--trust-snapshot"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "registry_public_key",
+        "flags": [
+          "--registry-public-key"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "previous_report",
+        "flags": [
+          "--previous-report"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence trust-diff",
+    "options": [
+      {
+        "dest": "previous_snapshot",
+        "flags": [
+          "--previous-snapshot"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "current_snapshot",
+        "flags": [
+          "--current-snapshot"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "registry_public_key",
+        "flags": [
+          "--registry-public-key"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence trust-snapshot-export",
+    "options": [
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "signing_key",
+        "flags": [
+          "--signing-key"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "key_id",
+        "flags": [
+          "--key-id"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "actor",
+        "flags": [
+          "--actor"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "security-auditor",
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence trust-snapshot-verify",
+    "options": [
+      {
+        "dest": "input",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "public_key",
+        "flags": [
+          "--public-key"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "evidence verify-offline",
+    "options": [
+      {
+        "dest": "input",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "public_key",
+        "flags": [
+          "--public-key"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "custody_events",
+        "flags": [
+          "--custody-events"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "finding add",
+    "options": [
+      {
+        "dest": "target_url",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "title",
+        "flags": [
+          "--title"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "severity",
+        "flags": [
+          "--severity"
+        ],
+        "required": true,
+        "choices": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low",
+          "Info"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "confidence",
+        "flags": [
+          "--confidence"
+        ],
+        "required": false,
+        "choices": [
+          "Certain",
+          "Firm",
+          "Tentative",
+          "Unknown"
+        ],
+        "default": "Unknown",
+        "nargs": null
+      },
+      {
+        "dest": "vuln_type",
+        "flags": [
+          "--type"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "url",
+        "flags": [
+          "--url"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "parameter",
+        "flags": [
+          "--parameter"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "evidence",
+        "flags": [
+          "--evidence"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "recommendation",
+        "flags": [
+          "--recommendation"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "source_tool",
+        "flags": [
+          "--source-tool"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "manual",
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "finding list",
+    "options": []
+  },
+  {
+    "path": "fq08-publication-review",
+    "options": [
+      {
+        "dest": "root",
+        "flags": [
+          "--root"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "fq08-report-review",
+    "options": [
+      {
+        "dest": "ledger",
+        "flags": [
+          "--ledger"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "profile",
+        "flags": [
+          "--profile"
+        ],
+        "required": true,
+        "choices": [
+          "persistent",
+          "canonical"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "format",
+        "flags": [
+          "--format"
+        ],
+        "required": true,
+        "choices": [
+          "json",
+          "html",
+          "dashboard",
+          "pdf",
+          "native-pdf"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "font",
+        "flags": [
+          "--font"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "fq08-review",
+    "options": [
+      {
+        "dest": "ledger",
+        "flags": [
+          "--ledger"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "profile",
+        "flags": [
+          "--profile"
+        ],
+        "required": true,
+        "choices": [
+          "persistent",
+          "canonical"
+        ],
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "fq09-review",
+    "options": [
+      {
+        "dest": "contract",
+        "flags": [
+          "--contract"
+        ],
+        "required": false,
+        "choices": [
+          "legacy",
+          "r2",
+          "2"
+        ],
+        "default": "r2",
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "host-preflight",
+    "options": []
+  },
+  {
+    "path": "host65-preflight",
+    "options": []
+  },
+  {
+    "path": "init",
+    "options": []
+  },
+  {
+    "path": "job analytics",
+    "options": [
+      {
+        "dest": "target_id",
+        "flags": [
+          "--target-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 1000,
+        "nargs": null
+      },
+      {
+        "dest": "since",
+        "flags": [
+          "--since"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "until",
+        "flags": [
+          "--until"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job cancel",
+    "options": [
+      {
+        "dest": "job_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job compare",
+    "options": [
+      {
+        "dest": "before",
+        "flags": [
+          "--before"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "after",
+        "flags": [
+          "--after"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job create",
+    "options": [
+      {
+        "dest": "target_url",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "tool",
+        "flags": [
+          "--tool"
+        ],
+        "required": false,
+        "choices": [
+          "demo",
+          "zap",
+          "nuclei",
+          "sqlmap"
+        ],
+        "default": "demo",
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job history",
+    "options": [
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      },
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job history-show",
+    "options": [
+      {
+        "dest": "comparison_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "job list",
+    "options": []
+  },
+  {
+    "path": "job run",
+    "options": [
+      {
+        "dest": "job_id",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "remote findings",
+    "options": [
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      },
+      {
+        "dest": "offset",
+        "flags": [
+          "--offset"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 0,
+        "nargs": null
+      },
+      {
+        "dest": "severity",
+        "flags": [
+          "--severity"
+        ],
+        "required": false,
+        "choices": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low",
+          "Info"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "source_tool",
+        "flags": [
+          "--source-tool"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "remote health",
+    "options": []
+  },
+  {
+    "path": "remote job-create",
+    "options": [
+      {
+        "dest": "target_url",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "tool",
+        "flags": [
+          "--tool"
+        ],
+        "required": false,
+        "choices": [
+          "demo",
+          "zap",
+          "nuclei",
+          "sqlmap"
+        ],
+        "default": "demo",
+        "nargs": null
+      },
+      {
+        "dest": "confirm_authorized",
+        "flags": [
+          "--confirm-authorized"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "remote jobs",
+    "options": [
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      },
+      {
+        "dest": "offset",
+        "flags": [
+          "--offset"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 0,
+        "nargs": null
+      },
+      {
+        "dest": "status",
+        "flags": [
+          "--status"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "tool",
+        "flags": [
+          "--tool"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "remote queue",
+    "options": []
+  },
+  {
+    "path": "remote target-add",
+    "options": [
+      {
+        "dest": "url",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "confirm_authorized",
+        "flags": [
+          "--confirm-authorized"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "remote targets",
+    "options": [
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 100,
+        "nargs": null
+      },
+      {
+        "dest": "offset",
+        "flags": [
+          "--offset"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 0,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "report export",
+    "options": [
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "reports/stage11.json",
+        "nargs": null
+      },
+      {
+        "dest": "manifest_output",
+        "flags": [
+          "--manifest-output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "report history-html",
+    "options": [
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "reports/security-history.html",
+        "nargs": null
+      },
+      {
+        "dest": "target_id",
+        "flags": [
+          "--target-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "limit",
+        "flags": [
+          "--limit"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 1000,
+        "nargs": null
+      },
+      {
+        "dest": "since",
+        "flags": [
+          "--since"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "until",
+        "flags": [
+          "--until"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "report html",
+    "options": [
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "reports/cybersec-report.html",
+        "nargs": null
+      },
+      {
+        "dest": "target_id",
+        "flags": [
+          "--target-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "job_id",
+        "flags": [
+          "--job-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "severity",
+        "flags": [
+          "--severity"
+        ],
+        "required": false,
+        "choices": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low",
+          "Info"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "priority",
+        "flags": [
+          "--priority"
+        ],
+        "required": false,
+        "choices": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "profile",
+        "flags": [
+          "--profile"
+        ],
+        "required": false,
+        "choices": [
+          "technical",
+          "executive"
+        ],
+        "default": "technical",
+        "nargs": null
+      },
+      {
+        "dest": "project_name",
+        "flags": [
+          "--project-name"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "Cyber Security Assessment",
+        "nargs": null
+      },
+      {
+        "dest": "assessment_start",
+        "flags": [
+          "--assessment-start"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "assessment_end",
+        "flags": [
+          "--assessment-end"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "report pdf",
+    "options": [
+      {
+        "dest": "output",
+        "flags": [
+          "--output"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "reports/cybersec-report.pdf",
+        "nargs": null
+      },
+      {
+        "dest": "target_id",
+        "flags": [
+          "--target-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "job_id",
+        "flags": [
+          "--job-id"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "severity",
+        "flags": [
+          "--severity"
+        ],
+        "required": false,
+        "choices": [
+          "Critical",
+          "High",
+          "Medium",
+          "Low",
+          "Info"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "priority",
+        "flags": [
+          "--priority"
+        ],
+        "required": false,
+        "choices": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "profile",
+        "flags": [
+          "--profile"
+        ],
+        "required": false,
+        "choices": [
+          "technical",
+          "executive"
+        ],
+        "default": "technical",
+        "nargs": null
+      },
+      {
+        "dest": "project_name",
+        "flags": [
+          "--project-name"
+        ],
+        "required": false,
+        "choices": null,
+        "default": "Cyber Security Assessment",
+        "nargs": null
+      },
+      {
+        "dest": "assessment_start",
+        "flags": [
+          "--assessment-start"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "assessment_end",
+        "flags": [
+          "--assessment-end"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "font_path",
+        "flags": [
+          "--font-path"
+        ],
+        "required": false,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "report verify",
+    "options": [
+      {
+        "dest": "input",
+        "flags": [
+          "--input"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "manifest",
+        "flags": [
+          "--manifest"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "scanner-worker",
+    "options": [
+      {
+        "dest": "worker_id",
+        "flags": [
+          "--worker-id"
+        ],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "lease_seconds",
+        "flags": [
+          "--lease-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 60,
+        "nargs": null
+      },
+      {
+        "dest": "idle_seconds",
+        "flags": [
+          "--idle-seconds"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 2.0,
+        "nargs": null
+      },
+      {
+        "dest": "max_jobs",
+        "flags": [
+          "--max-jobs"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 0,
+        "nargs": null
+      },
+      {
+        "dest": "max_attempts",
+        "flags": [
+          "--max-attempts"
+        ],
+        "required": false,
+        "choices": null,
+        "default": 3,
+        "nargs": null
+      }
+    ]
+  },
+  {
+    "path": "target add",
+    "options": [
+      {
+        "dest": "url",
+        "flags": [],
+        "required": true,
+        "choices": null,
+        "default": null,
+        "nargs": null
+      },
+      {
+        "dest": "authorized",
+        "flags": [
+          "--authorized"
+        ],
+        "required": false,
+        "choices": null,
+        "default": false,
+        "nargs": 0
+      }
+    ]
+  },
+  {
+    "path": "target list",
+    "options": []
+  }
+]

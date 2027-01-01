@@ -1,0 +1,7 @@
+id	planned_date	wp	status	note	artifact	criterion	formal_credit
+I007	2027-01-02	WP01	ACCEPTED_LAB	Контракт четырёх маршрутов	EXPECTED.md	F01-10.05	0
+I008	2027-01-02	WP01	ACCEPTED_LAB	Стабильный JSON dead-letters в кандидате R223	CANDIDATE.json	F01-10.05	0
+I009	2027-01-02	WP01	ACCEPTED_LAB	93 успешных чтения и шесть init на x86_64	R223_INIT_6.tsv	F01-10.05	0
+I010	2027-01-02	WP01	ACCEPTED_LAB	195 ожидаемых отказов на x86_64	R223_LOCAL_294.tsv	F01-10.05	0
+I011	2027-01-02	WP01	ACCEPTED_LAB	Три цикла ARM64 по 18 вызовов	R223_2_ARM64_54.tsv	F01-10.05	0
+I012	2027-01-02	WP01	ACCEPTED_LAB	Решение по лабораторной матрице и план I013	R223_2_I013.tsv	F01-10.05	0

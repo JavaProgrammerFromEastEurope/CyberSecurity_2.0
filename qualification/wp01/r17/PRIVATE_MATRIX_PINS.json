@@ -1,0 +1,22 @@
+{
+  "RTM_WP01_R17_233.tsv": {
+    "sha256": "597f7069288552d174ae68ef5d5f8291f5317f19bb13f57ee4caa5931eba571e",
+    "bytes": 537603
+  },
+  "CLI_R17_68.tsv": {
+    "sha256": "d842f6d710fbd066c782747fdf47360b2462292cd76198cdd0870c0f3f45d1ce",
+    "bytes": 81886
+  },
+  "CONFIG_R17_26.tsv": {
+    "sha256": "f01a7952a8c841ffcff72a36780e85443e438f0eff3fb0744eb93c1699b82a8f",
+    "bytes": 32769
+  },
+  "CLI_SEMANTIC_ACCEPTANCE_R17_68.tsv": {
+    "sha256": "8b66ab30cb5397ca6760523520439e9f47f3fd5d3a8e0297ea35293ea58c11ad",
+    "bytes": 24463
+  },
+  "F01_WP01_R17_38.tsv": {
+    "sha256": "13f41a22b17ed1d277a34ca485de61d47c7830ffe6dfa72c9f31d5377c05aac3",
+    "bytes": 73541
+  }
+}

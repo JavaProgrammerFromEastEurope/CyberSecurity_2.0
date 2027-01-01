@@ -1,0 +1,7 @@
+route	inventory	cli_calls	requests	applied	deduplicated	rolled_back	http204	operational_credit	missing
+alert deliver	1	6	18	0	0	18	0	0	INDEPENDENT_OPERATIONAL_SENDER_RECEIVER
+alert retry	1	6	9	6	3	0	6	0	INDEPENDENT_OPERATIONAL_SENDER_RECEIVER
+alert worker	1	0	0	0	0	0	0	0	INDEPENDENT_OPERATIONAL_SENDER_RECEIVER
+alert worker-once	1	0	0	0	0	0	0	0	INDEPENDENT_OPERATIONAL_SENDER_RECEIVER
+job run	1	0	0	0	0	0	0	0	ADMISSION_AND_OPERATIONAL_EXECUTION
+scanner-worker	1	0	0	0	0	0	0	0	ADMISSION_AND_OPERATIONAL_EXECUTION

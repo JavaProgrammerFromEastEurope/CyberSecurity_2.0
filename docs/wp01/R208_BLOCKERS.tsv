@@ -1,0 +1,4 @@
+criterion	status	proved	remaining
+F01-09.05	OPEN	68/68 historical scoped on 2.45.21; 16/68 direct scoped on 2.45.25	52 current-version historical-only; full operational contracts not demonstrated; no external scanners/delivery
+F01-10.05	OPEN_PARTIAL	Publication, concurrency, crash recovery, read-only identity and local API lifecycle scoped	Residual worker/sink/demo lifecycle and OS FD/mmap/sidecars; full no-unintended-writes audit
+F01-07.05	OPEN	Internal qualified evidence, no independent release authorization	Independent review and exact SHA release binding after functional gate

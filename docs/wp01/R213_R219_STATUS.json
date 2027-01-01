@@ -1,0 +1,874 @@
+[
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_routes": 68,
+    "arm64_routes_with_exit0": 66,
+    "arm64_total": 384,
+    "branch": "prework_cybersecurity",
+    "comparison": {
+      "DYNAMIC_FIELDS": 93,
+      "EXACT": 129,
+      "HOST_DEPENDENT": 6
+    },
+    "direct_routes_across_platforms": 68,
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local_new_calls": 228,
+    "local_new_routes": 60,
+    "local_scopes": {
+      "HOST_NO_GO": 2,
+      "LOCAL": 50,
+      "LOOPBACK_API": 8,
+      "PREVIOUS_ARM64": 8
+    },
+    "new_product_executions": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "cb8343e8c794bf923dc3815341d7b90300262e6e254cc737cabbb5a618143b52",
+    "pilot_calls_excluded": 76,
+    "previous_native_calls": 156,
+    "previous_native_routes": 8,
+    "prior_separate_2_45_25": 897,
+    "production": "BLOCKED/NO-GO",
+    "production_gate": {
+      "context_false": 4,
+      "fixed_false": 9,
+      "stage64_failed": 7,
+      "stage65_failed": 13
+    },
+    "qualified_strace_added": 0,
+    "r213_arm64": "SCOPED_ACCEPTED",
+    "r213_native": 228,
+    "raw_sha256": "8b25eabd2f69f69bd4fd76756bfd5c08ccb52c5e1f5750b617c69553c5313c3c",
+    "revision": "R213.1",
+    "strict": 3,
+    "version": "2.45.25+wp01.r211",
+    "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "branch": "prework_cybersecurity",
+    "direct_routes_across_platforms": 68,
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local_new_calls": 228,
+    "local_new_routes": 60,
+    "local_scopes": {
+      "HOST_NO_GO": 2,
+      "LOCAL": 50,
+      "LOOPBACK_API": 8,
+      "PREVIOUS_ARM64": 8
+    },
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "9d3b661ffe5d31f5acc49fc32dc8f5b17b8d3f063f1d8c17178448c2b70a8e64",
+    "pilot_calls_excluded": 76,
+    "previous_native_calls": 156,
+    "previous_native_routes": 8,
+    "prior_separate_2_45_25": 897,
+    "production": "BLOCKED/NO-GO",
+    "qualified_strace_added": 0,
+    "r213_arm64": "PENDING",
+    "revision": "R213",
+    "strict": 3,
+    "version": "2.45.25+wp01.r211",
+    "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "alert_calls": 111,
+    "arm64_routes": 68,
+    "arm64_total": 384,
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "independent_receiver_receipts": 0,
+    "loopback_posts": 33,
+    "mac_r213_1_blocked": 2,
+    "mac_r214": "UNVERIFIED",
+    "new_product_calls": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "068378a1530097d17eb381b4b72f373d36764362ef1391c86113cd19f154af5d",
+    "production": "BLOCKED/NO-GO",
+    "r211_calls": 63,
+    "r212_denials": 48,
+    "raw_r211_sha256": "a07192a4d8c4b62eaa8e0ec60282152b1ff4b4cfe23d3f129f0e75d4445ae989",
+    "revision": "R214",
+    "sequence_only": 30,
+    "version": "2.45.25+wp01.r211",
+    "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64": "SCOPED_LAB_ACCEPTED",
+    "arm64_applied": 12,
+    "arm64_attempts": 33,
+    "arm64_cli_calls": 15,
+    "arm64_delta": [
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 15,
+        "cli_calls": 6,
+        "failed_calls": 3,
+        "http503": 12,
+        "linked": 15,
+        "operational": 0,
+        "route": "alert deliver"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "failed_calls": 0,
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert retry"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "failed_calls": 0,
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "failed_calls": 0,
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker-once"
+      }
+    ],
+    "arm64_python": "3.14.8",
+    "changed": [
+      "cybersec/__init__.py",
+      "cybersec/notifications.py"
+    ],
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local_delta": [
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 15,
+        "cli_calls": 6,
+        "environment": "x86_64_lab",
+        "http503": 12,
+        "linked": 15,
+        "operational": 0,
+        "route": "alert deliver"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert retry"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker"
+      },
+      {
+        "applied": 3,
+        "arm64": "LAB_ACCEPTED",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker-once"
+      }
+    ],
+    "mac_r214": "REPLAY_PASS",
+    "mac_r215_transcript": "NOT_PROVIDED",
+    "native_sha256": "db1da79c5a4e1946dee8d0483b4623f4f6f8134a120dc600f0f20c86c569645f",
+    "new_product_executions": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "efee28f5520452a112766ece0bc49b08004625be0ce84b12c3868ba82a74f084",
+    "pilot_excluded": true,
+    "platform": "Linux aarch64 and x86_64",
+    "previous_build": {
+      "arm64": 384,
+      "credit_transferred": 0,
+      "routes": 68,
+      "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+    },
+    "production": "BLOCKED/NO-GO",
+    "revision": "R215.1",
+    "strict": 3,
+    "version": "2.45.25+wp01.r215",
+    "wheel": "553f0ac6a937ac372c96ce3f19480517a87cc856eafe2461d088f16689955338"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64": "PENDING",
+    "changed": [
+      "cybersec/__init__.py",
+      "cybersec/notifications.py"
+    ],
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local_delta": [
+      {
+        "applied": 3,
+        "arm64": "PENDING",
+        "attempts": 15,
+        "cli_calls": 6,
+        "environment": "x86_64_lab",
+        "http503": 12,
+        "linked": 15,
+        "operational": 0,
+        "route": "alert deliver"
+      },
+      {
+        "applied": 3,
+        "arm64": "PENDING",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert retry"
+      },
+      {
+        "applied": 3,
+        "arm64": "PENDING",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker"
+      },
+      {
+        "applied": 3,
+        "arm64": "PENDING",
+        "attempts": 6,
+        "cli_calls": 3,
+        "environment": "x86_64_lab",
+        "http503": 3,
+        "linked": 6,
+        "operational": 0,
+        "route": "alert worker-once"
+      }
+    ],
+    "mac_r214": "REPLAY_PASS",
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "9ba0270a028c1102a5e73b021fecad6be59105b1f251831c9f8ae6ac1ffb84e3",
+    "pilot_excluded": true,
+    "platform": "Linux x86_64",
+    "previous_build": {
+      "arm64": 384,
+      "credit_transferred": 0,
+      "routes": 68,
+      "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+    },
+    "production": "BLOCKED/NO-GO",
+    "revision": "R215",
+    "strict": 3,
+    "version": "2.45.25+wp01.r215",
+    "wheel": "553f0ac6a937ac372c96ce3f19480517a87cc856eafe2461d088f16689955338"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r215": {
+      "applied": 12,
+      "attempts": 33,
+      "calls": 15
+    },
+    "arm64_r216": "PENDING",
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local": {
+      "both": 24,
+      "cli": 21,
+      "effects": 12,
+      "receiver_only": 3,
+      "requests": 30,
+      "sender_only": 3
+    },
+    "local_platform": "Linux x86_64",
+    "mac_r215_1": "REPLAY_PASS",
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "9b3b61d38552fa0160302d90e42b22638bb2e7399fe180ae70cdf59eaa2d16a1",
+    "pilot_excluded": true,
+    "previous_build": {
+      "arm64": 384,
+      "credit_transferred": 0,
+      "routes": 68,
+      "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+    },
+    "product_changed": false,
+    "production": "BLOCKED/NO-GO",
+    "receiver_recovery": "LAB_SCOPED_PASS",
+    "revision": "R216",
+    "sender_journal": "INCOMPLETE_AFTER_KILL",
+    "strict": 3,
+    "version": "2.45.25+wp01.r215",
+    "wheel": "553f0ac6a937ac372c96ce3f19480517a87cc856eafe2461d088f16689955338"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r215": {
+      "applied": 12,
+      "attempts": 33,
+      "calls": 15
+    },
+    "arm64_r217": "LAB_ACCEPTED",
+    "arm64_results": {
+      "applied": 12,
+      "commands": 21,
+      "deduplicated": 15,
+      "finalized": 27,
+      "original_records_edited": 0,
+      "receiver_committed": 27,
+      "requests": 30,
+      "rolled_back": 3,
+      "sender_gap": 0,
+      "unknown": 3,
+      "unknown_matched_in_lab": 3
+    },
+    "delta": [
+      "cybersec/__init__.py",
+      "cybersec/notifications.py"
+    ],
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local": {
+      "cli": 21,
+      "effects": 12,
+      "finalized": 27,
+      "observed_before_response": 30,
+      "receiver_committed": 27,
+      "requests": 30,
+      "unknown": 3
+    },
+    "local_platform": "Linux x86_64",
+    "mac_r217_transcript": "NOT_PROVIDED",
+    "native_sha256": "015db30b5cb2136bc3cee13ae76619a58ea566484bc1f223a5429859bf06922b",
+    "new_product_executions": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "4377d1cdd60acdaccc354ea23dcd9b9829699b744a16c694a33de0317948503f",
+    "previous_build": {
+      "arm64": 384,
+      "credit_transferred": 0,
+      "routes": 68,
+      "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+    },
+    "previous_wheel": "553f0ac6a937ac372c96ce3f19480517a87cc856eafe2461d088f16689955338",
+    "production": "BLOCKED/NO-GO",
+    "r216_native": {
+      "WP02": "NOT_OPENED",
+      "arm64": "LAB_ACCEPTED_WITH_SENDER_LOG_GAP",
+      "both": 24,
+      "commands": 21,
+      "duplicates": 0,
+      "effects": 12,
+      "formal_credit": 0,
+      "native_sha256": "178245dab06c2bc4db92cde7165d323220b811cd9724b50c8a7259236acf8a47",
+      "parent_sha256": "27695ff1a2b303d1dfe2f60c52737bcc36261fa3cf000099ac83cbd844336a24",
+      "platform": "Linux aarch64 Python 3.14.8",
+      "receiver_only": 3,
+      "requests": 30,
+      "revision": "R216.1",
+      "sender_only": 3
+    },
+    "revision": "R217.1",
+    "strict": 3,
+    "version": "2.45.25+wp01.r217",
+    "wheel": "b140236a6f638e59d126f68bba0ca67c7c5340578f45ef6011b686037eb8acdd"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r215": {
+      "applied": 12,
+      "attempts": 33,
+      "calls": 15
+    },
+    "arm64_r217": "PENDING",
+    "delta": [
+      "cybersec/__init__.py",
+      "cybersec/notifications.py"
+    ],
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "local": {
+      "cli": 21,
+      "effects": 12,
+      "finalized": 27,
+      "observed_before_response": 30,
+      "receiver_committed": 27,
+      "requests": 30,
+      "unknown": 3
+    },
+    "local_platform": "Linux x86_64",
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "27695ff1a2b303d1dfe2f60c52737bcc36261fa3cf000099ac83cbd844336a24",
+    "previous_build": {
+      "arm64": 384,
+      "credit_transferred": 0,
+      "routes": 68,
+      "wheel": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1"
+    },
+    "previous_wheel": "553f0ac6a937ac372c96ce3f19480517a87cc856eafe2461d088f16689955338",
+    "production": "BLOCKED/NO-GO",
+    "r216_native": {
+      "WP02": "NOT_OPENED",
+      "arm64": "LAB_ACCEPTED_WITH_SENDER_LOG_GAP",
+      "both": 24,
+      "commands": 21,
+      "duplicates": 0,
+      "effects": 12,
+      "formal_credit": 0,
+      "native_sha256": "178245dab06c2bc4db92cde7165d323220b811cd9724b50c8a7259236acf8a47",
+      "parent_sha256": "27695ff1a2b303d1dfe2f60c52737bcc36261fa3cf000099ac83cbd844336a24",
+      "platform": "Linux aarch64 Python 3.14.8",
+      "receiver_only": 3,
+      "requests": 30,
+      "revision": "R216.1",
+      "sender_only": 3
+    },
+    "revision": "R217",
+    "strict": 3,
+    "version": "2.45.25+wp01.r217",
+    "wheel": "b140236a6f638e59d126f68bba0ca67c7c5340578f45ef6011b686037eb8acdd"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r217": "LAB_ACCEPTED",
+    "arm64_r218": "ACCEPTED_LAB_ONLY",
+    "arm64_r218_host": [
+      "Linux",
+      "aarch64",
+      "3.14.8"
+    ],
+    "arm64_r218_scope": "alert diagnostics --reconcile-lab",
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "git_tree_identity": "UNPROVEN",
+    "hardware_attestation": "NOT_PROVIDED",
+    "inventory": {
+      "CONFIG_inherited": 26,
+      "F01": 38,
+      "RTM_inherited": 233,
+      "installed_record": 105,
+      "payload": 95,
+      "routes": 68
+    },
+    "local": {
+      "calls": 33,
+      "deliveries": 0,
+      "expected_refusals": 27,
+      "matched": 6,
+      "pilot_excluded": 11,
+      "platform": "Linux x86_64",
+      "unique_incidents": 3
+    },
+    "mac_r217_1": "REPLAY_PASS_USER_TRANSCRIPT",
+    "mac_r218_transcript": "NOT_PROVIDED",
+    "native_sha256": "5cb6c6a9849e3095b22483d662d6a27894419033ac97abec224e1368336e2702",
+    "new_product_executions": 0,
+    "new_signatures": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "b5a4397d4a38cb60c24daa5ec6927489105784702ce527e1ef12f03f636a1cae",
+    "prior_native_sha256": "015db30b5cb2136bc3cee13ae76619a58ea566484bc1f223a5429859bf06922b",
+    "prior_wheel": "b140236a6f638e59d126f68bba0ca67c7c5340578f45ef6011b686037eb8acdd",
+    "production": "BLOCKED/NO-GO",
+    "r218_arm64": {
+      "calls": 33,
+      "expected_refusals": 27,
+      "new_delivery_attempts": 0,
+      "nonce_count": 3,
+      "original_unknown_retained": 3,
+      "positive": 6,
+      "unique_prior_incidents": 3
+    },
+    "revision": "R218.1",
+    "source_r217_1_sha256": "06072eea5c0ad3340b02026cf7c18ccb847972fd0a1c9edaa83084f09e01edc2",
+    "strict": 3,
+    "trust": "Only pinned R217 ARM64 lab snapshot pairs",
+    "version": "2.45.25+wp01.r218",
+    "wheel": "c0c7ea90ed2e12522dc33945c9da56acd20e10c09613613482180178b39964b6"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r217": "LAB_ACCEPTED",
+    "arm64_r218": "PENDING",
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "git_tree_identity": "UNPROVEN",
+    "inventory": {
+      "CONFIG_inherited": 26,
+      "F01": 38,
+      "RTM_inherited": 233,
+      "installed_record": 105,
+      "payload": 95,
+      "routes": 68
+    },
+    "local": {
+      "calls": 33,
+      "deliveries": 0,
+      "expected_refusals": 27,
+      "matched": 6,
+      "pilot_excluded": 11,
+      "platform": "Linux x86_64",
+      "unique_incidents": 3
+    },
+    "mac_r217_1": "REPLAY_PASS_USER_TRANSCRIPT",
+    "new_signatures": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "06072eea5c0ad3340b02026cf7c18ccb847972fd0a1c9edaa83084f09e01edc2",
+    "prior_native_sha256": "015db30b5cb2136bc3cee13ae76619a58ea566484bc1f223a5429859bf06922b",
+    "prior_wheel": "b140236a6f638e59d126f68bba0ca67c7c5340578f45ef6011b686037eb8acdd",
+    "production": "BLOCKED/NO-GO",
+    "revision": "R218",
+    "strict": 3,
+    "trust": "Only pinned R217 ARM64 lab snapshot pairs",
+    "version": "2.45.25+wp01.r218",
+    "wheel": "c0c7ea90ed2e12522dc33945c9da56acd20e10c09613613482180178b39964b6"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_host": [
+      "Linux",
+      "aarch64",
+      "3.14.8"
+    ],
+    "arm64_r218": "ACCEPTED_LAB_ONLY",
+    "arm64_r219": "ACCEPTED_LAB_ONLY",
+    "arm64_totals": {
+      "applications": 6,
+      "applied_received_204": 3,
+      "attempts": 27,
+      "calls": 12,
+      "db_snapshots": 24,
+      "duplicate_effects": 0,
+      "duplicates_suppressed": 3,
+      "durable_receipts": 9,
+      "join_counts": {
+        "key_and_body": 243,
+        "plus_attempt": 9,
+        "plus_receiver": 42
+      },
+      "rollbacks": 18
+    },
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "git_tree_identity": "UNPROVEN",
+    "hardware_attestation": "NOT_PROVIDED",
+    "inventory": {
+      "CONFIG_inherited": 26,
+      "F01": 38,
+      "RTM_inherited": 233,
+      "installed_record": 105,
+      "payload": 95,
+      "routes": 68
+    },
+    "local": {
+      "applied": 6,
+      "attempted": 27,
+      "cli": 12,
+      "deduplicated": 3,
+      "duplicate_effects": 0,
+      "durable_receipts": 9,
+      "operational_receiver": false,
+      "pilot_excluded": true,
+      "platform": "Linux x86_64",
+      "python": "3.12.16",
+      "rolled_back": 18,
+      "snapshots": 24
+    },
+    "mac_r218_1": "REPLAY_PASS_USER_TRANSCRIPT",
+    "mac_r219_transcript": "NOT_PROVIDED",
+    "native_sha256": "152bd0d42f6b5bba0653d582809d2bb88bec0557283bc723dfde0bbc3f9a90da",
+    "new_product_executions": 0,
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "9ec7cfe3e63f924b719aed9feeb4ee3075c1476cb840af521822fcca4a2b6ffc",
+    "previous_native_sha256": "5cb6c6a9849e3095b22483d662d6a27894419033ac97abec224e1368336e2702",
+    "product_changed": false,
+    "production": "BLOCKED/NO-GO",
+    "revision": "R219.1",
+    "scope": [
+      "alert deliver",
+      "alert retry"
+    ],
+    "strict": 3,
+    "version": "2.45.25+wp01.r218",
+    "wheel": "c0c7ea90ed2e12522dc33945c9da56acd20e10c09613613482180178b39964b6"
+  },
+  {
+    "Stage71": "HOLD",
+    "WP02": "NOT_OPENED",
+    "arm64_r218": "ACCEPTED_LAB_ONLY",
+    "arm64_r219": "PENDING",
+    "exactly_once": "NOT_ESTABLISHED",
+    "formal": "35/38",
+    "formal_credit": 0,
+    "functional": "35/37",
+    "git": "ea6d18a7fa209396d519f5c9843cdbb0b8aaf377",
+    "git_tree_identity": "UNPROVEN",
+    "inventory": {
+      "CONFIG_inherited": 26,
+      "F01": 38,
+      "RTM_inherited": 233,
+      "installed_record": 105,
+      "payload": 95,
+      "routes": 68
+    },
+    "local": {
+      "applied": 6,
+      "attempted": 27,
+      "cli": 12,
+      "deduplicated": 3,
+      "duplicate_effects": 0,
+      "durable_receipts": 9,
+      "operational_receiver": false,
+      "pilot_excluded": true,
+      "platform": "Linux x86_64",
+      "python": "3.12.16",
+      "rolled_back": 18,
+      "snapshots": 24
+    },
+    "mac_r218_1": "REPLAY_PASS_USER_TRANSCRIPT",
+    "open": [
+      "F01-09.05",
+      "F01-10.05",
+      "F01-07.05"
+    ],
+    "operational_accepted": [],
+    "operational_credit": 0,
+    "operational_required": [
+      "alert deliver",
+      "alert retry",
+      "alert worker",
+      "alert worker-once",
+      "job run",
+      "scanner-worker"
+    ],
+    "parent_sha256": "b82b77c33c4fe49ddce6fdad60e06777c3562876236bf641c4251ae605598075",
+    "previous_native_sha256": "5cb6c6a9849e3095b22483d662d6a27894419033ac97abec224e1368336e2702",
+    "product_changed": false,
+    "production": "BLOCKED/NO-GO",
+    "revision": "R219",
+    "scope": [
+      "alert deliver",
+      "alert retry"
+    ],
+    "strict": 3,
+    "version": "2.45.25+wp01.r218",
+    "wheel": "c0c7ea90ed2e12522dc33945c9da56acd20e10c09613613482180178b39964b6"
+  }
+]

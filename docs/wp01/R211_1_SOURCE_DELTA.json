@@ -1,0 +1,18 @@
+{
+  "cli_handlers_changed": [
+    "alert deliver",
+    "alert retry"
+  ],
+  "console_script": "cybersec = cybersec.cli:main",
+  "current": "c6aaa15185b1119493fa1b6bd8365e8712f2d5fd4ad7761fb7aae1132ea40de1",
+  "modified": [
+    "cybersec/__init__.py",
+    "cybersec/cli.py",
+    "cybersec/notifications.py"
+  ],
+  "old": "f6bcc2c174cb11ddaabc597eecf782ef83c7e43eee24b5bb4d372cfef6fa4592",
+  "parser_source_unchanged": true,
+  "runtime_equivalence_claimed": false,
+  "unchanged_modules": 91,
+  "worker_dependency": "deliver_event"
+}

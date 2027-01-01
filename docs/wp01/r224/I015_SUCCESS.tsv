@@ -1,0 +1,29 @@
+profile	command	expected	actual	cycles	events	logical_view	formal_credit
+reserved	job list	0	0	3	0	seed	0
+reserved	job list --read-only-state	0	0	3	0	seed	0
+reserved	alert dead-letters	0	0	3	0	seed	0
+reserved	alert dead-letters --read-only-state	0	0	3	0	seed	0
+reserved	alert diagnostics	0	0	3	0	seed	0
+reserved	alert diagnostics --read-only-state	0	0	3	0	seed	0
+reserved	alert queue-stats	0	0	3	0	seed	0
+reserved	alert queue-stats --read-only-state	0	0	3	0	seed	0
+released	job list	0	0	3	0	seed	0
+released	job list --read-only-state	0	0	3	0	seed	0
+released	alert dead-letters	0	0	3	0	seed	0
+released	alert dead-letters --read-only-state	0	0	3	0	seed	0
+released	alert diagnostics	0	0	3	0	seed	0
+released	alert diagnostics --read-only-state	0	0	3	0	seed	0
+released	alert queue-stats	0	0	3	0	seed	0
+released	alert queue-stats --read-only-state	0	0	3	0	seed	0
+walA	job list	0	0	3	6	A	0
+walA	alert dead-letters	0	0	3	6	A	0
+walA	alert diagnostics	0	0	3	6	A	0
+walA	alert queue-stats	0	0	3	6	A	0
+walB	job list	0	0	3	6	B	0
+walB	alert dead-letters	0	0	3	6	B	0
+walB	alert diagnostics	0	0	3	6	B	0
+walB	alert queue-stats	0	0	3	6	B	0
+checkpoint	job list	0	0	3	6	B	0
+checkpoint	alert dead-letters	0	0	3	6	B	0
+checkpoint	alert diagnostics	0	0	3	6	B	0
+checkpoint	alert queue-stats	0	0	3	6	B	0

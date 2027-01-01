@@ -1,0 +1,43 @@
+{
+  "Stage71": "HOLD",
+  "WP02": "NOT_OPENED",
+  "additional_direct": 408,
+  "additional_routes": 52,
+  "controls_excluding_sink": 3528,
+  "controls_including_sink": 3540,
+  "cumulative_direct": 717,
+  "cumulative_scoped_routes": 68,
+  "formal": "35/38",
+  "formal_credit": 0,
+  "functional": "35/37",
+  "host": [
+    "Linux",
+    "aarch64",
+    "7.3.0-15-generic",
+    "3.14.8"
+  ],
+  "incoming_sha256": "1ddd158272b69d415176e4c8376321d6d048d6b5ea17fa719156c2d211bfd3dd",
+  "lines": 1065797,
+  "new_executions": 0,
+  "nonzero_expected_delta": 189,
+  "open": [
+    "F01-09.05",
+    "F01-10.05",
+    "F01-07.05"
+  ],
+  "original_case_fail": 144,
+  "original_case_pass": 267,
+  "parent_sha256": "31c83fcf0b624bade1659b4e697f3a8e044bdd55c23b1aa8fc873040297dc172",
+  "prior_direct": 309,
+  "production": "BLOCKED/NO-GO",
+  "raw_status": "BLOCKED",
+  "replay_checks": 411,
+  "revision": "R209.2",
+  "runner_credited": 120,
+  "sink_traces": 3,
+  "status": "SCOPED_NATIVE_REAUDIT_PASS",
+  "support_api": 3,
+  "trace_count": 414,
+  "wheel_sha256": "f6bcc2c174cb11ddaabc597eecf782ef83c7e43eee24b5bb4d372cfef6fa4592",
+  "zero_exit_delta": 219
+}

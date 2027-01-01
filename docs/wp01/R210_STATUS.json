@@ -1,0 +1,47 @@
+{
+  "Stage71": "HOLD",
+  "WP02": "NOT_OPENED",
+  "arch": [
+    "Linux",
+    "aarch64",
+    "3.14.8"
+  ],
+  "confirmed_deliveries_local": 9,
+  "direct_total": 897,
+  "evidence": "07fa976eeca6d2ca6f853cfc3dc6b8d1a891d3db19ed5931718518fb2faea437",
+  "exit_totals": {
+    "-15": 3,
+    "-9": 57,
+    "0": 468,
+    "1": 78,
+    "2": 285,
+    "3": 6
+  },
+  "formal": "35/38",
+  "formal_credit": 0,
+  "functional": "35/37",
+  "help_and_syntax_separate": 816,
+  "native_cycles": 3,
+  "network_scope": "127.0.0.1 only",
+  "new_flow": 99,
+  "new_qualified_strace": 0,
+  "new_refusals": 81,
+  "old_direct": 717,
+  "open": [
+    "F01-09.05",
+    "F01-10.05",
+    "F01-07.05"
+  ],
+  "original_status": "PENDING_INDEPENDENT_INTAKE",
+  "package": "5d2cb32f4a9aa5146e9ba13b752439b685a181637cf3ccf4ec187a9be653f6e2",
+  "parser_checks_separate": 1698,
+  "production": "BLOCKED/NO-GO",
+  "restricted_six_direct": 99,
+  "revision": "R210.1",
+  "status": "ACCEPTED_NATIVE_SCOPED",
+  "verified_manifest_entries": [
+    70,
+    29
+  ],
+  "wheel": "f6bcc2c174cb11ddaabc597eecf782ef83c7e43eee24b5bb4d372cfef6fa4592"
+}
